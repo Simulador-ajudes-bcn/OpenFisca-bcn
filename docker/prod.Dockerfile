@@ -3,7 +3,11 @@ FROM registry.ajuntament.bcn/imi/python:3.7.4-slim-2
 RUN pwd
 RUN ls
 
-COPY ./setup.* ./docker/docker-entrypoint.sh /
+COPY . .
+
+RUN echo "----------"
+RUN pwd
+RUN ls
 
 RUN apt update && \
 	apt install build-base && \
