@@ -1,5 +1,8 @@
 FROM registry.ajuntament.bcn/imi/python:3.7.4-slim-2
 
+RUN pwd
+RUN ls
+
 COPY ./setup.* ./docker/docker-entrypoint.sh /
 
 RUN apt update && \
@@ -13,8 +16,6 @@ RUN apt update && \
 
 EXPOSE 2000
 
-RUN pwd
-RUN ls
 
 WORKDIR /usr/src/app
 
