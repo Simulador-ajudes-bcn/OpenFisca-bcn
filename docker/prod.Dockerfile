@@ -6,7 +6,7 @@ RUN apt update && \
 	apt install build-base && \
 	apt install linux-headers && \
 	apt install yaml-dev && \
-	pip install --upgrade pip && \
+	pip install --upgrade pip==20.0.2 && \
 	pip install Cython && \
 	pip install -e ".[test]" && \
 	rm /setup.py /setup.cfg
