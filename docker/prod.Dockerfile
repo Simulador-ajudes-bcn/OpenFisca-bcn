@@ -13,6 +13,9 @@ RUN apt update && \
 
 EXPOSE 2000
 
+RUN pwd
+RUN ls
+
 WORKDIR /usr/src/app
 
 ENTRYPOINT [ "/docker-entrypoint.sh" ]
