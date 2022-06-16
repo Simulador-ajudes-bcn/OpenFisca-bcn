@@ -10,10 +10,8 @@ RUN pwd
 RUN ls
 
 RUN apt update && \
-	apt install build-base && \
-	apt install linux-headers && \
-	apt install yaml-dev && \
-	pip install --upgrade pip==20.0.2 && \
+	apt install build-essential libyaml-dev -y && \
+	pip install --upgrade pip && \
 	pip install Cython && \
 	pip install -e ".[test]" && \
 	rm /setup.py /setup.cfg
