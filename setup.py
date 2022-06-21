@@ -15,7 +15,7 @@ setup(
     license='http://www.fsf.org/licensing/licenses/agpl-3.0.html',
     url='https://github.com/openfisca/openfisca-barcelona',
     entry_points = {
-        'console_scripts': ['openfisca-debug-test=openfisca_barcelona.scripts.debug_test:main'],
+        'console_scripts': ['openfisca-debug-test=src.openfisca_barcelona.scripts.debug_test:main'],
     },
     include_package_data=True,  # Will read MANIFEST.in
     install_requires=[

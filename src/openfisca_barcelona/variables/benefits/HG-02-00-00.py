@@ -1,6 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
-from openfisca_barcelona.variables.benefits.H import demarcacioDeLHabitatge
+from src.openfisca_barcelona.variables import demarcacioDeLHabitatge
 
 def clauNombreDeMebres(membres):
     return select([membres == 1, membres == 2, membres == 3, membres >= 4],

@@ -1,6 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
-from openfisca_barcelona.variables.benefits.H import clauIRSCPonderat, clauMultiplicadors, demarcacioDeLHabitatge, clauNombreDeMebres, clauDependencia
+from src.openfisca_barcelona.variables import clauIRSCPonderat, clauMultiplicadors, demarcacioDeLHabitatge, clauNombreDeMebres, clauDependencia
 
 class quota_hipoteca_inferior_al_maxim_per_demarcacio_HG_077_03(Variable):
     value_type = bool

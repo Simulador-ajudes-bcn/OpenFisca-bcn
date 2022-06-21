@@ -19,5 +19,9 @@ run:
 prod-run:
 	openfisca serve  --configuration-file production-config/config.py --port ${PORT}
 
+download-wheels:
+	mkdir -p ./wheels
+	pip wheel -r requirements/dev.txt -w wheels
+
 deploy-heroku:
 	git push heroku master
