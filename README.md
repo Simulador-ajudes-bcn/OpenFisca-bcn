@@ -52,7 +52,13 @@ make run
 You can make sure that the api is working by requesting:
 
 ```sh
-curl "http://localhost:2000/api/2/formula/edat?data_naixement=1978-01-15"
+curl "http://localhost:2000/variable/edat?data_naixement=1978-01-15"
+```
+
+or
+
+```sh 
+curl "http://localhost:2000/variables"
 ```
 
 A more complex example, create this file:
@@ -92,8 +98,9 @@ A more complex example, create this file:
 ```
 and run:
 ```sh
-curl http://localhost:2000/api/1/calculate -X POST --data @./the_file_you_created.json --header 'Content-type: application/json'
+curl http://localhost:2000/calculate -X POST --data @./the_file_you_created.json --header 'Content-type: application/json'
 ```
+
 > [Learn more about the API](https://doc.openfisca.fr/openfisca-web-api/index.html)
 
 ## Development environment using Docker
@@ -113,6 +120,13 @@ docker exec openfisca make test
 ```
 
 The container is prepared to do remote debugs using Eclipse PyDev, JetBrains PyCharm or VSCode Python.
+
+### Create wheel and install from it
+
+```shell
+make build
+pip install wheels/OpenFisca_Barcelona-1.0.0-py3-none-any.whl
+```
 
 ### Debug tests using Eclipse PyDev
 
