@@ -1,9 +1,11 @@
-FROM python:3.7-slim-buster
+FROM python:3.7.10-alpine
 
 COPY ./setup.* ./docker/docker-entrypoint.sh /
 
-RUN apt update && \
-	apt install build-essential libyaml-dev -y && \
+RUN apk update && \
+	apk add build-base && \
+	apk add linux-headers && \
+	apk add yaml-dev && \
 	pip install --upgrade pip && \
 	pip install Cython && \
 	pip install -e ".[test]" && \

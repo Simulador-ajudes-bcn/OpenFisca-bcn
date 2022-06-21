@@ -1,6 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
-from src.openfisca_barcelona.variables import clauIRSCPonderat, clauMultiplicadors, demarcacioDeLHabitatge, clauNombreDeMebres, clauDependencia
+from openfisca_barcelona.variables.benefits.H import clauIRSCPonderat, clauMultiplicadors, demarcacioDeLHabitatge, clauNombreDeMebres, clauDependencia
 
 
 class lloguer_inferior_al_maxim_HG_077_02(Variable):
