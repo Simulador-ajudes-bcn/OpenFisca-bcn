@@ -136,3 +136,9 @@ pip install wheels/OpenFisca_Barcelona-1.0.0-py3-none-any.whl
 docker exec openfisca make DEBUG_SERVER=<your eclipse workstation ip> test_remote_debug
 ```
 
+## Emulate the production environment image build
+
+```
+docker build -f docker/prod.Dockerfile .
+```
+
