@@ -1,4 +1,4 @@
-FROM python:3.7.10-alpine
+FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.7.4-slim-2
 
 COPY ./setup.* ./docker/docker-entrypoint.sh /
 
