@@ -4,7 +4,7 @@ services:
   openfisca:
     build: 
       context: ".."
-      dockerfile: docker/Dockerfile
+      dockerfile: docker/dev.local.Dockerfile
     image: "openfisca-dev"
     container_name: openfisca
     volumes:
