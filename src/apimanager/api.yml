@@ -13,6 +13,19 @@ info:
     url: https://www.gnu.org/licenses/agpl-3.0
 host: 127.0.0.1:2000
 basePath: "openfisca-lesmevesajudes.int.ocp.ajuntament.bcn"
+apiManagerProductInfo:
+  id: barcelonaqcm:apibackend:apimanager:product
+  title: qcm
+  template: oamcorp
+  org: imi
+  catalogs:
+  - corp
+  apiManagerApiInfosMap:
+    default:
+      id: barcelonaqcm:apibackend:apimanager:apis:default
+      title: qcm
+      basepath: "/services/qcm"
+      template: oamcorp
 schemes:
 - http
 tags:
