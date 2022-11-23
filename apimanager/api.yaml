@@ -58,21 +58,15 @@ paths:
       responses:
         '200':
           description: The calculation result is sent back in the response body
-          headers:
-            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/SituationOutput"
         '400':
           description: The request is invalid. Details about the error are sent back
             in the response body
-          headers:
-            "$ref": "#/commons/Headers"
         '404':
           description: A variable mentioned in the input situation does not exist
             in the loaded tax and benefit system. Details are sent back in the response
             body
-          headers:
-            "$ref": "#/commons/Headers"
   "/parameters":
     get:
       tags:
@@ -84,8 +78,6 @@ paths:
       responses:
         '200':
           description: The list of parameters is sent back in the response body
-          headers:
-            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Parameters"
   "/parameter/{parameterID}":
@@ -107,27 +99,21 @@ paths:
         '200':
           description: The requested parameter's information is sent back in the response
             body
-          headers:
-            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Parameter"
         '404':
           description: The requested parameter does not exist
-          headers:
-            "$ref": "#/commons/Headers"
   "/variables":
     get:
       tags:
       - Variables
       summary: List all available variables
-      operationId: getVariables
+      operationId: getVariablesVariable
       produces:
       - application/json
       responses:
         '200':
           description: The list of variables is sent back in the response body
-          headers:
-            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Variables"
   "/variable/{variableID}":
@@ -149,14 +135,10 @@ paths:
         '200':
           description: The requested variable's information is sent back in the response
             body
-          headers:
-            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Variable"
         '404':
           description: The requested variable does not exist
-          headers:
-            "$ref": "#/commons/Headers"
   "/entities":
     get:
       tags:
@@ -169,8 +151,6 @@ paths:
         '200':
           description: The list of the entities as well as their information is sent
             back in the response body
-          headers:
-            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Entities"
   "/trace":
@@ -194,21 +174,15 @@ paths:
       responses:
         '200':
           description: The calculation details are sent back in the response body
-          headers:
-            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Trace"
         '400':
           description: The request is invalid. Details about the error are sent back
             in the response body
-          headers:
-            "$ref": "#/commons/Headers"
         '404':
           description: A variable mentioned in the input situation does not exist
             in the loaded tax and benefit system. Details are sent back in the response
             body
-          headers:
-            "$ref": "#/commons/Headers"
   "/spec":
     get:
       summary: Provide the API documentation in an OpenAPI format
@@ -220,8 +194,6 @@ paths:
       responses:
         '200':
           description: The API documentation is sent back in the response body
-          headers:
-            "$ref": "#/commons/Headers"
 definitions:
   Parameter:
     type: object
@@ -498,7 +470,7 @@ definitions:
             value:
               type: array
               items:
-                type: any
+                type: object
             dependencies:
               type: array
               items:
@@ -1177,7 +1149,7 @@ definitions:
       familiars:
         type: array
         items:
-          type: string
+          type: object
       compleix_ingressos_maxims_rai:
         type: object
         additionalProperties:
@@ -1191,12 +1163,3 @@ definitions:
         items:
           type: string
     additionalProperties: false
-commons:
-  Headers:
-    Country-Package:
-      description: The name of the country package currently loaded in this API server
-      type: string
-    Country-Package-Version:
-      description: The version of the country package currently loaded in this API
-        server
-      type: string
