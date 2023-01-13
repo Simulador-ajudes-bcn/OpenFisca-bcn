@@ -4,7 +4,7 @@ info:
   title: Openfisca-Barcelona Web API
   description: The OpenFisca Web API lets you get up-to-date information and formulas
     included in the Openfisca-Barcelona legislation.
-  version: 1.0.0
+  version: 1.0.1
   termsOfService: https://openfisca.org/doc/licence.html
   contact:
     email: contact@openfisca.org
@@ -12,7 +12,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
 host: 127.0.0.1:2000
-basePath: "/services/openfisca"
+basePath: "/"
 schemes:
 - http
 tags:
