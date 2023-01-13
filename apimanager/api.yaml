@@ -4,7 +4,7 @@ info:
   title: Openfisca-Barcelona Web API
   description: The OpenFisca Web API lets you get up-to-date information and formulas
     included in the Openfisca-Barcelona legislation.
-  version: 1.0.1
+  version: 1.0.2
   termsOfService: https://openfisca.org/doc/licence.html
   contact:
     email: contact@openfisca.org
