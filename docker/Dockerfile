@@ -1,4 +1,6 @@
-FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.7.16-slim-bullseye-1 as builder
+ARG PYTHON_IMAGE=arquitectura-public-registry.ajuntament.bcn/imi/python:3.7.16-slim-bullseye-1
+
+FROM ${PYTHON_IMAGE} as builder
 ENV PYTHONUNBUFFERED 1
 
 RUN apt-get update \
@@ -35,7 +37,7 @@ COPY src/ /src/
 RUN pytest --cov-report xml --cov=src src
 
 ## Release image
-FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.7.16-slim-bullseye-1
+FROM ${PYTHON_IMAGE}
 ENV PYTHONUNBUFFERED=1
 
 # Install system dependencies
