@@ -6,6 +6,7 @@
 
 # Import from openfisca-core the common python objects used to code the legislation in OpenFisca
 from openfisca_core.model_api import *
+
 # Import the entities specifically defined for this tax and benefit system
 from openfisca_barcelona.entities import *
 import numpy as np
@@ -15,27 +16,29 @@ class edat(Variable):
     value_type = int
     entity = Persona
     definition_period = MONTH
-    label = u"Person's age (in years)"
+    label = "Person's age (in years)"
 
     # A person's age is computed according to its birth date.
     def formula(persona, period, legislation):
-        data_naixement = persona('data_naixement', period)
-        return (np.datetime64(period.date) - data_naixement).astype('timedelta64[Y]')
+        data_naixement = persona("data_naixement", period)
+        return (np.datetime64(period.date) - data_naixement).astype("timedelta64[Y]")
 
 
 # This variable is a pure input: it doesn't have a formula
 class data_naixement(Variable):
-    value_type = date  # By default, is no value is set for a simulation, we consider the
-                                                # people involved in a simulation to be born on the 1st of Jan 1970.
+    value_type = (
+        date  # By default, is no value is set for a simulation, we consider the
+    )
+    # people involved in a simulation to be born on the 1st of Jan 1970.
     entity = Persona
-    label = u"Birth date"
+    label = "Birth date"
     definition_period = ETERNITY  # This     variable cannot change over time.
 
 
 class data_alta_padro(Variable):
     value_type = date
     entity = Persona
-    label = u"Inscription to the cityzenship register"
+    label = "Inscription to the cityzenship register"
     definition_period = MONTH
 
 
@@ -49,20 +52,22 @@ class SituacionsLaborals(Enum):
     tasques_de_la_llar = "tasques_de_la_llar"
     altres = "altres"
 
+
 class situacio_laboral(Variable):
     value_type = Enum
     possible_values = SituacionsLaborals
     default_value = SituacionsLaborals.altres
     entity = Persona
-    label = u"labor situation"
+    label = "labor situation"
     definition_period = MONTH
 
 
 class beneficiari_fons_infancia_2017(Variable):
     value_type = bool
     entity = Persona
-    label = u"Has fons_infancia_2017 benefit"
+    label = "Has fons_infancia_2017 benefit"
     definition_period = MONTH
+
 
 class TipusDocumentIdentitat(Enum):
     DNI = "DNI"
@@ -77,7 +82,7 @@ class tipus_document_identitat(Variable):
     value_type = Enum
     possible_values = TipusDocumentIdentitat
     entity = Persona
-    label = u"ID document type"
+    label = "ID document type"
     definition_period = MONTH
     default_value = TipusDocumentIdentitat.altres
 
@@ -135,7 +140,7 @@ class nacionalitat(Variable):
     value_type = str
     entity = Persona
     definition_period = MONTH
-    label = u"Person nationality"
+    label = "Person nationality"
 
 
 class TipusCustodia(Enum):
@@ -153,9 +158,11 @@ class tipus_custodia(Variable):
     label = "The type of relation child between child and it's maintainers"
     set_input = set_input_dispatch_by_period
 
+
 class Sexe(Enum):
     home = "home"
     dona = "dona"
+
 
 class sexe(Variable):
     value_type = Enum
@@ -166,17 +173,20 @@ class sexe(Variable):
     label = "Gender"
     set_input = set_input_dispatch_by_period
 
+
 class alta_ss_12_mesos(Variable):
     value_type = bool
     entity = Persona
     label = "Alta a la SS durant 12 mesos"
     definition_period = MONTH
 
+
 class vida_independent(Variable):
     value_type = int
     entity = Persona
     label = "Anys de vida independent"
     definition_period = MONTH
+
 
 class prove_de_centre_tutelat(Variable):
     value_type = bool

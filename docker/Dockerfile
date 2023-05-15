@@ -1,4 +1,4 @@
-ARG PYTHON_IMAGE=registry.ajuntament.bcn/imi/python:3.7.16-slim-bullseye-1
+ARG PYTHON_IMAGE=arquitectura-public-registry.ajuntament.bcn/imi/python:3.7.16-slim-bullseye-1
 
 FROM ${PYTHON_IMAGE} as builder
 ENV PYTHONUNBUFFERED 1

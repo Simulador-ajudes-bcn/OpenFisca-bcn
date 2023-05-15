@@ -17,7 +17,7 @@ class demarcacio_de_lhabitatge(Variable):
     possible_values = demarcacioDeLHabitatge
     default_value = demarcacioDeLHabitatge.desconeguda
     entity = UnitatDeConvivencia
-    label = u"demarcacio de lhabitatge"
+    label = "demarcacio de lhabitatge"
     definition_period = MONTH
 
 
@@ -34,7 +34,7 @@ class zona_de_lhabitatge(Variable):
     possible_values = ZonaDeLHabitatge
     default_value = ZonaDeLHabitatge.desconegut
     entity = UnitatDeConvivencia
-    label = u"Zone of the house"
+    label = "Zone of the house"
     definition_period = MONTH
 
 
@@ -145,7 +145,7 @@ class temps_empadronat_habitatge_actual(Variable):
     possible_values = tempsEmpadronatHabitatgeActual
     default_value = tempsEmpadronatHabitatgeActual.no_empadronat
     entity = Persona
-    label = u"labor situation"
+    label = "labor situation"
     definition_period = MONTH
 
 
@@ -158,19 +158,28 @@ class tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit(Varia
 
 
 def clauIRSCPonderat(membres):
-    return select([membres == 1, membres == 2, membres == 3, membres > 3],
-                  ['un', 'dos', 'tres', 'quatreomes'])
+    return select(
+        [membres == 1, membres == 2, membres == 3, membres > 3],
+        ["un", "dos", "tres", "quatreomes"],
+    )
 
 
 def clauMultiplicadors(membres, existeixDiscapacitat):
-    return select([existeixDiscapacitat, membres == 1, membres >= 2],
-                  ['discapacitats', 'un', 'dosomes']
-                  )
+    return select(
+        [existeixDiscapacitat, membres == 1, membres >= 2],
+        ["discapacitats", "un", "dosomes"],
+    )
+
 
 def clauNombreDeMebres(membres):
-    return select([membres == 1, membres == 2, membres == 3, membres >= 4],
-                  ['un', 'dos', 'tres', 'quatreomes'])
+    return select(
+        [membres == 1, membres == 2, membres == 3, membres >= 4],
+        ["un", "dos", "tres", "quatreomes"],
+    )
+
 
 def clauDependencia(valor):
-    return select([valor == 0, valor > 0],
-                  ['sense_discapacitat_dependencia', 'amb_discapacitat_dependencia'])
+    return select(
+        [valor == 0, valor > 0],
+        ["sense_discapacitat_dependencia", "amb_discapacitat_dependencia"],
+    )

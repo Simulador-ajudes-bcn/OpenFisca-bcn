@@ -8,7 +8,7 @@ class es_menor_de_25(Variable):
     definition_period = MONTH
 
     def formula(person, period, parameters):
-        return (person('edat', period) < 25) * person.has_role(Familia.ALTRES_FAMILIARS)
+        return (person("edat", period) < 25) * person.has_role(Familia.ALTRES_FAMILIARS)
 
 
 class es_familia_nombrosa(Variable):
@@ -19,8 +19,12 @@ class es_familia_nombrosa(Variable):
 
     def formula(familia, period, parameters):
         nb_menors = familia.nb_persons(Familia.MENOR)
-        nb_altres_familiars_menors_25 = familia.sum(familia.members('es_menor_de_25', period))
+        nb_altres_familiars_menors_25 = familia.sum(
+            familia.members("es_menor_de_25", period)
+        )
         nb_menors_de_25 = nb_menors + nb_altres_familiars_menors_25
         discapacitats = familia.members("grau_discapacitat", period)
         existeix_algun_discapacitat = familia.any(discapacitats)
-        return (existeix_algun_discapacitat * (nb_menors_de_25 >= 2)) + (nb_menors_de_25 >= 3)
+        return (existeix_algun_discapacitat * (nb_menors_de_25 >= 2)) + (
+            nb_menors_de_25 >= 3
+        )
