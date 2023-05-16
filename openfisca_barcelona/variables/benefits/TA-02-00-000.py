@@ -11,11 +11,11 @@ class percep_ajut_serveis_socials_municipals(Variable):
     default_value = False
 
 
-class percep_prestacio_menys_de_950(Variable):
+class percep_prestacio_menys_de_1080(Variable):
     value_type = bool
     entity = Persona
     definition_period = MONTH
-    label = "The user is receiving a benefit below 950€"
+    label = "The user is receiving a benefit below 1080€"
     set_input = set_input_dispatch_by_period
     default_value = False
 
@@ -42,21 +42,17 @@ class solicitant_TA_02_00_00_valid(Variable):
             persona("gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", period)
             == False
         )
-        percep_prestacio_menys_de_950 = (
-            persona("percep_prestacio_menys_de_950", period) == True
+        percep_prestacio_menys_de_1080 = (
+            persona("percep_prestacio_menys_de_1080", period) == True
         )
 
         compleix_criteris = (
             aturat
             * es_empadronat_a_municipi_integrat_atm
             * (
-                percep_prestacio_menys_de_950
-                + (percep_prestacio_menys_de_950 + no_gaudeix_altres_prestacions)
-                * demandant_ocupacio_llarga_durada
-                + (
-                    percep_ajut_serveis_socials_municipals
-                    * no_gaudeix_altres_prestacions
-                )
+                percep_prestacio_menys_de_1080
+                + demandant_ocupacio_llarga_durada
+                + (percep_ajut_serveis_socials_municipals * no_gaudeix_altres_prestacions)
             )
         )
 
