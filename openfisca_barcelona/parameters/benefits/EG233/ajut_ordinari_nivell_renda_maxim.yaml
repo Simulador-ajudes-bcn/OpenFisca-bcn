@@ -10,6 +10,10 @@ primer_adult:
         value: 25241.25
       2021-09-01:
         value: 0
+  membre_discapacitat_superior_33:
+    values:
+      2023-05-15:
+        value: 6819.36
   altres:
     values:
       2016-01-01:
@@ -18,6 +22,8 @@ primer_adult:
         value: 10096.50
       2021-09-01:
         value: 10981.40
+      2023-05-15:
+        value: 0
 segon_adult:
   membre_discapacitat_superior_60:
     values:
@@ -27,6 +33,10 @@ segon_adult:
         value: 12620.75
       2021-09-01:
         value: 0
+  membre_discapacitat_superior_33:
+    values:
+      2023-05-15:
+        value: 3409.68
   altres:
     values:
       2016-01-01:
@@ -35,6 +45,8 @@ segon_adult:
         value: 5048.30
       2021-09-01:
         value: 5490.80
+      2023-05-15:
+        value: 0
 altres_familiars:
   membre_discapacitat_superior_60:
     values:
@@ -52,6 +64,8 @@ altres_familiars:
         value: 2524.15
       2021-09-01:
         value: 2745.35
+      2023-05-15:
+        value: 0
 menors:
   membre_discapacitat_superior_60:
     values:
@@ -61,6 +75,10 @@ menors:
         value: 7572.37
       2021-09-01:
         value: 0
+  membre_discapacitat_superior_33:
+    values:
+      2023-05-15:
+        value: 2045.82
   altres:
     values:
       2016-01-01:
@@ -69,3 +87,5 @@ menors:
         value: 3028.95
       2021-09-01:
         value: 3294.45
+      2023-05-15:
+        value: 0
