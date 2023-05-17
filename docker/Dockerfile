@@ -10,50 +10,32 @@ RUN apt-get update \
     && rm -rf /tmp/* /var/tmp/* \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements /requirements/
 
-RUN apt-get update \
-    && xargs apt-get install -y --no-install-recommends < /requirements/system-dev.txt \
-    && apt-get clean -y \
-    && apt-get autoremove -y \
-    && rm -rf /tmp/* /var/tmp/* \
-    && rm -rf /var/lib/apt/lists/*
+COPY /requirements /app/requirements/
+COPY wheels /app/wheels/
 
-COPY wheels /wheels/
+WORKDIR /app/requirements
 RUN pip install -U pip \
-    && pip wheel -r /requirements/dev.txt -w /wheels
+    && pip wheel -r requirements.txt -w /wheels
 
+WORKDIR /app
+COPY . .
+RUN pip uninstall OpenFisca-Barcelona -y
+RUN rm /app/wheels/OpenFisca_Barcelona-1.0.0-py3-none-any.whl
+RUN make clean && make build
 
-## Test step
-FROM builder as tester
-RUN pip install pytest pytest-cov
-
-RUN pip install --no-cache-dir \
-                -r /requirements/dev.txt \
-                -f /wheels
-
-COPY src/ /src/
-
-RUN pytest --cov-report xml --cov=src src
 
 ## Release image
 FROM ${PYTHON_IMAGE}
 ENV PYTHONUNBUFFERED=1
 
-# Install system dependencies
-COPY --from=builder /requirements /requirements
-RUN apt-get update \
-    && xargs apt-get install -y --no-install-recommends < /requirements/system-production.txt \
-    && apt-get clean -y \
-    && apt-get autoremove -y \
-    && rm -rf /tmp/* /var/tmp/* \
-    && rm -rf /var/lib/apt/lists/*
 
 # Install python dependencies
-COPY --from=builder /wheels /wheels
+COPY requirements /requirements
+COPY --from=builder /app/wheels /wheels
 RUN pip install -U pip \
     && pip install --no-cache-dir \
-                -r /requirements/production.txt \
+                -r /requirements/requirements.txt \
                 -f /wheels \
     && rm -rf /requirements /wheels
 

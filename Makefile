@@ -6,7 +6,7 @@ dist:
 	flake8
 
 test:
-	openfisca test --country-package openfisca_barcelona openfisca_barcelona/tests
+	PYTHONPATH="`pwd`:$PYTHONPATH" openfisca test --country-package openfisca_barcelona openfisca_barcelona/tests
 
 test_remote_debug:
 	openfisca-debug-test --debugserver ${DEBUG_SERVER} --country-package openfisca_barcelona openfisca_barcelona/tests
@@ -15,7 +15,7 @@ test_verbose:
 	openfisca test -v --country-package openfisca_barcelona openfisca_barcelona/tests
 
 run:
-	openfisca serve --country-package openfisca_barcelona --port 2000
+	PYTHONPATH="`pwd`:$PYTHONPATH" openfisca serve --country-package openfisca_barcelona --port 2000
 
 prod-run:
 	openfisca serve  --configuration-file src/production-config/config.py --port ${PORT}
