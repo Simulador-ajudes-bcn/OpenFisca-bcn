@@ -4,7 +4,7 @@ info:
   title: Openfisca-Barcelona Web API
   description: The OpenFisca Web API lets you get up-to-date information and formulas
     included in the Openfisca-Barcelona legislation.
-  version: 1.0.2
+  version: 1.0.3
   termsOfService: https://openfisca.org/doc/licence.html
   contact:
     email: contact@openfisca.org
@@ -58,15 +58,21 @@ paths:
       responses:
         '200':
           description: The calculation result is sent back in the response body
+          headers:
+            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/SituationOutput"
         '400':
           description: The request is invalid. Details about the error are sent back
             in the response body
+          headers:
+            "$ref": "#/commons/Headers"
         '404':
           description: A variable mentioned in the input situation does not exist
             in the loaded tax and benefit system. Details are sent back in the response
             body
+          headers:
+            "$ref": "#/commons/Headers"
   "/parameters":
     get:
       tags:
@@ -78,6 +84,8 @@ paths:
       responses:
         '200':
           description: The list of parameters is sent back in the response body
+          headers:
+            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Parameters"
   "/parameter/{parameterID}":
@@ -99,21 +107,27 @@ paths:
         '200':
           description: The requested parameter's information is sent back in the response
             body
+          headers:
+            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Parameter"
         '404':
           description: The requested parameter does not exist
+          headers:
+            "$ref": "#/commons/Headers"
   "/variables":
     get:
       tags:
       - Variables
       summary: List all available variables
-      operationId: getVariablesVariable
+      operationId: getVariables
       produces:
       - application/json
       responses:
         '200':
           description: The list of variables is sent back in the response body
+          headers:
+            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Variables"
   "/variable/{variableID}":
@@ -135,10 +149,14 @@ paths:
         '200':
           description: The requested variable's information is sent back in the response
             body
+          headers:
+            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Variable"
         '404':
           description: The requested variable does not exist
+          headers:
+            "$ref": "#/commons/Headers"
   "/entities":
     get:
       tags:
@@ -151,6 +169,8 @@ paths:
         '200':
           description: The list of the entities as well as their information is sent
             back in the response body
+          headers:
+            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Entities"
   "/trace":
@@ -174,15 +194,21 @@ paths:
       responses:
         '200':
           description: The calculation details are sent back in the response body
+          headers:
+            "$ref": "#/commons/Headers"
           schema:
             "$ref": "#/definitions/Trace"
         '400':
           description: The request is invalid. Details about the error are sent back
             in the response body
+          headers:
+            "$ref": "#/commons/Headers"
         '404':
           description: A variable mentioned in the input situation does not exist
             in the loaded tax and benefit system. Details are sent back in the response
             body
+          headers:
+            "$ref": "#/commons/Headers"
   "/spec":
     get:
       summary: Provide the API documentation in an OpenAPI format
@@ -194,6 +220,8 @@ paths:
       responses:
         '200':
           description: The API documentation is sent back in the response body
+          headers:
+            "$ref": "#/commons/Headers"
 definitions:
   Parameter:
     type: object
@@ -226,27 +254,7 @@ definitions:
       metadata: {}
       source: https://github.com/openfisca/openfisca-barcelona/blob/1.0.0/openfisca_barcelona/parameters/benefits
       subparams:
-        HE02:
-          description:
-        HC:
-          description:
-        HG07704:
-          description:
-        EG233:
-          description:
-        HG02:
-          description:
-        GA246:
-          description:
-        GE051:
-          description:
         GG270:
-          description:
-        GA234:
-          description:
-        AE230:
-          description:
-        HE077:
           description:
         TA020000:
           description:
@@ -254,9 +262,29 @@ definitions:
           description:
         TA010000:
           description:
-        HG077:
+        GA246:
+          description:
+        EG233:
+          description:
+        AE230:
+          description:
+        GE051:
+          description:
+        HC:
+          description:
+        HE077:
           description:
         H:
+          description:
+        HG02:
+          description:
+        HG077:
+          description:
+        HG07704:
+          description:
+        HE02:
+          description:
+        GA234:
           description:
   Parameters:
     type: object
@@ -303,21 +331,13 @@ definitions:
         - Date
         - String
     example:
-      id: familia_ingressos_bruts
-      description: Total yearly income
-      valueType: Float
+      id: anys_empadronat_a_barcelona
+      description: how many years have this person been living in barcelona
+      valueType: Int
       defaultValue: 0
-      definitionPeriod: YEAR
-      entity: familia
-      source: https://github.com/openfisca/openfisca-barcelona/blob/1.0.0/openfisca_barcelona/variables/income.py#L45-L56
-      formulas:
-        '0001-01-01':
-          source: https://github.com/openfisca/openfisca-barcelona/blob/1.0.0/openfisca_barcelona/variables/income.py#L53-L56
-          content: |
-            def formula(familia, period):
-                ingressos_membres_de_la_familia = familia.members('ingressos_bruts_familiars', period, options=[DIVIDE])
-                total_ingressos_familia = familia.sum(ingressos_membres_de_la_familia)
-                return total_ingressos_familia
+      definitionPeriod: MONTH
+      entity: persona
+      source: https://github.com/openfisca/openfisca-barcelona/blob/1.0.0/openfisca_barcelona/variables/housing.py#L33-L37
   Variables:
     type: object
     additionalProperties:
@@ -470,7 +490,7 @@ definitions:
             value:
               type: array
               items:
-                type: object
+                type: any
             dependencies:
               type: array
               items:
@@ -505,10 +525,6 @@ definitions:
         type: array
         items:
           type: string
-      familia_ingressos_bruts:
-        type: object
-        additionalProperties:
-          type: number
       domicili_a_barcelona_ciutat:
         type: object
         additionalProperties:
@@ -545,10 +561,10 @@ definitions:
           - nop
           - general
           - especial
-      es_familia_nombrosa:
+      familia_ingressos_bruts:
         type: object
         additionalProperties:
-          type: boolean
+          type: number
       data_obertura_expedient_serveis_socials:
         type: object
         additionalProperties:
@@ -561,26 +577,34 @@ definitions:
         type: object
         additionalProperties:
           type: boolean
+      es_familia_nombrosa:
+        type: object
+        additionalProperties:
+          type: boolean
     additionalProperties: false
   Persona:
     type: object
     properties:
-      ingressos_bruts:
+      anys_empadronat_a_barcelona:
         type: object
         additionalProperties:
-          type: number
-      ingressos_bruts_familiars:
+          type: integer
+      ciutat_empadronament:
         type: object
         additionalProperties:
-          type: number
-      ingressos_bruts_ultims_sis_mesos:
+          type: string
+      empadronat_a_la_ciutat_de_barcelona:
         type: object
         additionalProperties:
-          type: number
-      ingressos_per_pnc:
+          type: string
+      titular_contracte_de_lloguer:
         type: object
         additionalProperties:
-          type: number
+          type: boolean
+      titular_hipoteca:
+        type: object
+        additionalProperties:
+          type: boolean
       codi_postal_empadronament:
         type: object
         additionalProperties:
@@ -656,47 +680,87 @@ definitions:
         type: object
         additionalProperties:
           type: integer
-      anys_empadronat_a_barcelona:
+      ingressos_bruts:
+        type: object
+        additionalProperties:
+          type: number
+      ingressos_bruts_familiars:
+        type: object
+        additionalProperties:
+          type: number
+      ingressos_bruts_ultims_sis_mesos:
+        type: object
+        additionalProperties:
+          type: number
+      ingressos_per_pnc:
+        type: object
+        additionalProperties:
+          type: number
+      AE_230_mensual:
+        type: object
+        additionalProperties:
+          type: number
+      compleix_criteris_AE230:
+        type: object
+        additionalProperties:
+          type: boolean
+      data_alta_padro_valida_AE_230:
+        type: object
+        additionalProperties:
+          type: boolean
+      ordre_del_menor:
         type: object
         additionalProperties:
           type: integer
-      ciutat_empadronament:
-        type: object
-        additionalProperties:
-          type: string
-      empadronat_a_la_ciutat_de_barcelona:
-        type: object
-        additionalProperties:
-          type: string
-      titular_contracte_de_lloguer:
+      solicitant_AE_230_valid:
         type: object
         additionalProperties:
           type: boolean
-      titular_hipoteca:
-        type: object
-        additionalProperties:
-          type: boolean
-      TA_01_00_00:
+      GA_246_02:
         type: object
         additionalProperties:
           type: number
-      solicitant_TA_01_00_00_valid:
-        type: object
-        additionalProperties:
-          type: boolean
-      TA_02_00_00:
+      RE_01_00_00:
         type: object
         additionalProperties:
           type: number
-      percep_ajut_serveis_socials_municipals:
+      GE_051_04_mensual:
+        type: object
+        additionalProperties:
+          type: number
+      pot_ser_solicitant_HG_077_04:
         type: object
         additionalProperties:
           type: boolean
-      percep_prestacio_menys_de_1080:
+      GE_051_02_mensual:
+        type: object
+        additionalProperties:
+          type: number
+      aturat:
         type: object
         additionalProperties:
           type: boolean
-      solicitant_TA_02_00_00_valid:
+      ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos:
+        type: object
+        additionalProperties:
+          type: boolean
+      major_de_45_anys:
+        type: object
+        additionalProperties:
+          type: boolean
+      pot_ser_solicitant_HE_077_00:
+        type: object
+        additionalProperties:
+          type: boolean
+      pot_ser_solicitant_HG_077_02:
+        type: object
+        additionalProperties:
+          type: boolean
+      pot_ser_solicitant_HG_077_02_i_victima_violencia_masclista:
+        type: object
+        additionalProperties:
+          type: boolean
+      pot_ser_solicitant_HE_02_01_00:
         type: object
         additionalProperties:
           type: boolean
@@ -736,78 +800,6 @@ definitions:
         type: object
         additionalProperties:
           type: boolean
-      GA_246_01:
-        type: object
-        additionalProperties:
-          type: number
-      GA_246:
-        type: object
-        additionalProperties:
-          type: boolean
-      es_menor_de_25:
-        type: object
-        additionalProperties:
-          type: boolean
-      temps_empadronat_habitatge_actual:
-        type: object
-        additionalProperties:
-          type: string
-          enum:
-          - no_empadronat
-          - menys_nou_mesos
-          - nou_mesos_o_mes
-      pot_ser_solicitant_HG_077_03:
-        type: object
-        additionalProperties:
-          type: boolean
-      pot_ser_solicitant_HE_077_00:
-        type: object
-        additionalProperties:
-          type: boolean
-      GE_051_03_mensual:
-        type: object
-        additionalProperties:
-          type: number
-      victima_violencia_de_genere:
-        type: object
-        additionalProperties:
-          type: boolean
-      RE_01_00_00:
-        type: object
-        additionalProperties:
-          type: number
-      GA_246_02:
-        type: object
-        additionalProperties:
-          type: number
-      AE_230_01_mensual:
-        type: object
-        additionalProperties:
-          type: number
-      pot_ser_solicitant_HC_01_00_00:
-        type: object
-        additionalProperties:
-          type: boolean
-      AE_230_mensual:
-        type: object
-        additionalProperties:
-          type: number
-      compleix_criteris_AE230:
-        type: object
-        additionalProperties:
-          type: boolean
-      data_alta_padro_valida_AE_230:
-        type: object
-        additionalProperties:
-          type: boolean
-      ordre_del_menor:
-        type: object
-        additionalProperties:
-          type: integer
-      solicitant_AE_230_valid:
-        type: object
-        additionalProperties:
-          type: boolean
       esta_o_ha_estat_en_erto:
         type: object
         additionalProperties:
@@ -820,38 +812,6 @@ definitions:
         type: object
         additionalProperties:
           type: boolean
-      pot_ser_solicitant_HG_077_04:
-        type: object
-        additionalProperties:
-          type: boolean
-      pot_ser_solicitant_HG_077_02:
-        type: object
-        additionalProperties:
-          type: boolean
-      pot_ser_solicitant_HG_077_02_i_victima_violencia_masclista:
-        type: object
-        additionalProperties:
-          type: boolean
-      GE_051_02_mensual:
-        type: object
-        additionalProperties:
-          type: number
-      aturat:
-        type: object
-        additionalProperties:
-          type: boolean
-      ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos:
-        type: object
-        additionalProperties:
-          type: boolean
-      major_de_45_anys:
-        type: object
-        additionalProperties:
-          type: boolean
-      GA_234_01:
-        type: object
-        additionalProperties:
-          type: number
       GE_051_mensual:
         type: object
         additionalProperties:
@@ -888,14 +848,26 @@ definitions:
         type: object
         additionalProperties:
           type: boolean
-      GA_234:
+      pot_ser_solicitant_HG_077_03:
         type: object
         additionalProperties:
           type: boolean
-      sentirse_sol:
+      AE_230_01_mensual:
         type: object
         additionalProperties:
-          type: boolean
+          type: number
+      GA_234_02:
+        type: object
+        additionalProperties:
+          type: number
+      temps_empadronat_habitatge_actual:
+        type: object
+        additionalProperties:
+          type: string
+          enum:
+          - no_empadronat
+          - menys_nou_mesos
+          - nou_mesos_o_mes
       GE_051_01_mensual:
         type: object
         additionalProperties:
@@ -928,18 +900,58 @@ definitions:
         type: object
         additionalProperties:
           type: boolean
-      GE_051_04_mensual:
+      GE_051_03_mensual:
         type: object
         additionalProperties:
           type: number
-      pot_ser_solicitant_HE_02_01_00:
+      victima_violencia_de_genere:
         type: object
         additionalProperties:
           type: boolean
-      GA_234_02:
+      TA_02_00_00:
         type: object
         additionalProperties:
           type: number
+      percep_ajut_serveis_socials_municipals:
+        type: object
+        additionalProperties:
+          type: boolean
+      percep_prestacio_menys_de_1080:
+        type: object
+        additionalProperties:
+          type: boolean
+      solicitant_TA_02_00_00_valid:
+        type: object
+        additionalProperties:
+          type: boolean
+      es_menor_de_25:
+        type: object
+        additionalProperties:
+          type: boolean
+      TA_01_00_00:
+        type: object
+        additionalProperties:
+          type: number
+      solicitant_TA_01_00_00_valid:
+        type: object
+        additionalProperties:
+          type: boolean
+      GA_234:
+        type: object
+        additionalProperties:
+          type: boolean
+      sentirse_sol:
+        type: object
+        additionalProperties:
+          type: boolean
+      GA_246_01:
+        type: object
+        additionalProperties:
+          type: number
+      GA_246:
+        type: object
+        additionalProperties:
+          type: boolean
       EG_233_mensual:
         type: object
         additionalProperties:
@@ -960,6 +972,14 @@ definitions:
         type: object
         additionalProperties:
           type: number
+      GA_234_01:
+        type: object
+        additionalProperties:
+          type: number
+      pot_ser_solicitant_HC_01_00_00:
+        type: object
+        additionalProperties:
+          type: boolean
     additionalProperties: false
   Unitat_De_Convivencia:
     type: object
@@ -972,19 +992,67 @@ definitions:
         type: array
         items:
           type: string
-      valor_de_patrimoni:
-        type: object
-        additionalProperties:
-          type: integer
       codi_postal_habitatge:
         type: object
         additionalProperties:
           type: string
-      HG_077_04_01:
+      valor_de_patrimoni:
+        type: object
+        additionalProperties:
+          type: integer
+      HG_077_04:
         type: object
         additionalProperties:
           type: number
-      ha_rebut_una_notificacio_de_desnonament:
+      lloguer_inferior_al_maxim_per_demarcacio_HG_077_04:
+        type: object
+        additionalProperties:
+          type: boolean
+      HE_077_00:
+        type: object
+        additionalProperties:
+          type: number
+      lloguer_inferior_al_maxim_per_demarcacio_HE_077_00:
+        type: object
+        additionalProperties:
+          type: boolean
+      lloguer_superor_al_minim_HE_077_00:
+        type: object
+        additionalProperties:
+          type: boolean
+      HG_077_02:
+        type: object
+        additionalProperties:
+          type: boolean
+      lloguer_inferior_al_maxim_HG_077_02:
+        type: object
+        additionalProperties:
+          type: boolean
+      HE_02_01_00:
+        type: object
+        additionalProperties:
+          type: number
+      ingressos_no_inferiors_a_lloguer_HE_02_01_00:
+        type: object
+        additionalProperties:
+          type: boolean
+      lloguer_inferior_al_maxim_per_barcelona_HE_02_01_00:
+        type: object
+        additionalProperties:
+          type: boolean
+      HG_02_00_00:
+        type: object
+        additionalProperties:
+          type: number
+      quota_lloguer_inferior_al_maxim_HG_02_00_00:
+        type: object
+        additionalProperties:
+          type: boolean
+      HG_077_03:
+        type: object
+        additionalProperties:
+          type: boolean
+      quota_hipoteca_inferior_al_maxim_per_demarcacio_HG_077_03:
         type: object
         additionalProperties:
           type: boolean
@@ -1062,23 +1130,11 @@ definitions:
           - zona_c
           - zona_d
           - desconegut
-      HG_077_03:
-        type: object
-        additionalProperties:
-          type: boolean
-      quota_hipoteca_inferior_al_maxim_per_demarcacio_HG_077_03:
-        type: object
-        additionalProperties:
-          type: boolean
-      HE_077_00:
+      HG_077_04_01:
         type: object
         additionalProperties:
           type: number
-      lloguer_inferior_al_maxim_per_demarcacio_HE_077_00:
-        type: object
-        additionalProperties:
-          type: boolean
-      lloguer_superor_al_minim_HE_077_00:
+      ha_rebut_una_notificacio_de_desnonament:
         type: object
         additionalProperties:
           type: boolean
@@ -1091,42 +1147,6 @@ definitions:
         additionalProperties:
           type: boolean
       lloguer_inferior_al_maxim_HC_01_00_00:
-        type: object
-        additionalProperties:
-          type: boolean
-      HG_02_00_00:
-        type: object
-        additionalProperties:
-          type: number
-      quota_lloguer_inferior_al_maxim_HG_02_00_00:
-        type: object
-        additionalProperties:
-          type: boolean
-      HG_077_04:
-        type: object
-        additionalProperties:
-          type: number
-      lloguer_inferior_al_maxim_per_demarcacio_HG_077_04:
-        type: object
-        additionalProperties:
-          type: boolean
-      HG_077_02:
-        type: object
-        additionalProperties:
-          type: boolean
-      lloguer_inferior_al_maxim_HG_077_02:
-        type: object
-        additionalProperties:
-          type: boolean
-      HE_02_01_00:
-        type: object
-        additionalProperties:
-          type: number
-      ingressos_no_inferiors_a_lloguer_HE_02_01_00:
-        type: object
-        additionalProperties:
-          type: boolean
-      lloguer_inferior_al_maxim_per_barcelona_HE_02_01_00:
         type: object
         additionalProperties:
           type: boolean
@@ -1149,7 +1169,7 @@ definitions:
       familiars:
         type: array
         items:
-          type: object
+          type: string
       compleix_ingressos_maxims_rai:
         type: object
         additionalProperties:
@@ -1163,3 +1183,4 @@ definitions:
         items:
           type: string
     additionalProperties: false
+
