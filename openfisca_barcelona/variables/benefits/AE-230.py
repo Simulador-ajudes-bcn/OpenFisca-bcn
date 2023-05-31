@@ -23,7 +23,7 @@ def varem_irsc_016(nr_members):
             nr_members == 7,
             nr_members == 8,
             nr_members == 9,
-            nr_members >= 10
+            nr_members >= 10,
         ],
         [
             14341.91,

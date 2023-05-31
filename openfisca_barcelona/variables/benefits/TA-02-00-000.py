@@ -52,7 +52,10 @@ class solicitant_TA_02_00_00_valid(Variable):
             * es_empadronat_a_municipi_integrat_atm
             * (
                 demandant_ocupacio_llarga_durada
-                + (percep_ajut_serveis_socials_municipals * no_gaudeix_altres_prestacions)
+                + (
+                    percep_ajut_serveis_socials_municipals
+                    * no_gaudeix_altres_prestacions
+                )
             )
         )
 
