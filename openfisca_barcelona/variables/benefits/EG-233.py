@@ -185,9 +185,12 @@ class EG_233_mensual(Variable):
         patrimoni_familia_no_max = (
             persona.unitat_de_convivencia("valor_de_patrimoni", period.last_year) < 6
         )
-        es_empadronat_a_barcelona = (
-            persona("municipi_empadronament", period) == b"barcelona"
+        es_empadronat_a_cat = (
+            (persona("municipi_empadronament", period) == b"barcelona")
+            + (persona("municipi_empadronament", period) == b"municipis_atm")
+            + (persona("municipi_empadronament", period) == b"altres")
         )
+
         es_escolaritzat_entre_P3_i_4rt_ESO = persona(
             "es_escolaritzat_entre_P3_i_4rt_ESO", period
         )
@@ -222,7 +225,7 @@ class EG_233_mensual(Variable):
         )
         valor = (
             patrimoni_familia_no_max
-            * es_empadronat_a_barcelona
+            * es_empadronat_a_cat
             * compleix_els_requeriments
             * import_EG_233
         )
