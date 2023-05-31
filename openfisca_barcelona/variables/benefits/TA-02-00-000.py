@@ -47,11 +47,11 @@ class solicitant_TA_02_00_00_valid(Variable):
         )
 
         compleix_criteris = (
-            aturat
+            percep_prestacio_menys_de_1080
+            * aturat
             * es_empadronat_a_municipi_integrat_atm
             * (
-                percep_prestacio_menys_de_1080
-                + demandant_ocupacio_llarga_durada
+                demandant_ocupacio_llarga_durada
                 + (percep_ajut_serveis_socials_municipals * no_gaudeix_altres_prestacions)
             )
         )
