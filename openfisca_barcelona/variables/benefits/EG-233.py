@@ -182,6 +182,12 @@ class EG_233_mensual(Variable):
         return compleix_els_requeriments * import_EG_233
 
     def formula_2023(persona, period, parameters):
+        patrimoni_familia_no_max = (
+            persona.unitat_de_convivencia("valor_de_patrimoni", period.last_year) < 6
+        )
+        es_empadronat_a_barcelona = (
+            persona("municipi_empadronament", period) == b"barcelona"
+        )
         es_escolaritzat_entre_P3_i_4rt_ESO = persona(
             "es_escolaritzat_entre_P3_i_4rt_ESO", period
         )
@@ -214,5 +220,11 @@ class EG_233_mensual(Variable):
             [compleix_ajut_extraordinari, compleix_ajut_ordinari],
             [import_ajut_extraordinari, import_ajut_ordinari],
         )
+        valor = (
+            patrimoni_familia_no_max
+            * es_empadronat_a_barcelona
+            * compleix_els_requeriments
+            * import_EG_233
+        )
 
-        return compleix_els_requeriments * import_EG_233
+        return valor
