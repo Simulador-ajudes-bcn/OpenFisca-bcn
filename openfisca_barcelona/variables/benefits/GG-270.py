@@ -160,6 +160,22 @@ class solicitant_GG_270_valid(Variable):
         return compleix_criteris
 
 
+class GG_270_per_menors(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "Is this person is right age and is affected by violence"
+
+    def formula(persona, period, parameters):
+        major_18 = 18 <= persona("edat", period)
+        menor_23 = persona("edat", period) <= 23
+        between_18_23 =  major_18 + menor_23
+        es_victima_violencia_de_genere = persona(
+            "victima_violencia_de_genere", period
+        )
+        return between_18_23 * es_victima_violencia_de_genere
+
+
 class import_GG_270(Variable):
     value_type = float
     entity = Persona
@@ -195,6 +211,19 @@ class GG_270_mensual(Variable):
         import_ajuda_aquesta_persona = persona("import_GG_270", period)
 
         return (
+            es_solicitant_viable_GG_270
+            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
+            * import_ajuda_aquesta_persona
+        )
+
+    def formula_2023(persona, period, parameters):
+        es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
+        import_ajuda_maxim_familia = persona.familia_fins_a_segon_grau.max(
+            persona.familia_fins_a_segon_grau.members("import_GG_270", period)
+        )
+        import_ajuda_aquesta_persona = persona("import_GG_270", period)
+
+        return (persona("GG_270_per_menors", period)) + (
             es_solicitant_viable_GG_270
             * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
             * import_ajuda_aquesta_persona
