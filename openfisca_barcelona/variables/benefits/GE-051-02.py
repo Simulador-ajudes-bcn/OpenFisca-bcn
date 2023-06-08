@@ -50,9 +50,14 @@ class GE_051_02_mensual(Variable):
         inscrit_com_a_demandant_docupacio = persona(
             "inscrit_com_a_demandant_docupacio", period
         )
+        no_gaudeix_altres_prestacions = (
+                persona("gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", period)
+                == False
+        )
 
         compleix_els_requeriments = (
             requeriments_generals
+            * no_gaudeix_altres_prestacions
             * major_de_45_anys
             * ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos
             * inscrit_com_a_demandant_docupacio

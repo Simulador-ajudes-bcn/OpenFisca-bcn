@@ -78,7 +78,7 @@ class GE_051_01_mensual(Variable):
 
     def formula(persona, period, parameters):
         requeriments_generals = persona("GE_051_mensual", period)
-        discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) > 33
+        discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
         no_beneficiari_ajuts_per_violencia_de_genere = (
             persona("beneficiari_ajuts_per_violencia_de_genere", period) == False
         )

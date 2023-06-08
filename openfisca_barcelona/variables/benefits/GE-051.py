@@ -145,6 +145,9 @@ class GE_051_mensual(Variable):
             persona("percep_prestacions_incompatibles_amb_la_feina", period) == False
         )
         menor_de_65_anys = persona("edat", period) < 65
+        es_empadronat_a_esp = (
+                persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
+        )
 
         return (
             compleix_ingressos_maxims_rai
@@ -155,4 +158,5 @@ class GE_051_mensual(Variable):
             * no_se_li_ha_concedit_tres_ajudes_rai_anteriors
             * no_ingressat_en_centre_penitenciari
             * no_percep_prestacions_incompatibles_amb_la_feina
+            * es_empadronat_a_esp
         )
