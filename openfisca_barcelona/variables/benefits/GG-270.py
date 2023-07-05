@@ -169,10 +169,8 @@ class GG_270_per_menors(Variable):
     def formula(persona, period, parameters):
         major_18 = 18 <= persona("edat", period)
         menor_23 = persona("edat", period) <= 23
-        between_18_23 =  major_18 + menor_23
-        es_victima_violencia_de_genere = persona(
-            "victima_violencia_de_genere", period
-        )
+        between_18_23 = major_18 + menor_23
+        es_victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
         return between_18_23 * es_victima_violencia_de_genere
 
 
