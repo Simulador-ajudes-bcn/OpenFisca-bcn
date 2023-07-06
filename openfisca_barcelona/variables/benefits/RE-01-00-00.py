@@ -16,8 +16,8 @@ def clauNombreDeMebres(membres):
 
 def clauNombreDeMenors(menors):
     return select(
-        [menors == 1, menors == 2, menors == 3, menors >= 4],
-        ["un", "dos", "tres", "quatreomes"]
+        [menors == 0, menors == 1, menors == 2, menors == 3, menors >= 4],
+        ["cap", "un", "dos", "tres", "quatreomes"]
     )
 
 
@@ -28,7 +28,7 @@ class RE_01_00_00_monoparental_grau3_ingressos(Variable):
     definition_period = MONTH
     label = "Llindar ingresos per Ingrés Mínim Vital per families monoparentals amb grau 3 dependencia"
 
-    def formula(self, persona, period, parameters):
+    def formula(persona, period, parameters):
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
         grau_discapacitat = persona("grau_discapacitat", period) == 3
@@ -45,7 +45,7 @@ class RE_01_00_00_monoparental_ingressos(Variable):
     definition_period = MONTH
     label = "Llindar ingresos per Ingrés Mínim Vital per families monoparentals"
 
-    def formula(self, persona, period, parameters):
+    def formula(persona, period, parameters):
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
         grau_discapacitat = persona("grau_discapacitat", period) != 3
@@ -62,7 +62,7 @@ class RE_01_00_00_nomonoparental_ingressos(Variable):
     definition_period = MONTH
     label = "Llindar ingresos per Ingrés Mínim Vital per families no monoparentals"
 
-    def formula(self, persona, period, parameters):
+    def formula(persona, period, parameters):
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
         return parameters(period).benefits.RE01.llindars_ingressos_nomonoparental[
             clauNombreDeMebres(nr_membres)
