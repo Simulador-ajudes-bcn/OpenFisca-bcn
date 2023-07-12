@@ -51,8 +51,8 @@ class GE_051_02_mensual(Variable):
             "inscrit_com_a_demandant_docupacio", period
         )
         no_gaudeix_altres_prestacions = (
-                persona("gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", period)
-                == False
+            persona("gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", period)
+            == False
         )
 
         compleix_els_requeriments = (

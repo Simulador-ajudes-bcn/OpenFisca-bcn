@@ -146,7 +146,7 @@ class GE_051_mensual(Variable):
         )
         menor_de_65_anys = persona("edat", period) < 65
         es_empadronat_a_esp = (
-                persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
+            persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
         )
 
         return (
