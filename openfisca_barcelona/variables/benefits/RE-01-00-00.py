@@ -17,7 +17,7 @@ def clauNombreDeMebres(membres):
 def clauNombreDeMenors(menors):
     return select(
         [menors == 0, menors == 1, menors == 2, menors == 3, menors >= 4],
-        ["cap", "un", "dos", "tres", "quatreomes"]
+        ["cap", "un", "dos", "tres", "quatreomes"],
     )
 
 
@@ -33,9 +33,13 @@ class RE_01_00_00_monoparental_grau3_ingressos(Variable):
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
         grau_discapacitat = persona("grau_discapacitat", period) == 3
         nb_menors = persona.familia.nb_persons(Familia.MENOR)
-        return es_monoparental * grau_discapacitat * parameters(period).benefits.RE01.llindars_ingressos_monoparental_grau3[
-            clauNombreDeMenors(nb_menors)
-        ]
+        return (
+            es_monoparental
+            * grau_discapacitat
+            * parameters(period).benefits.RE01.llindars_ingressos_monoparental_grau3[
+                clauNombreDeMenors(nb_menors)
+            ]
+        )
 
 
 class RE_01_00_00_monoparental_ingressos(Variable):
@@ -50,9 +54,13 @@ class RE_01_00_00_monoparental_ingressos(Variable):
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
         grau_discapacitat = persona("grau_discapacitat", period) != 3
         nb_menors = persona.familia.nb_persons(Familia.MENOR)
-        return es_monoparental * grau_discapacitat * parameters(period).benefits.RE01.llindars_ingressos_monoparental[
-            clauNombreDeMenors(nb_menors)
-        ]
+        return (
+            es_monoparental
+            * grau_discapacitat
+            * parameters(period).benefits.RE01.llindars_ingressos_monoparental[
+                clauNombreDeMenors(nb_menors)
+            ]
+        )
 
 
 class RE_01_00_00_nomonoparental_ingressos(Variable):
@@ -180,7 +188,10 @@ class RE_01_00_00(Variable):
                 ingressos_bruts_familia
                 <= persona("RE_01_00_00_monoparental_ingressos", period)
             )
-            + (ingressos_bruts_familia <= persona("RE_01_00_00_nomonoparental_ingressos", period))
+            + (
+                ingressos_bruts_familia
+                <= persona("RE_01_00_00_nomonoparental_ingressos", period)
+            )
         )
 
         patrimoni_familia = persona.unitat_de_convivencia(
