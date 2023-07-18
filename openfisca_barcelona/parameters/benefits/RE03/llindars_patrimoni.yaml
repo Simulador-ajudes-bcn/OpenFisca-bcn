@@ -1,0 +1,20 @@
+un:
+  values:
+    2023-07-01:
+      value: 0
+dos:
+  values:
+    2023-07-01:
+      value: 42742.61
+tres:
+  values:
+    2023-07-01:
+      value: 54954.78
+quatre:
+  values:
+    2023-07-01:
+      value: 67166.94
+cincomes:
+  values:
+    2023-07-01:
+      value: 79379.12
