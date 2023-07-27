@@ -1,3 +1,4 @@
+from numpy import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 
@@ -28,14 +29,16 @@ class RE_03_00_00(Variable):
 
         major_17 = persona("edat", period) > 17
         menor_23 = persona("edat", period) < 23
+        menor = persona("edat", period) < 18
+
+        empadronat_a_estat_espanyol = (
+                persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
+        ).all()
+
         orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (
             persona.unitat_de_convivencia.nb_persons() == 1
         )
-        is_exception = major_17 * menor_23 * orfe_absolut
-
-        empadronat_a_estat_espanyol = (
-            persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
-        )
+        is_exception = major_17 * menor_23 * orfe_absolut * empadronat_a_estat_espanyol
 
         tipus_document_identitat = persona("tipus_document_identitat", period)
         amb_dni = (
@@ -54,7 +57,8 @@ class RE_03_00_00(Variable):
             "familia_ingressos_bruts", period.last_year
         )
 
-        hi_ha_menors = persona.familia.nb_persons(Familia.MENOR).any()
+        # hi_ha_menors = persona.familia.nb_persons(Familia.MENOR).any()  # Why it does not work?!
+        hi_ha_menors = menor.any()
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
 
         llindar_ingressos = parameters(period).benefits.RE03.llindars_ingressos[
@@ -80,4 +84,5 @@ class RE_03_00_00(Variable):
             * valid_document
             * compleix_nivell_ingressos
             * compleix_nivell_patrimoni
-        ) + is_exception
+            * logical_not(is_exception)
+        )

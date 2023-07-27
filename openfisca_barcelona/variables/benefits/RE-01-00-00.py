@@ -146,6 +146,7 @@ class RE_01_00_00(Variable):
     def formula_2023(persona, period, parameters):
         major_de_17_anys = persona("edat", period) > 17
         major_de_22_anys = persona("edat", period) > 22
+        menor_de_23_anys = persona("edat", period) < 23
         menor_de_30_anys = persona("edat", period) < 30
         major_de_30_anys = persona("edat", period) > 29
         vida_independent = persona("vida_independent", period)
@@ -173,7 +174,9 @@ class RE_01_00_00(Variable):
         )
         compleix_edat = major_de_22_anys + major_de_17_anys * (
             centre_tutelat + orfe_absolut
-        )
+        )  # This comparison is a bit strange (major_de_22_anys + major_de_17_anys)
+
+        prioritat_orfe_absolut = major_de_17_anys * menor_de_23_anys * (centre_tutelat + orfe_absolut)
 
         ingressos_bruts_familia = persona.familia(
             "familia_ingressos_bruts", period.last_year
@@ -202,7 +205,7 @@ class RE_01_00_00(Variable):
         ]
         compleix_nivell_patrimoni = patrimoni_familia <= llindar_patrimoni
 
-        compleix_els_requeriments = (
+        compleix_els_requeriments = prioritat_orfe_absolut + (
             compleix_edat
             * no_jubilat
             * compleix_vida_independent
