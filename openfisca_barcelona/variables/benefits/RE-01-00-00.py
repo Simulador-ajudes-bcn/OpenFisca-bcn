@@ -176,7 +176,9 @@ class RE_01_00_00(Variable):
             centre_tutelat + orfe_absolut
         )  # This comparison is a bit strange (major_de_22_anys + major_de_17_anys)
 
-        prioritat_orfe_absolut = major_de_17_anys * menor_de_23_anys * (centre_tutelat + orfe_absolut)
+        prioritat_orfe_absolut = (
+            major_de_17_anys * menor_de_23_anys * (centre_tutelat + orfe_absolut)
+        )
 
         ingressos_bruts_familia = persona.familia(
             "familia_ingressos_bruts", period.last_year

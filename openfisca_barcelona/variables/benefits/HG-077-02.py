@@ -73,7 +73,7 @@ class HG_077_02(Variable):
     unit = "currency"
     entity = UnitatDeConvivencia
     definition_period = MONTH
-    label = "AJUTS PER PERDUA D HABITATGE PER DESNONAMENT O EXECUCIO HIPOTECARIA"
+    label = "AJUTS PER PERDUA D HABITATGE PER DESNONAMENT O EXECUCIO HIPOTECARIA (pdf: HG-04-0)"
 
     def formula(unitatDeConvivencia, period, legislation):
         nr_membres = unitatDeConvivencia.nb_persons()

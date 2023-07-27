@@ -49,3 +49,23 @@ class titular_hipoteca(Variable):
     entity = Persona
     definition_period = MONTH
     label = "is the user who owns the house and has a mortage"
+
+
+class RelacioHabitatge(Enum):
+    llogater = "llogater"
+    propietari = "propietari"
+    propietari_hipoteca = "propietari_hipoteca"
+    no_en_te = "no_en_te"
+    cessio = "cessio"
+    lloguer_habitacio = "lloguer_habitacio"
+    cessio_habitacio = "cessio_habitacio"
+    altres = "altres"
+
+
+class relacio_habitatge(Variable):
+    value_type = Enum
+    possible_values = RelacioHabitatge
+    default_value = RelacioHabitatge.altres
+    entity = UnitatDeConvivencia
+    label = "housing situation"
+    definition_period = MONTH

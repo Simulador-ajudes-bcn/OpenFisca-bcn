@@ -32,7 +32,7 @@ class RE_03_00_00(Variable):
         menor = persona("edat", period) < 18
 
         empadronat_a_estat_espanyol = (
-                persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
+            persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
         ).all()
 
         orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (

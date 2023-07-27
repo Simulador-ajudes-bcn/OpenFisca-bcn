@@ -70,7 +70,7 @@ class HG_02_00_00(Variable):
     unit = "currency"
     entity = UnitatDeConvivencia
     definition_period = MONTH
-    label = "AJUTS ESPECIAL URGENCIA DEUTE LLOGUER COVID19"
+    label = "AJUTS ESPECIAL URGENCIA DEUTE LLOGUER COVID19 (pdf: HG-02-00)"
 
     def formula(unitatDeConvivencia, period, parameters):
         poden_solicitar = unitatDeConvivencia.members(

@@ -1,0 +1,5 @@
+description: "Rendes anuals de la unitat de convivència majors de 65"
+reference: openfisca
+values:
+  2023-07-01:
+    value: 23725.79

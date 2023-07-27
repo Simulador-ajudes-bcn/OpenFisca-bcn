@@ -1,0 +1,28 @@
+barcelona_ciutat:
+  values:
+    2023-07-01:
+      value: 900
+barcelona_provincia:
+  values:
+    2023-07-01:
+      value: 650
+desconeguda:
+  values:
+    2017-01-01:
+      value: 0
+girona:
+  values:
+    2023-07-01:
+      value: 650
+lleida:
+  values:
+    2023-07-01:
+      value: 600
+terres_de_lebre:
+  values:
+    2023-07-01:
+      value: 600
+tarragona:
+  values:
+    2023-07-01:
+      value: 600
