@@ -59,7 +59,7 @@ class HG_077_03(Variable):
     unit = "currency"
     entity = UnitatDeConvivencia
     definition_period = MONTH
-    label = "AJUTS ESPECIAL URGENCIA AMORTITZACIO HIPOTECARIA"
+    label = "AJUTS ESPECIAL URGENCIA AMORTITZACIO HIPOTECARIA - Habitatge: Deute de quotes hipotecàries"
 
     def formula(unitatDeConvivencia, period, legislation):
         nr_membres = unitatDeConvivencia.nb_persons()

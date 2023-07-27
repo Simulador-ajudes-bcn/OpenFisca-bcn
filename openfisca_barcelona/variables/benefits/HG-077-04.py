@@ -68,7 +68,7 @@ class HG_077_04(Variable):
     unit = "currency"
     entity = UnitatDeConvivencia
     definition_period = MONTH
-    label = "AJUTS LLOGUER ESPECIAL URGENCIA"
+    label = "Prestacions econòmiques d’especial urgència - Habitatge: Deutes de rendes de lloguer"
 
     def formula(unitatDeConvivencia, period, legislation):
         nr_membres = unitatDeConvivencia.nb_persons()

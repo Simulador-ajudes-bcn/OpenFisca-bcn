@@ -116,9 +116,11 @@ class HG_02_00_00(Variable):
         quota_lloguer_inferior_al_maxim_HG_02_00_00 = unitatDeConvivencia(
             "quota_lloguer_inferior_al_maxim_HG_02_00_00", period
         )
-        demarcacio_de_lhabitatge = unitatDeConvivencia(
-            "demarcacio_de_lhabitatge", period
-        )
+
+        # demarcacio_de_lhabitatge = unitatDeConvivencia(
+        #     "demarcacio_de_lhabitatge", period
+        # )
+
         resident_a_barcelona_ciutat = (
             unitatDeConvivencia("demarcacio_de_lhabitatge", period)
             == demarcacioDeLHabitatge.barcelona_ciutat
