@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "openfisca-barcelona"
+version = "2.0.0"
+description = "OpenFisca tax and benefit system for Barcelona"
+authors = ["Jamgo <info@jamgo.coop>"]
+license = "https://www.gnu.org/licenses/agpl-3.0.html"
+readme = "README.md"
+packages = [{include = "openfisca_barcelona"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+openfisca-core = {version = "41.0.0", extras = ["web-api"]}
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

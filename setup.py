@@ -7,7 +7,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="OpenFisca-Barcelona",
-    version="1.0.0",
+    version="2.0.0",
     author="OpenFisca Team",
     author_email="contact@openfisca.fr",
     description="OpenFisca tax and benefit system for Barcelona",
@@ -21,9 +21,8 @@ setup(
     },
     include_package_data=True,  # Will read MANIFEST.in
     install_requires=[
-        "gunicorn >=20.0.0,<21.0.0",
-        "Werkzeug >=1.0.0, <2.0.0",
-        "OpenFisca-Core[web-api] >=34.0, <35.0",
+        "gunicorn ==21.2.0",
+        "OpenFisca-Core[web-api] ==41.0.0",
     ],
     extras_require={
         "test": [
