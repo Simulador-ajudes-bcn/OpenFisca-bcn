@@ -59,7 +59,7 @@ class HG_077_03(Variable):
     unit = "currency"
     entity = UnitatDeConvivencia
     definition_period = MONTH
-    label = "AJUTS ESPECIAL URGENCIA AMORTITZACIO HIPOTECARIA - Habitatge: Deute de quotes hipotecàries"
+    label = "AJUTS ESPECIAL URGENCIA AMORTITZACIO HIPOTECARIA - Habitatge: Deute de quotes hipotecàries (pdf: HG-01)"
 
     def formula(unitatDeConvivencia, period, legislation):
         nr_membres = unitatDeConvivencia.nb_persons()
@@ -76,9 +76,7 @@ class HG_077_03(Variable):
         ingressos_bruts = unitatDeConvivencia.members(
             "ingressos_bruts_ultims_sis_mesos", period
         )
-        ingressos_familia_mensuals = (
-            unitatDeConvivencia.sum(ingressos_bruts) / 6 / nr_membres
-        )
+        ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 6
 
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period) > 33
         dependencies = unitatDeConvivencia.members("grau_dependencia", period) == 3
@@ -116,6 +114,11 @@ class HG_077_03(Variable):
             "quota_hipoteca_inferior_al_maxim_per_demarcacio_HG_077_03", period
         )
 
+        deute_lloguer = (
+            unitatDeConvivencia("existeix_deute_en_el_pagament_del_lloguer", period)
+            == True
+        )
+
         return (
             existeix_solicitant_viable
             * resident_a_barcelona_ciutat
@@ -125,4 +128,5 @@ class HG_077_03(Variable):
             * no_tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
             * no_relacio_de_parentiu_amb_el_propietari
             * quota_hipoteca_inferior_al_maxim_per_demarcacio_HG_077_03
+            * deute_lloguer
         )

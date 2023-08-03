@@ -1,3 +1,4 @@
+from numpy import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 
@@ -120,6 +121,12 @@ class HC_01_00_00(Variable):
             == False
         )
 
+        no_oferta_habitatge = logical_not(
+            unitatDeConvivencia(
+                "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada", period
+            )
+        )
+
         return (
             existeix_solicitant_viable
             * ingressos_bruts_dins_barems
@@ -129,4 +136,5 @@ class HC_01_00_00(Variable):
             * no_es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge
             * no_tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
             * no_relacio_de_parentiu_amb_el_propietari
+            * no_oferta_habitatge
         )

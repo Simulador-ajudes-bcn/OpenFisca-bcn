@@ -1,3 +1,4 @@
+from numpy import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 from openfisca_barcelona.variables.benefits.H import demarcacioDeLHabitatge
@@ -126,6 +127,20 @@ class HG_02_00_00(Variable):
             == demarcacioDeLHabitatge.barcelona_ciutat
         )
 
+        deute_lloguer = (
+            unitatDeConvivencia("existeix_deute_en_el_pagament_del_lloguer", period)
+            == True
+        )
+
+        sense_oferta_publica = logical_not(
+            unitatDeConvivencia(
+                "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada", period
+            )
+            + unitatDeConvivencia(
+                "es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge", period
+            )
+        )
+
         return (
             existeix_solicitant_viable
             * ingressos_bruts_dins_barems
@@ -134,4 +149,6 @@ class HG_02_00_00(Variable):
             * no_tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
             * no_relacio_de_parentiu_amb_el_propietari
             * quota_lloguer_inferior_al_maxim_HG_02_00_00
+            * deute_lloguer
+            * sense_oferta_publica
         )

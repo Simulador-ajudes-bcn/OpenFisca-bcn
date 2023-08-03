@@ -88,9 +88,7 @@ class HG_077_02(Variable):
         ingressos_bruts = unitatDeConvivencia.members(
             "ingressos_bruts_ultims_sis_mesos", period
         )
-        ingressos_familia_mensuals = (
-            unitatDeConvivencia.sum(ingressos_bruts) / 6 / nr_membres
-        )
+        ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 6
 
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period) > 33
         dependencies = unitatDeConvivencia.members("grau_dependencia", period) == 3

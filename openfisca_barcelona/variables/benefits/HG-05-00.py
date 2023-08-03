@@ -1,12 +1,8 @@
-from numpy import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 from openfisca_barcelona.variables.benefits.H import (
-    clauIRSCPonderat,
-    clauMultiplicadors,
     demarcacioDeLHabitatge,
 )
-from openfisca_barcelona.variables.housing import RelacioHabitatge
 
 
 def clauNombreDeMebres(membres):
@@ -16,7 +12,7 @@ def clauNombreDeMebres(membres):
     )
 
 
-class lloguer_inferior_al_maxim_per_barcelona_HE_02_01_00(Variable):
+class lloguer_inferior_al_maxim_per_barcelona_HG_05_00(Variable):
     value_type = bool
     entity = UnitatDeConvivencia
     definition_period = MONTH
@@ -37,7 +33,7 @@ class lloguer_inferior_al_maxim_per_barcelona_HE_02_01_00(Variable):
         )
 
 
-class ingressos_no_inferiors_a_lloguer_HE_02_01_00(Variable):
+class ingressos_no_inferiors_a_lloguer_HG_05_00(Variable):
     value_type = bool
     entity = UnitatDeConvivencia
     definition_period = MONTH
@@ -54,7 +50,7 @@ class ingressos_no_inferiors_a_lloguer_HE_02_01_00(Variable):
         return import_del_lloguer <= ingressos_familia_mensuals
 
 
-class pot_ser_solicitant_HE_02_01_00(Variable):
+class pot_ser_solicitant_HG_05_00(Variable):
     value_type = bool
     entity = Persona
     definition_period = MONTH
@@ -83,7 +79,7 @@ class pot_ser_solicitant_HE_02_01_00(Variable):
         )
 
 
-class HE_02_01_00(Variable):
+class HG_05_00(Variable):
     value_type = float
     unit = "currency"
     entity = UnitatDeConvivencia
@@ -93,7 +89,7 @@ class HE_02_01_00(Variable):
     def formula(unitatDeConvivencia, period, parameters):
         nr_membres = unitatDeConvivencia.nb_persons()
         pot_solicitar = unitatDeConvivencia.members(
-            "pot_ser_solicitant_HE_02_01_00", period
+            "pot_ser_solicitant_HG_05_00", period
         )
         existeix_solicitant_viable = unitatDeConvivencia.any(pot_solicitar)
         no_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit = (
@@ -115,14 +111,14 @@ class HE_02_01_00(Variable):
             unitatDeConvivencia("ha_pagat_almenys_3_quotes_del_lloguer", period) == True
         )
         lloguer_inferior_al_maxim = unitatDeConvivencia(
-            "lloguer_inferior_al_maxim_per_barcelona_HE_02_01_00", period
+            "lloguer_inferior_al_maxim_per_barcelona_HG_05_00", period
         )
         resident_a_barcelona_ciutat = (
             unitatDeConvivencia("demarcacio_de_lhabitatge", period)
             == demarcacioDeLHabitatge.barcelona_ciutat
         )
         ingressos_no_inferiors_a_lloguer = unitatDeConvivencia(
-            "ingressos_no_inferiors_a_lloguer_HE_02_01_00", period
+            "ingressos_no_inferiors_a_lloguer_HG_05_00", period
         )
 
         ingressos_bruts = unitatDeConvivencia.members(
@@ -148,75 +144,11 @@ class HE_02_01_00(Variable):
 
     def formula_2023(unitatDeConvivencia, period, parameters):
         pot_solicitar = unitatDeConvivencia.members(
-            "pot_ser_solicitant_HE_02_01_00", period
-        )
-        existeix_solicitant_viable = unitatDeConvivencia.any(pot_solicitar)
-        no_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit = (
-            unitatDeConvivencia(
-                "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit",
-                period,
-            )
-            == False
-        )
-        no_relacio_de_parentiu_amb_el_propietari = (
-            unitatDeConvivencia("relacio_de_parentiu_amb_el_propietari", period)
-            == False
-        )
-        no_deute_lloguer = (
-            unitatDeConvivencia("existeix_deute_en_el_pagament_del_lloguer", period)
-            == False
-        )
-        ha_pagat_almenys_3_quotes_del_lloguer = (
-            unitatDeConvivencia("ha_pagat_almenys_3_quotes_del_lloguer", period) == True
+            "pot_ser_solicitant_HG_05_00", period
+        ).any()
+
+        pot_solicitar_ajuda_lloguer = unitatDeConvivencia(
+            "pot_solicitar_ajudes_lloguer", period
         )
 
-        demarcacio_de_lhabitatge = unitatDeConvivencia(
-            "demarcacio_de_lhabitatge", period
-        )
-        import_del_lloguer = unitatDeConvivencia("import_del_lloguer", period)
-        lloger_inferior_habitatge_a_limit_area = (
-            import_del_lloguer
-            <= parameters(period).benefits.HE02.import_lloguer_habitatge[
-                demarcacio_de_lhabitatge
-            ]
-        )
-        lloger_inferior_habitacio_a_limit_area = (
-            import_del_lloguer
-            <= parameters(period).benefits.HE02.import_lloguer_habitacio[
-                demarcacio_de_lhabitatge
-            ]
-        )
-
-        is_habitacio = (
-            unitatDeConvivencia("relacio_habitatge", period) == RelacioHabitatge.lloguer_habitacio
-        ) + (unitatDeConvivencia("relacio_habitatge", period) == RelacioHabitatge.cessio_habitacio)
-
-        lloger_inferior_a_limit_area = (
-            is_habitacio * lloger_inferior_habitacio_a_limit_area
-        ) + (logical_not(is_habitacio) * lloger_inferior_habitatge_a_limit_area)
-
-        resident_a_barcelona_ciutat = (
-            unitatDeConvivencia("demarcacio_de_lhabitatge", period)
-            == demarcacioDeLHabitatge.barcelona_ciutat
-        )
-        ingressos_no_inferiors_a_lloguer = unitatDeConvivencia(
-            "ingressos_no_inferiors_a_lloguer_HE_02_01_00", period
-        )
-
-        ingressos_bruts = unitatDeConvivencia.members(
-            "ingressos_bruts", period.last_year
-        )
-        ingressos_familia = unitatDeConvivencia.sum(ingressos_bruts)
-        nivell_ingressos_maxim = parameters(period).benefits.HE02.renda_anual_maxima_uc
-        ingressos_compleix_maxim = ingressos_familia <= nivell_ingressos_maxim
-
-        return (
-            existeix_solicitant_viable
-            * lloger_inferior_a_limit_area
-            * (no_deute_lloguer + ha_pagat_almenys_3_quotes_del_lloguer)
-            * no_relacio_de_parentiu_amb_el_propietari
-            * no_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
-            * resident_a_barcelona_ciutat
-            * ingressos_no_inferiors_a_lloguer
-            * ingressos_compleix_maxim
-        )
+        return pot_solicitar * pot_solicitar_ajuda_lloguer
