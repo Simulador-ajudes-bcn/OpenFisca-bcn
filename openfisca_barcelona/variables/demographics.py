@@ -18,22 +18,6 @@ class edat(Variable):
     definition_period = MONTH
     label = "Person's age (in years)"
 
-    # A person's age is computed according to its birth date.
-    def formula(persona, period, legislation):
-        data_naixement = persona("data_naixement", period)
-        return (np.datetime64(period.date) - data_naixement).astype("timedelta64[Y]")
-
-
-# This variable is a pure input: it doesn't have a formula
-class data_naixement(Variable):
-    value_type = (
-        date  # By default, is no value is set for a simulation, we consider the
-    )
-    # people involved in a simulation to be born on the 1st of Jan 1970.
-    entity = Persona
-    label = "Birth date"
-    definition_period = ETERNITY  # This     variable cannot change over time.
-
 
 class data_alta_padro(Variable):
     value_type = date
