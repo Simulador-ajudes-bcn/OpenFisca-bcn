@@ -214,7 +214,7 @@ class GG_270_mensual(Variable):
             * import_ajuda_aquesta_persona
         )
 
-    def formula_2023(persona, period, parameters):
+    def formula_2023(persona, period, parameters):  # TODO: Test
         es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
         import_ajuda_maxim_familia = persona.familia_fins_a_segon_grau.max(
             persona.familia_fins_a_segon_grau.members("import_GG_270", period)

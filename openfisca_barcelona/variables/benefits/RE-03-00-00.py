@@ -24,7 +24,7 @@ class RE_03_00_00(Variable):
     definition_period = MONTH
     label = "Ingrés Mínim Vital (IMV) – Complement d’ajuda per a la infantesa"
 
-    def formula_2023_07_01(persona, period, parameters):
+    def formula_2023_07_01(persona, period, parameters):  # TODO: Test
         major_23 = persona("edat", period) >= 23
 
         major_17 = persona("edat", period) > 17

@@ -40,7 +40,7 @@ class HG_06_00(Variable):
     definition_period = MONTH
     label = "Subvencions per al pagament del lloguer o preu de cessió d’habitatge o habitació destinades a persones de 36 a 64 anys (pdf: HG_06_00)"
 
-    def formula_2023_07_01(unitatDeConvivencia, period, parameters):
+    def formula_2023_07_01(unitatDeConvivencia, period, parameters):  # TODO: Test
         pot_solicitar = unitatDeConvivencia.members(
             "pot_ser_solicitant_HG_06_00", period
         ).any()

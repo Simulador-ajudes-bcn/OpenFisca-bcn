@@ -142,7 +142,7 @@ class HG_05_00(Variable):
             * ingressos_compleix_maxim
         )
 
-    def formula_2023(unitatDeConvivencia, period, parameters):
+    def formula_2023(unitatDeConvivencia, period, parameters):  # TODO: Test
         pot_solicitar = unitatDeConvivencia.members(
             "pot_ser_solicitant_HG_05_00", period
         ).any()
