@@ -19,7 +19,7 @@ class solicitant_TA_01_00_00_valid(Variable):
         return compleix_criteris
 
 
-class TA_01_00_00(Variable):
+class TA_01_00(Variable):
     value_type = float
     unit = "currency"
     entity = Persona

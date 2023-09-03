@@ -77,12 +77,12 @@ class RE_01_00_00_nomonoparental_ingressos(Variable):
         ]
 
 
-class RE_01_00_00(Variable):
+class RE_01_00(Variable):
     value_type = float
     unit = "currency"
     entity = Persona
     definition_period = MONTH
-    label = "RE_01_00_00 - Ingrés Mínim Vital"
+    label = "RE_01_00 - Ingrés Mínim Vital"
 
     def formula(persona, period, parameters):
         major_de_17_anys = persona("edat", period) > 17

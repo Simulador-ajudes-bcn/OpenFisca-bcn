@@ -17,7 +17,7 @@ def clauNombreDeMebresPatrimoni(menors):
     )
 
 
-class RE_03_00_00(Variable):
+class RE_03_00(Variable):
     value_type = float
     unit = "currency"
     entity = Persona
