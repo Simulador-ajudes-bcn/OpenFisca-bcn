@@ -23,7 +23,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [430]
+    GE_051_03: [430]
 - name: Persona amb ingressos superiors a 530 no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -49,7 +49,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que no és victima de violència de gènere no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -75,7 +75,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que no és desocupatada no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -101,7 +101,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que ha rebut una RAI en els ultims 12m no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -127,7 +127,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que ha rebut tres RAIs no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -153,7 +153,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que treballa per compte propi no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -179,7 +179,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que és en ingrés penitenciari no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -205,7 +205,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que reb prestacions incompatibles no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -231,7 +231,7 @@
         percep_prestacions_incompatibles_amb_la_feina: true
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]
 - name: Persona que és beneficiaria de programes d'ocupació per a violència de genere a no reb l'ajuda
   description: RAI 3 - Per víctimes de violència de gènere o domèstica
   period: 2017-01
@@ -257,4 +257,4 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: true
   output:
-    GE_051_03_mensual: [0]
+    GE_051_03: [0]

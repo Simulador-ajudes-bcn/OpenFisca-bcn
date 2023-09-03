@@ -14,6 +14,7 @@
       ha_perdut_lhabitatge_en_els_ultims_2_anys: false
       zona_de_lhabitatge: zona_a
       demarcacio_de_lhabitatge: barcelona_ciutat
+      existeix_deute_en_el_pagament_del_lloguer: true
     familia_fins_a_segon_grau:
       familiars: [adult]
     persones:
@@ -26,7 +27,7 @@
         municipi_empadronament: barcelona
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [1]
+    HG_02_00: [1]
 
 - name: Persona ha estat sota ERTO i amb dependencia rep l'ajuda
   description: Ajuda lloguer covid19
@@ -44,6 +45,7 @@
       ha_perdut_lhabitatge_en_els_ultims_2_anys: false
       zona_de_lhabitatge: zona_a
       demarcacio_de_lhabitatge: barcelona_ciutat
+      existeix_deute_en_el_pagament_del_lloguer: true
     familia_fins_a_segon_grau:
       familiars: [adult]
     persones:
@@ -57,7 +59,7 @@
         esta_o_ha_estat_en_erto: true
         grau_dependencia: 3
   output:
-    HG_02_00_00: [1]
+    HG_02_00: [1]
 
 - name: Persona ha estat sota ERTO i amb discapacitat rep l'ajuda
   description: Ajuda lloguer covid19
@@ -75,6 +77,7 @@
       ha_perdut_lhabitatge_en_els_ultims_2_anys: false
       zona_de_lhabitatge: zona_a
       demarcacio_de_lhabitatge: barcelona_ciutat
+      existeix_deute_en_el_pagament_del_lloguer: true
     familia_fins_a_segon_grau:
       familiars: [adult]
     persones:
@@ -88,7 +91,7 @@
         esta_o_ha_estat_en_erto: true
         grau_discapacitat: 40
   output:
-    HG_02_00_00: [1]
+    HG_02_00: [1]
 
 - name: Persona en atur rep l'ajuda
   description: Ajuda lloguer covid19
@@ -106,6 +109,7 @@
       ha_perdut_lhabitatge_en_els_ultims_2_anys: false
       zona_de_lhabitatge: zona_a
       demarcacio_de_lhabitatge: barcelona_ciutat
+      existeix_deute_en_el_pagament_del_lloguer: true
     familia_fins_a_segon_grau:
       familiars: [adult]
     persones:
@@ -119,7 +123,7 @@
         esta_o_ha_estat_en_erto: false
         situacio_laboral: aturat
   output:
-    HG_02_00_00: [1]
+    HG_02_00: [1]
 
 - name: 2 Persones amb 1 ERTO rep l'ajuda
   description: Ajuda lloguer covid19
@@ -137,6 +141,7 @@
       ha_perdut_lhabitatge_en_els_ultims_2_anys: false
       zona_de_lhabitatge: zona_a
       demarcacio_de_lhabitatge: barcelona_ciutat
+      existeix_deute_en_el_pagament_del_lloguer: true
     familia_fins_a_segon_grau:
       familiars: [adult1, adult2]
     persones:
@@ -157,7 +162,7 @@
         municipi_empadronament: barcelona
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [1]
+    HG_02_00: [1]
 
 - name: 2 Persones amb 1 ERTO ingressos per damunt del limit rep l'ajuda
   description: Ajuda lloguer covid19
@@ -195,7 +200,7 @@
         municipi_empadronament: barcelona
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [0]
+    HG_02_00: [0]
 
 - name: Persona ha estat sota ERTO però amb ingressos damunt del llindar NO rep l'ajuda
   description: Ajuda lloguer covid19
@@ -225,7 +230,7 @@
         municipi_empadronament: barcelona
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [0]
+    HG_02_00: [0]
 
 - name: Persona ha estat sota ERTO però amb lloguer damunt del llindar NO rep l'ajuda
   description: Ajuda lloguer covid19
@@ -255,7 +260,7 @@
         municipi_empadronament: barcelona
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [0]
+    HG_02_00: [0]
 
 - name: Persona ha estat sota ERTO però habitatge fora de barcelona NO rep l'ajuda
   description: Ajuda lloguer covid19
@@ -285,7 +290,7 @@
         municipi_empadronament: barcelona
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [0]
+    HG_02_00: [0]
 
 - name: Persona ha estat sota ERTO però empadronat fora de barcelona NO rep l'ajuda
   description: Ajuda lloguer covid19
@@ -315,7 +320,7 @@
         municipi_empadronament: municipis_atm
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [0]
+    HG_02_00: [0]
 
 - name: Persona ha estat sota ERTO però sense lloguer NO rep l'ajuda
   description: Ajuda lloguer covid19
@@ -344,4 +349,4 @@
         municipi_empadronament: barcelona
         esta_o_ha_estat_en_erto: true
   output:
-    HG_02_00_00: [0]
+    HG_02_00: [0]

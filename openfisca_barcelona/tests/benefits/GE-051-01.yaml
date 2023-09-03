@@ -13,7 +13,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 6000
         situacio_laboral: aturat
@@ -27,7 +27,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [430]
+    GE_051_01: [430]
 - name: Persones amb tots els condicionants reben l'ajuda
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -43,7 +43,7 @@
       familiars: [adult1, adult2]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 6000
         situacio_laboral: aturat
@@ -57,7 +57,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
       adult2:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 6000
         situacio_laboral: aturat
@@ -71,7 +71,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [430, 430]
+    GE_051_01: [430, 430]
 - name: Persona sense discapacitat no reb l'ajuda
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -100,7 +100,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, ha_esgotat_prestacio_de_desocupacio
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -129,7 +129,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, inscrit_com_a_demandant_docupacio_mes_de_12_mesos
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -158,7 +158,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, inscrit_com_a_demandant_docupacio_mes_de_12_mesos
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -187,7 +187,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, ha_estat_beneficiari_de_la_rai_en_els_ultims_12_mesos
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -216,7 +216,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, ha_estat_beneficiari_de_les_tres_rai_anteriors
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -245,7 +245,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, treballa_per_compte_propi
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -274,7 +274,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, ingressat_en_centre_penitenciari
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -303,7 +303,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, percep_prestacions_incompatibles_amb_la_feina
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -332,7 +332,7 @@
         percep_prestacions_incompatibles_amb_la_feina: true
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona no reb l'ajuda, beneficiari_ajuts_per_violencia_de_genere
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2017-01
@@ -361,7 +361,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: true
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]
 - name: Persona amb tots els condicionants rep l'ajuda al 2021
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2021-02
@@ -377,7 +377,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 8500
         situacio_laboral: aturat
@@ -391,7 +391,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [451.92]
+    GE_051_01: [451.92]
 - name: Persona amb tots els condicionants però excedeix ingressos no rep l'ajuda al 2021
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2021-02
@@ -407,7 +407,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 8560
         situacio_laboral: aturat
@@ -421,4 +421,4 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_01_mensual: [0]
+    GE_051_01: [0]

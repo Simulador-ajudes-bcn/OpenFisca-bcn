@@ -13,7 +13,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 6000
         situacio_laboral: aturat
@@ -27,7 +27,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_04_mensual: [430]
+    GE_051_04: [430]
 - name: Persona amb tots els condicionants rep l'ajuda al 2021
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2021-02
@@ -43,7 +43,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 8500
         situacio_laboral: aturat
@@ -57,7 +57,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_04_mensual: [451.92]
+    GE_051_04: [451.92]
 - name: Persona amb sou per damunt del limit NO rep l'ajuda al 2021
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2021-02
@@ -73,7 +73,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 8600
         situacio_laboral: aturat
@@ -87,7 +87,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_04_mensual: [0]
+    GE_051_04: [0]
 - name: Unitat de 2 persones amb ingressos totals per damunt del limit NO rep l'ajuda al 2021
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2021-02
@@ -103,7 +103,7 @@
       familiars: [adult1, adult2]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 20000
         situacio_laboral: aturat
@@ -117,7 +117,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
       adult2:
-        data_naixement: '1963-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 600
         situacio_laboral: aturat
@@ -131,7 +131,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_04_mensual: [0, 0]
+    GE_051_04: [0, 0]
 - name: Unitat de 2 persones. la primera persona amb tots els condicionants rep l'ajuda al 2021
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2021-02
@@ -147,7 +147,7 @@
       familiars: [adult1, adult2]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 200
         situacio_laboral: aturat
@@ -161,7 +161,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
       adult2:
-        data_naixement: '1963-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 600
         situacio_laboral: treball_compte_propi
@@ -174,7 +174,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_04_mensual: [451.92, 0]
+    GE_051_04: [451.92, 0]
 - name: Unitat de 3 persones amb ingressos totals per damunt del limit NO rep l'ajuda al 2021
   description: RAI 1 - Ajuda discapacitats 33% o superior
   period: 2021-02
@@ -190,7 +190,7 @@
       familiars: [adult1, adult2]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 20000
         situacio_laboral: aturat
@@ -204,7 +204,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
       adult2:
-        data_naixement: '1963-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 600
         situacio_laboral: aturat
@@ -218,7 +218,7 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
       adult3:
-        data_naixement: '1962-01-15'
+        edat: 60
         ingressos_bruts:
           2020: 600
         situacio_laboral: aturat
@@ -232,4 +232,4 @@
         percep_prestacions_incompatibles_amb_la_feina: false
         beneficiari_ajuts_per_violencia_de_genere: false
   output:
-    GE_051_04_mensual: [0, 0, 451.92]
+    GE_051_04: [0, 0, 451.92]

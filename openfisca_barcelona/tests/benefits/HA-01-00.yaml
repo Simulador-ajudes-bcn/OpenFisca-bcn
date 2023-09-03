@@ -28,7 +28,7 @@
         titular_contracte_de_lloguer: true
         municipi_empadronament: barcelona
   output:
-    HC_01_00_00: [1]
+    HA_01_00: [1]
 
 - name: UdC de 2 persones amb tots els requeriments de HC-01-00-00 rep l'ajuda
   description: Prestacions especial urgencia derivades de la mediacio
@@ -67,7 +67,7 @@
         titular_contracte_de_lloguer: false
         municipi_empadronament: barcelona
   output:
-    HC_01_00_00: [1]
+    HA_01_00: [1]
 
 - name: UdC de 2 persones amb ingressos superiors al llindar NO rep l'ajuda
   description: Ajuda lloguer just
@@ -105,7 +105,7 @@
         titular_contracte_de_lloguer: false
         municipi_empadronament: altres
   output:
-    HC_01_00_00: [0]
+    HA_01_00: [0]
 
 - name: Persona amb lloguer superior al llindar NO rep l'ajuda
   description: Ajuda lloguer just
@@ -136,7 +136,7 @@
         titular_contracte_de_lloguer: true
         municipi_empadronament: altres
   output:
-    HC_01_00_00: [0]
+    HA_01_00: [0]
 
 - name: Persona resident fora de barcelona NO rep l'ajuda
   description: Prestacions especial urgencia derivades de la mediacio
@@ -168,4 +168,4 @@
         titular_contracte_de_lloguer: true
         municipi_empadronament: altres
   output:
-    HC_01_00_00: [0]
+    HA_01_00: [0]

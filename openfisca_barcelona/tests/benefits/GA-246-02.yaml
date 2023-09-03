@@ -11,7 +11,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 9000
         situacio_laboral: aturat
@@ -41,7 +41,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 18000
         situacio_laboral: aturat
@@ -70,7 +70,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 9000
         situacio_laboral: aturat
@@ -99,7 +99,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 55
         ingressos_bruts:
           2016: 9000
         situacio_laboral: aturat
@@ -127,7 +127,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1931-01-15'
+        edat: 80
         ingressos_bruts:
           2016: 9000
         situacio_laboral: aturat
@@ -156,7 +156,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1931-01-15'
+        edat: 80
         ingressos_bruts:
           2016: 18000
         situacio_laboral: aturat
@@ -184,7 +184,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1931-01-15'
+        edat: 80
         ingressos_bruts:
           2016: 9000
         situacio_laboral: aturat
@@ -212,7 +212,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1931-01-15'
+        edat: 80
         ingressos_bruts:
           2016: 9000
         situacio_laboral: aturat
@@ -238,7 +238,6 @@
       sustentadors_i_custodia: [adult1]
       menors: [infant1]
       tipus_familia_monoparental: nop
-      es_usuari_serveis_socials: false
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, infant1]
@@ -260,7 +259,6 @@
         ingressos_bruts:
           2016: 0
         anys_empadronat_a_barcelona: 3
-        ordre_del_menor: 0
   output:
     GA_246_01: [0, 0]
     GA_246_02: [1, 0]
@@ -273,7 +271,6 @@
       sustentadors_i_custodia: [adult1, adult2]
       menors: [infant1]
       tipus_familia_monoparental: nop
-      es_usuari_serveis_socials: false
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, infant1]
@@ -303,7 +300,6 @@
         ingressos_bruts:
           2016: 0
         anys_empadronat_a_barcelona: 3
-        ordre_del_menor: 0
   output:
     GA_246_01: [0, 0, 0]
     GA_246_02: [1, 0, 0]
@@ -316,7 +312,6 @@
       sustentadors_i_custodia: [adult1, adult2]
       menors: [infant1]
       tipus_familia_monoparental: nop
-      es_usuari_serveis_socials: false
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, infant1]
@@ -346,7 +341,6 @@
         ingressos_bruts:
           2016: 0
         anys_empadronat_a_barcelona: 3
-        ordre_del_menor: 0
   output:
     GA_246_01: [0, 0, 0]
     GA_246_02: [1, 1, 0]
@@ -363,7 +357,7 @@
       familiars: [adult1]
     persones:
       adult1:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts:
           2016: 9000
         situacio_laboral: aturat

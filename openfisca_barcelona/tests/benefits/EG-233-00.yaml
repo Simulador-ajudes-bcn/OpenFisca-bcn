@@ -1,5 +1,5 @@
 - name: Persona amb tots els condicionants i nivell de renda extraordinari reb l'ajuda extraordinaria
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -7,8 +7,6 @@
       sustentadors_i_custodia: [adult1, adult2]
       altres_persones: [adult3]
       menors: [menor1]
-      nivell_de_risc_d_exclusio_social: greu
-      tipus_familia_nombrosa: nop
       tipus_familia_monoparental: nop
       tipus_custodia: total
     unitat_de_convivencia:
@@ -33,11 +31,10 @@
         ingressos_bruts:
           2020: 1816
         grau_discapacitat: 0
-        en_acolliment: false
   output:
-    EG_233_mensual: [0, 0, 0, 6.33]
+    EG_233_00: [0, 0, 0, 6.33]
 - name: Persona amb tots els condicionants i nivell de renda extraordinari reb l'ajuda extraordinaria, custodia compartida rep l'ajuda
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -45,9 +42,7 @@
       sustentadors_i_custodia: [adult1, adult2]
       altres_persones: [adult3]
       menors: [menor1]
-      nivell_de_risc_d_exclusio_social: greu
       tipus_familia_monoparental: nop
-      tipus_familia_nombrosa: nop
       tipus_custodia: compartida
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, adult3, menor1]
@@ -71,11 +66,10 @@
         ingressos_bruts:
           2020: 1816
         grau_discapacitat: 0
-        en_acolliment: false
   output:
-    EG_233_mensual: [0, 0, 0, 6.33]
+    EG_233_00: [0, 0, 0, 6.33]
 - name: Persona amb tots els condicionants i nivell de renda extraordinari reb l'ajuda extraordinaria, sense custodia no té ajut
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -83,9 +77,7 @@
       sustentadors_i_custodia: [adult1, adult2]
       altres_persones: [adult3]
       menors: [menor1]
-      nivell_de_risc_d_exclusio_social: greu
       tipus_familia_monoparental: nop
-      tipus_familia_nombrosa: nop
       tipus_custodia: cap
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, adult3, menor1]
@@ -109,11 +101,10 @@
         ingressos_bruts:
           2020: 1816
         grau_discapacitat: 0
-        en_acolliment: false
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Persona amb tots els condicionants i nivell de renda ordinari reb l'ajuda ordinaria
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -141,9 +132,9 @@
         ingressos_bruts:
           2020: 1900
   output:
-    EG_233_mensual: [0, 0, 0, 4.43]
+    EG_233_00: [0, 0, 0, 4.43]
 - name: Persona amb tots els condicionants i nivell de renda superior a l'ordinari nop reb l'ajuda ordinaria adult 1
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -171,9 +162,9 @@
         ingressos_bruts:
           2020: 3000
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Persona amb tots els condicionants i nivell de renda superior a l'ordinari nop reb l'ajuda ordinaria, adult 2
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -201,9 +192,9 @@
         ingressos_bruts:
           2020: 2880
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Persona amb tots els condicionants i nivell de renda superior a l'ordinari no reb l'ajuda ordinaria, altres_persones
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -231,9 +222,9 @@
         ingressos_bruts:
           2020: 3200
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Persona amb tots els condicionants i nivell de renda superior a l'ordinari nop reb l'ajuda ordinaria, menors
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -261,9 +252,9 @@
         ingressos_bruts:
           2020: 3400
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Persona amb tots els condicionants menys escolarització i nivell de renda ordinari nop reb l'ajuda ordinaria
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -291,9 +282,9 @@
         ingressos_bruts:
           2020: 2880
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Persona amb tots els condicionants menys custodia i nivell de renda ordinari nop reb l'ajuda ordinaria
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -321,9 +312,9 @@
         ingressos_bruts:
           2020: 2880
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Persona amb tots els condicionants menys custodia i nivell de renda ordinari nop reb l'ajuda ordinaria
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -331,7 +322,6 @@
       sustentadors_i_custodia: [adult1, adult2]
       altres_persones: [adult3]
       menors: [menor1]
-      tipus_familia_nombrosa: general
       tipus_custodia: cap
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, adult3, menor1]
@@ -352,18 +342,16 @@
         ingressos_bruts:
           2020: 2880
   output:
-    EG_233_mensual: [0, 0, 0, 0]
+    EG_233_00: [0, 0, 0, 0]
 - name: Familia amb un discapacitat superior al 60% obté ajut per aquest membre
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
     familia:
       sustentadors_i_custodia: [adult1]
       menors: [menor1, menor2]
-      nivell_de_risc_d_exclusio_social: nop
       tipus_familia_monoparental: especial
-      tipus_familia_nombrosa: especial
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, menor1, menor2]
@@ -379,17 +367,15 @@
         ingressos_bruts:
           2020: 7572
         grau_discapacitat: 61
-        en_acolliment: true
       menor2:
         es_escolaritzat_entre_P3_i_4rt_ESO: true
         ingressos_bruts:
           2020: 7572
         grau_discapacitat: 34
-        en_acolliment: false
   output:
-    EG_233_mensual: [0, 6.33, 0]
+    EG_233_00: [0, 6.33, 0]
 - name: Persona amb tots els condicionants i nivell de renda extraordinari reb l'ajuda extraordinaria
-  description: EG_233 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
+  description: EG_233_00 - AJUTS INDIVIDUALS DE BEQUES MENJADOR CIUTAT BARCELONA
   period: 2021-09
   absolute_error_margin: false
   input:
@@ -397,9 +383,6 @@
       sustentadors_i_custodia: [adult1, adult2]
       altres_persones: [adult3]
       menors: [menor1]
-      nivell_de_risc_d_exclusio_social: greu
-      tipus_familia_nombrosa: nop
-      tipus_familia_monoparental: nop
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, adult3, menor1]
@@ -423,6 +406,5 @@
         ingressos_bruts:
           2020: 4544
         grau_discapacitat: 61
-        en_acolliment: false
   output:
-    EG_233_mensual: [0, 0, 0, 6.33]
+    EG_233_00: [0, 0, 0, 6.33]

@@ -133,7 +133,6 @@
       sustentadors_i_custodia: [adult1]
       menors: [infant1]
       tipus_familia_monoparental: nop
-      es_usuari_serveis_socials: false
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, infant1]
@@ -156,7 +155,6 @@
         ingressos_bruts:
           2016: 0
         anys_empadronat_a_barcelona: 3
-        ordre_del_menor: 0
   output:
     GA_234_02: [1, 0]
 - name: Persona >= 65 anys, empadronat a Barcelona, límit_mínim < ingressos < límit_màxim, se sent sol, 3 membres, fill i parella no reben ajuda
@@ -168,7 +166,6 @@
       sustentadors_i_custodia: [adult1, adult2]
       menors: [infant1]
       tipus_familia_monoparental: nop
-      es_usuari_serveis_socials: false
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, infant1]
@@ -200,7 +197,6 @@
         ingressos_bruts:
           2016: 0
         anys_empadronat_a_barcelona: 3
-        ordre_del_menor: 0
   output:
     GA_234_02: [1, 0, 0]
 - name: Persona >= 65 anys, empadronat a Barcelona, límit_mínim < ingressos < límit_màxim, se senten sols, 3 membres, parella rep, fill no rep
@@ -212,7 +208,6 @@
       sustentadors_i_custodia: [adult1, adult2]
       menors: [infant1]
       tipus_familia_monoparental: nop
-      es_usuari_serveis_socials: false
       tipus_custodia: total
     unitat_de_convivencia:
       persones_que_conviuen: [adult1, adult2, infant1]
@@ -244,6 +239,5 @@
         ingressos_bruts:
           2016: 0
         anys_empadronat_a_barcelona: 3
-        ordre_del_menor: 0
   output:
     GA_234_02: [1, 1, 0]

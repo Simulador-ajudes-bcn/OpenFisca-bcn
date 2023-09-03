@@ -19,7 +19,7 @@
           2021: 5700
         vida_independent: 1
   output:
-    RE_01_00_00: [1]
+    RE_01_00: [1]
 
 - name: Persona jubilada amb tots els condicionants NO rep l'ajuda
   description: IMV
@@ -43,7 +43,7 @@
           2021: 5700
         vida_independent: 1
   output:
-    RE_01_00_00: [0]
+    RE_01_00: [0]
 
 - name: Persona major de 30 anys no independent NO rep l'ajuda
   description: IMV
@@ -66,7 +66,7 @@
           2021: 5700
         vida_independent: 0
   output:
-    RE_01_00_00: [0]
+    RE_01_00: [0]
 
 - name: Persona victima de violencia masclista no independent rep l'ajuda
   description: IMV
@@ -90,7 +90,7 @@
           2021: 5700
         vida_independent: 0
   output:
-    RE_01_00_00: [1]
+    RE_01_00: [1]
 
 - name: Persona major de 30 anys no empadronada NO rep l'ajuda
   description: IMV
@@ -113,7 +113,7 @@
           2021: 5700
         vida_independent: 1
   output:
-    RE_01_00_00: [0]
+    RE_01_00: [0]
 
 - name: Persona amb patrimoni per damunt del llindar NO rep l'ajuda
   description: IMV
@@ -136,7 +136,7 @@
           2021: 5700
         vida_independent: 1
   output:
-    RE_01_00_00: [0]
+    RE_01_00: [0]
 
 - name: Persona amb ingressos per damunt del llindar NO rep l'ajuda
   description: IMV
@@ -159,7 +159,7 @@
           2021: 5800
         vida_independent: 1
   output:
-    RE_01_00_00: [0]
+    RE_01_00: [0]
 
 - name: Persona menor de 30 anys amb tots els condicionants rep l'ajuda
   description: IMV
@@ -183,7 +183,7 @@
         vida_independent: 2
         alta_ss_12_mesos: true
   output:
-    RE_01_00_00: [1]
+    RE_01_00: [1]
 
 - name: Persona menor de 23 prove de centre de menors anys amb tots els condicionants rep l'ajuda
   description: IMV
@@ -208,7 +208,7 @@
         alta_ss_12_mesos: true
         prove_de_centre_tutelat: true
   output:
-    RE_01_00_00: [1]
+    RE_01_00: [1]
 
 - name: Persona menor de 23 orfe dels dos progenitors rep l'ajuda
   description: IMV
@@ -234,7 +234,7 @@
         prove_de_centre_tutelat: false
         es_orfe_dels_dos_progenitors: true
   output:
-    RE_01_00_00: [1]
+    RE_01_00: [1]
 
 - name: Persona menor de 23 orfe dels dos progenitors no viu sol NO rep l'ajuda
   description: IMV
@@ -267,4 +267,4 @@
         vida_independent: 2
         alta_ss_12_mesos: false
   output:
-    RE_01_00_00: [0, 0]
+    RE_01_00: [0, 0]

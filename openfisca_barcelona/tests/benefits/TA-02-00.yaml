@@ -13,7 +13,7 @@
       adult1:
         edat: 49
   output:
-    TA_02_00_00: [0]
+    TA_02_00: [0]
 - name: Persona > 18 anys sense atur de curta durada, sense prestacions ni subsidis. No rep ajuda
   description: TA-02-00-00 - T-Usual bonificada
   period: 2021-02
@@ -33,7 +33,7 @@
         gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: false
         percep_ajut_serveis_socials_municipals: false
   output:
-    TA_02_00_00: [0]
+    TA_02_00: [0]
 - name: Persona > 18 anys aturada i inscrita com a demandant durant 12 mesos, amb altres prestacions o subsidis estatals superiors a 950€. No rep ajuda
   description: TA-02-00-00 - T-Usual bonificada
   period: 2021-02
@@ -52,7 +52,7 @@
         gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: true
         percep_ajut_serveis_socials_municipals: false
   output:
-    TA_02_00_00: [0]
+    TA_02_00: [0]
 - name: Persona > 18 anys. Rep només ajut d'un ajuntament de fora del sistema tarifari integrat. No rep ajuda
   description: TA-02-00-00 - T-Usual bonificada
   period: 2021-02
@@ -71,7 +71,7 @@
         percep_ajut_serveis_socials_municipals: true
         gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: false
   output:
-    TA_02_00_00: [0]
+    TA_02_00: [0]
 - name: Persona > 18 anys empadronada fora de Catalunya. Aturada i inscrita com a demandant durant 12 mesos, amb altres prestacions o subsidis estatals inferiors a 950€. No rep ajuda
   description: TA-02-00-00 - T-Usual bonificada
   period: 2021-02
@@ -93,7 +93,7 @@
         percep_prestacio_menys_de_1080: true
         percep_ajut_serveis_socials_municipals: false
   output:
-    TA_02_00_00: [0]
+    TA_02_00: [0]
 - name: Persona > 18 anys empadronada a bcn. Aturada i inscrita com a demandant durant 12 mesos, amb altres prestacions o subsidis estatals inferiors a 950€. Rep ajuda
   description: TA-02-00-00 - T-Usual bonificada
   period: 2021-02
@@ -115,7 +115,7 @@
         percep_prestacio_menys_de_1080: true
         percep_ajut_serveis_socials_municipals: false
   output:
-    TA_02_00_00: [30.05]
+    TA_02_00: [30.05]
 - name: Persona > 18 anys aturada i inscrita com a demandant durant 12 mesos, sense prestacions ni subsidis. Rep ajuda
   description: TA-02-00-00 - T-Usual bonificada
   period: 2021-02
@@ -135,8 +135,9 @@
         inscrit_com_a_demandant_docupacio_mes_de_12_mesos: true
         gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: false
         percep_ajut_serveis_socials_municipals: false
+        percep_prestacio_menys_de_1080: true
   output:
-    TA_02_00_00: [30.05]
+    TA_02_00: [30.05]
 - name: Persona > 18 anys. Rep només ajut d'un ajuntament de dins del sistema tarifari integrat. Rep ajuda
   description: TA-02-00-00 - T-Usual bonificada
   period: 2021-02
@@ -155,5 +156,6 @@
         situacio_laboral: aturat
         percep_ajut_serveis_socials_municipals: true
         gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: false
+        percep_prestacio_menys_de_1080: true
   output:
-    TA_02_00_00: [30.05]
+    TA_02_00: [30.05]

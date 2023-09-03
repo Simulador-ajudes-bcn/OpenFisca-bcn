@@ -12,10 +12,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         situacio_laboral: aturat
@@ -25,7 +25,7 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [314]
+    GG_270_00: [314]
 - name: Persona amb ingressos superiors al limit no reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -40,10 +40,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts_ultims_sis_mesos: 6372
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         situacio_laboral: aturat
@@ -53,7 +53,7 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [0]
+    GG_270_00: [0]
 - name: Persona que no ha viscut els ultims 24 mesos a Catalunya no reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -68,10 +68,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts_ultims_sis_mesos: 3383
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: false
         situacio_laboral: aturat
@@ -81,7 +81,7 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [0]
+    GG_270_00: [0]
 - name: Persona que te una ajuda residencial no reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -96,10 +96,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts_ultims_sis_mesos: 3383
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         situacio_laboral: aturat
@@ -109,7 +109,7 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [0]
+    GG_270_00: [0]
 - name: Persona que que és un pres no reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -124,10 +124,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts_ultims_sis_mesos: 3383
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         situacio_laboral: aturat
@@ -137,7 +137,7 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [0]
+    GG_270_00: [0]
 - name: Persona que va causar baixa voluntaria de la última feina no reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -152,10 +152,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1961-01-15'
+        edat: 60
         ingressos_bruts_ultims_sis_mesos: 3383
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         situacio_laboral: aturat
@@ -165,7 +165,7 @@
         inscrit_com_a_demandant_docupacio: false
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [0]
+    GG_270_00: [0]
 - name: Persona menor de 23 orfe de projenitors amb discapacitats a carrec reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -181,10 +181,10 @@
       familiars: [adult, menor_discapacitat]
     persones:
       adult:
-        data_naixement: '1998-03-15'
+        edat: 20
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -194,10 +194,10 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
       menor_discapacitat:
-        data_naixement: '2008-03-15'
+        edat: 10
         grau_discapacitat: 33
   output:
-    GG_270_mensual: [661, 0]
+    GG_270_00: [661, 0]
 - name: Persona menor de 23 victima de violencia de genere reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -212,10 +212,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1998-03-15'
+        edat: 20
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: true
+        victima_violencia_de_genere: true
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -225,7 +225,7 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [314]
+    GG_270_00: [314]
 - name: Persona menor de 23 orfena dels dos progenitors reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -240,10 +240,10 @@
       familiars: [adult]
     persones:
       adult:
-        data_naixement: '1998-03-15'
+        edat: 20
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: true
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -253,7 +253,7 @@
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [314]
+    GG_270_00: [314]
 - name: Persona no empadronada i sense permis pero divorciada de familia reagrupada reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -269,10 +269,10 @@
       familiars: [adult, menor_discapacitat]
     persones:
       adult:
-        data_naixement: '1990-03-15'
+        edat: 30
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: true
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -281,12 +281,12 @@
         inscrit_com_a_demandant_docupacio: true
         situacio_laboral: aturat
       menor_discapacitat:
-        data_naixement: '2008-03-15'
+        edat: 10
         grau_discapacitat: 33
         inscrit_com_a_demandant_docupacio: true
         municipi_empadronament: barcelona
   output:
-    GG_270_mensual: [586, 0]
+    GG_270_00: [586, 0]
 - name: Familia monoparental amb contracte a temps parcial no inscrita al SOC reb l'ajuda
   description: Renda garantida ciutadana
   period: 2017-01
@@ -302,10 +302,10 @@
       familiars: [adult, menor]
     persones:
       adult:
-        data_naixement: '1980-03-15'
+        edat: 40
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -315,9 +315,9 @@
         situacio_laboral: treball_compte_daltri_jornada_parcial
         municipi_empadronament: barcelona
       menor:
-        data_naixement: '2008-03-15'
+        edat: 10
   output:
-    GG_270_mensual: [661, 0]
+    GG_270_00: [661, 0]
 - name: Familia nombrosa amb contracte a temps parcial reb l'ajuda
   description: Renda garantida ciutadana
   period: 2021-04
@@ -334,10 +334,10 @@
       familiars: [adult, fill1, fill2]
     persones:
       adult:
-        data_naixement: '1980-03-15'
+        edat: 40
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -347,11 +347,11 @@
         situacio_laboral: treball_compte_daltri_jornada_parcial
         municipi_empadronament: barcelona
       fill1:
-        data_naixement: '2008-03-15'
+        edat: 10
       fill2:
-        data_naixement: '2007-03-15'
+        edat: 11
   output:
-    GG_270_mensual: [846, 0, 0]
+    GG_270_00: [846, 0, 0]
 - name: Algorithm selects the person with a higher benefit
   description: Renda garantida ciutadana
   period: 2017-01
@@ -367,10 +367,10 @@
       familiars: [adult, adult1, menor]
     persones:
       adult:
-        data_naixement: '1980-03-15'
+        edat: 40
         ingressos_bruts_ultims_sis_mesos: 1800
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -380,10 +380,10 @@
         situacio_laboral: treball_compte_daltri_jornada_parcial
         municipi_empadronament: barcelona
       adult1:
-        data_naixement: '1980-03-15'
+        edat: 42
         ingressos_bruts_ultims_sis_mesos: 1500
         es_orfe_dels_dos_progenitors: false
-        es_victima_de_violencia_masclista: false
+        victima_violencia_de_genere: false
         es_divorciada_de_familia_reagrupada: false
         porta_dos_anys_o_mes_empadronat_a_catalunya: true
         beneficiari_de_prestacio_residencial: false
@@ -393,6 +393,6 @@
         situacio_laboral: treball_compte_daltri_jornada_parcial
         municipi_empadronament: barcelona
       menor:
-        data_naixement: '2008-03-15'
+        edat: 10
   output:
-    GG_270_mensual: [0, 734, 0]
+    GG_270_00: [0, 734, 0]
