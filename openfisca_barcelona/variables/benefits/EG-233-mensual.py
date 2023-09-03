@@ -65,7 +65,7 @@ class renda_maxima_familia_ordinari(Variable):
         )
         return per_primer_adult + per_segon_adult + per_altres_adults + per_menors
 
-    def formula_2023(persona, period, parameters):
+    def formula_2023(persona, period, parameters):  # TODO: Test
         renda_maxima = parameters(
             period
         ).benefits.EG233.ajut_ordinari_nivell_renda_maxim
@@ -117,7 +117,7 @@ class renda_maxima_familia_extraordinari(Variable):
         )
         return per_primer_adult + per_segon_adult + per_altres_adults + per_menors
 
-    def formula_2023(persona, period, parameters):
+    def formula_2023(persona, period, parameters):  # TODO: Test
         renda_maxima = parameters(
             period
         ).benefits.EG233.ajut_extraordinari_nivell_renda_maxim
@@ -181,7 +181,7 @@ class EG_233_mensual(Variable):
 
         return compleix_els_requeriments * import_EG_233
 
-    def formula_2023(persona, period, parameters):
+    def formula_2023(persona, period, parameters):  # TODO: Test
         patrimoni_familia_no_max = (
             persona.unitat_de_convivencia("valor_de_patrimoni", period.last_year) < 6
         )

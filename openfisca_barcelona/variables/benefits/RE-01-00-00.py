@@ -143,7 +143,7 @@ class RE_01_00_00(Variable):
 
         return compleix_els_requeriments
 
-    def formula_2023(persona, period, parameters):
+    def formula_2023(persona, period, parameters):  # TODO: Test
         major_de_17_anys = persona("edat", period) > 17
         major_de_22_anys = persona("edat", period) > 22
         menor_de_23_anys = persona("edat", period) < 23
