@@ -64,7 +64,7 @@ class pot_ser_solicitant_HG_02_00_00(Variable):
         return empadronat_a_barcelona
 
 
-class HG_02_00_00(Variable):
+class HG_02_00(Variable):
     value_type = float
     unit = "currency"
     entity = UnitatDeConvivencia
