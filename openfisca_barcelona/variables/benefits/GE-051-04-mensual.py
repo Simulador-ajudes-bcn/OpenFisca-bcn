@@ -14,7 +14,7 @@ class GE_051_04_mensual(Variable):
     label = "GE_051_0 - RAI 0 - Persones aturades de llarga durada"
 
     def formula(persona, period, parameters):
-        requeriments_generals = persona("GE_051_mensual", period)
+        requeriments_generals = persona("GE_051", period)
         major_de_45_anys = persona("major_de_45_anys", period)
         ha_esgotat_prestacio_de_desocupacio = persona(
             "ha_esgotat_prestacio_de_desocupacio", period

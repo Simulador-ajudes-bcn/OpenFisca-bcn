@@ -41,7 +41,7 @@ class GE_051_02_mensual(Variable):
     label = "GE_051_02 - RAI 2 - Per emigrants retornats major de 45 anys"
 
     def formula(persona, period, parameters):
-        requeriments_generals = persona("GE_051_mensual", period)
+        requeriments_generals = persona("GE_051", period)
         major_de_45_anys = persona("major_de_45_anys", period)
         ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos = persona(
             "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos",

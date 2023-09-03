@@ -20,7 +20,7 @@ class GE_051_03_mensual(Variable):
     label = "RAI 3 - Per victimes de violencia de genere o domestica"
 
     def formula(persona, period, parameters):
-        requeriments_generals = persona("GE_051_mensual", period)
+        requeriments_generals = persona("GE_051", period)
         victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
         inscrit_com_a_demandant_docupacio = persona(
             "inscrit_com_a_demandant_docupacio", period

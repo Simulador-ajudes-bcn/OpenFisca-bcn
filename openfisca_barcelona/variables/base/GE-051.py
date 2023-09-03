@@ -108,7 +108,7 @@ class victima_violencia_domestica(Variable):
     default_value = False
 
 
-class GE_051_mensual(Variable):
+class GE_051(Variable):
     value_type = bool
     entity = Persona
     definition_period = MONTH
