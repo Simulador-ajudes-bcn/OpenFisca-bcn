@@ -1,6 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
-from openfisca_barcelona.variables.benefits.H import (
+from openfisca_barcelona.variables.base.H import (
     demarcacioDeLHabitatge,
     clauNombreDeMebres,
     clauDependencia,

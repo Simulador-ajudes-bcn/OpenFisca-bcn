@@ -3,7 +3,7 @@ from openfisca_core.variables import Variable
 from openfisca_barcelona.entities import UnitatDeConvivencia
 from openfisca_barcelona.variables.housing import RelacioHabitatge
 from numpy import logical_not
-from openfisca_barcelona.variables.benefits.H import demarcacioDeLHabitatge
+from openfisca_barcelona.variables.base.H import demarcacioDeLHabitatge
 
 
 class pot_solicitar_ajudes_lloguer(Variable):

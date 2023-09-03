@@ -1,7 +1,7 @@
 from numpy import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
-from openfisca_barcelona.variables.benefits.H import demarcacioDeLHabitatge
+from openfisca_barcelona.variables.base.H import demarcacioDeLHabitatge
 
 
 def clauNombreDeMebres(membres):
