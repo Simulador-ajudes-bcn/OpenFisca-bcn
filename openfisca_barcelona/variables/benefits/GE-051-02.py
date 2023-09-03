@@ -15,13 +15,13 @@ class major_de_45_anys(Variable):
         return persona("edat", period) >= 45
 
 
-class aturat(Variable):
-    value_type = bool
-    entity = Persona
-    definition_period = MONTH
-    label = "The user has no job"
-    set_input = set_input_dispatch_by_period
-    default_value = False
+# class aturat(Variable):
+#     value_type = bool
+#     entity = Persona
+#     definition_period = MONTH
+#     label = "The user has no job"
+#     set_input = set_input_dispatch_by_period
+#     default_value = False
 
 
 class ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos(Variable):
@@ -33,7 +33,7 @@ class ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos(Va
     default_value = False
 
 
-class GE_051_02_mensual(Variable):
+class GE_051_02(Variable):
     value_type = float
     unit = "currency"
     entity = Persona

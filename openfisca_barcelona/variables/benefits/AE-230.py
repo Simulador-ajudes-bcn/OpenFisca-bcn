@@ -88,7 +88,7 @@ class compleix_criteris_AE230(Variable):
         )
 
 
-class AE_230_mensual(Variable):
+class AE_230(Variable):
     value_type = float
     unit = "currency"
     entity = Persona

@@ -4,7 +4,7 @@ from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 
 
-class AE_230_01_mensual(Variable):
+class AE_230_01(Variable):
     value_type = float
     unit = "currency"
     entity = Persona

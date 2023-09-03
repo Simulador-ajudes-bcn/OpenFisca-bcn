@@ -69,7 +69,7 @@ class beneficiari_ajuts_per_violencia_de_genere(Variable):
     default_value = False
 
 
-class GE_051_01_mensual(Variable):
+class GE_051_01(Variable):
     value_type = float
     unit = "currency"
     entity = Persona

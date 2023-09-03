@@ -129,7 +129,7 @@ class renda_maxima_familia_extraordinari(Variable):
         return per_primer_adult + per_segon_adult + per_menors
 
 
-class EG_233_mensual(Variable):
+class EG_233(Variable):
     value_type = float
     unit = "currency"
     entity = Persona
