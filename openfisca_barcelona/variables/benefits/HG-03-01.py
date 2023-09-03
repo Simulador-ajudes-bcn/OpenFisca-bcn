@@ -10,7 +10,7 @@ class ha_rebut_una_notificacio_de_desnonament(Variable):
     default_value = False
 
 
-class HG_077_04_01(Variable):
+class HG_03_01(Variable):
     value_type = float
     unit = "currency"
     entity = UnitatDeConvivencia
@@ -18,6 +18,6 @@ class HG_077_04_01(Variable):
     label = "COMPLEMENT AJUTS LLOGUER ESPECIAL URGENCIA"
 
     def formula(unitatDeConvivencia, period, legislation):
-        return unitatDeConvivencia("HG_077_04", period) * unitatDeConvivencia(
+        return unitatDeConvivencia("HG_03_00", period) * unitatDeConvivencia(
             "ha_rebut_una_notificacio_de_desnonament", period
         )

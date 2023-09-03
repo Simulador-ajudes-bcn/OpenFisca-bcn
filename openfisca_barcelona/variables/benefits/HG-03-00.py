@@ -64,7 +64,7 @@ class pot_ser_solicitant_HG_077_04(Variable):
         )
 
 
-class HG_077_04(Variable):
+class HG_03_00(Variable):
     value_type = float
     unit = "currency"
     entity = UnitatDeConvivencia
