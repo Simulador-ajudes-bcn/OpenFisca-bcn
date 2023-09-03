@@ -25,15 +25,6 @@ class es_escolaritzat_entre_P3_i_4rt_ESO(Variable):
     default_value = False
 
 
-class en_acolliment(Variable):
-    value_type = bool
-    entity = Persona
-    definition_period = MONTH
-    label = "The child is in protection regime"
-    set_input = set_input_dispatch_by_period
-    default_value = False
-
-
 class renda_maxima_familia_ordinari(Variable):
     value_type = float
     entity = Persona
@@ -65,7 +56,7 @@ class renda_maxima_familia_ordinari(Variable):
         )
         return per_primer_adult + per_segon_adult + per_altres_adults + per_menors
 
-    def formula_2023(persona, period, parameters):  # TODO: Test
+    def formula_2023(persona, period, parameters):
         renda_maxima = parameters(
             period
         ).benefits.EG233.ajut_ordinari_nivell_renda_maxim
@@ -117,7 +108,7 @@ class renda_maxima_familia_extraordinari(Variable):
         )
         return per_primer_adult + per_segon_adult + per_altres_adults + per_menors
 
-    def formula_2023(persona, period, parameters):  # TODO: Test
+    def formula_2023(persona, period, parameters):
         renda_maxima = parameters(
             period
         ).benefits.EG233.ajut_extraordinari_nivell_renda_maxim

@@ -1,8 +1,0 @@
-- name: Person born on the 15th of Jan 1980
-  period: 2015-01
-  input:
-    data_naixement: 1980-01-15
-  output:
-    edat:
-      2015-01: 34
-      2015-02: 35

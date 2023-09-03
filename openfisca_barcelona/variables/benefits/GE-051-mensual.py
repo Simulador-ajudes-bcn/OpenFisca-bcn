@@ -99,15 +99,6 @@ class ha_treballat_a_l_estranger_6_mesos(Variable):
     default_value = False
 
 
-class ingressat_en_centre_penitenciari_pot_treballar(Variable):
-    value_type = bool
-    entity = Persona
-    definition_period = MONTH
-    label = "The user is in prison but can work"
-    set_input = set_input_dispatch_by_period
-    default_value = False
-
-
 class victima_violencia_domestica(Variable):
     value_type = bool
     entity = Persona

@@ -10,14 +10,6 @@ class es_orfe_dels_dos_progenitors(Variable):
     default_value = False
 
 
-class es_victima_de_violencia_masclista(Variable):
-    value_type = bool
-    entity = Persona
-    definition_period = MONTH
-    label = "True if person is a victim of male violence"
-    default_value = False
-
-
 class es_divorciada_de_familia_reagrupada(Variable):
     value_type = bool
     entity = Persona
@@ -93,7 +85,7 @@ class solicitant_GG_270_valid(Variable):
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
         es_familia_nombrosa = persona.has_role(FamiliaNombrosa.FAMILIARS)
         es_victima_violencia_de_genere = persona(
-            "es_victima_de_violencia_masclista", period
+            "victima_violencia_de_genere", period
         )
         ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos = persona(
             "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos",

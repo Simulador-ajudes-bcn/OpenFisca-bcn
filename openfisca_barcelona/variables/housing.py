@@ -11,25 +11,6 @@ from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 
 
-class ciutat_empadronament(Variable):
-    value_type = str
-    entity = Persona
-    definition_period = MONTH
-    label = "City Where the user is censed"
-    set_input = set_input_dispatch_by_period
-
-
-class empadronat_a_la_ciutat_de_barcelona(Variable):
-    value_type = str
-    entity = Persona
-    definition_period = MONTH
-    label = "The user is censed in Barcelona city"
-    set_input = set_input_dispatch_by_period
-
-    def formula(persona, period, parameters):
-        return persona("ciutat_empadronament", period) == b"Barcelona"
-
-
 class anys_empadronat_a_barcelona(Variable):
     value_type = int
     entity = Persona
@@ -68,4 +49,16 @@ class relacio_habitatge(Variable):
     default_value = RelacioHabitatge.altres
     entity = UnitatDeConvivencia
     label = "housing situation"
+    definition_period = MONTH
+
+
+class ingressos_bruts_persones_no_unitat_familiar(Variable):
+    value_type = float
+    entity = UnitatDeConvivencia
+    definition_period = YEAR
+
+
+class discapacitat_persones_no_unitat_familiar(Variable):
+    value_type = bool
+    entity = UnitatDeConvivencia
     definition_period = MONTH

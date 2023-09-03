@@ -61,8 +61,6 @@ class pot_ser_solicitant_HG_02_00_00(Variable):
         empadronat_a_barcelona = (
             persona("municipi_empadronament", period) == b"barcelona"
         )
-        situacio_laboral = persona("situacio_laboral", period)
-        aturat = situacio_laboral == situacio_laboral.possible_values.aturat
         return empadronat_a_barcelona
 
 
@@ -82,16 +80,17 @@ class HG_02_00_00(Variable):
         nr_membres = unitatDeConvivencia.nb_persons()
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period) > 33
         dependencies = unitatDeConvivencia.members("grau_dependencia", period) == 3
+        discapacitat_no_familiar = unitatDeConvivencia("discapacitat_persones_no_unitat_familiar", period)
         existeix_discapacitat_o_dependencia = unitatDeConvivencia.any(
             discapacitats
-        ) + unitatDeConvivencia.any(dependencies)
+        ) + unitatDeConvivencia.any(dependencies) + discapacitat_no_familiar
         ingressos_maxims = parameters(period).benefits.HG02.ingressos_maxims
         nivell_ingressos_maxim = parameters(period).benefits.HG02.ingressos_maxims[
             clauDependencia(existeix_discapacitat_o_dependencia)
         ][clauNombreDeMebres(nr_membres)]
         ingressos_bruts = unitatDeConvivencia.members(
             "ingressos_bruts", period.last_year
-        )
+        ) + unitatDeConvivencia("ingressos_bruts_persones_no_unitat_familiar", period.last_year)
         ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 12
         ingressos_bruts_dins_barems = (
             ingressos_familia_mensuals <= nivell_ingressos_maxim

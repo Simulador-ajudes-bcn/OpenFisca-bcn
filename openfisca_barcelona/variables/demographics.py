@@ -19,13 +19,6 @@ class edat(Variable):
     label = "Person's age (in years)"
 
 
-class data_alta_padro(Variable):
-    value_type = date
-    entity = Persona
-    label = "Inscription to the cityzenship register"
-    definition_period = MONTH
-
-
 class SituacionsLaborals(Enum):
     treball_compte_daltri_jornada_complerta = "treball_compte_daltri_jornada_complerta"
     treball_compte_daltri_jornada_parcial = "treball_compte_daltri_jornada_parcial"
@@ -43,13 +36,6 @@ class situacio_laboral(Variable):
     default_value = SituacionsLaborals.altres
     entity = Persona
     label = "labor situation"
-    definition_period = MONTH
-
-
-class beneficiari_fons_infancia_2017(Variable):
-    value_type = bool
-    entity = Persona
-    label = "Has fons_infancia_2017 benefit"
     definition_period = MONTH
 
 
@@ -71,36 +57,10 @@ class tipus_document_identitat(Variable):
     default_value = TipusDocumentIdentitat.altres
 
 
-class NivellDeRiscExclusioSocial(Enum):
-    nop = "no existeix"
-    existeix = "existeix"
-    greu = "greu"
-
-
-class nivell_de_risc_d_exclusio_social(Variable):
-    value_type = Enum
-    possible_values = NivellDeRiscExclusioSocial
-    default_value = NivellDeRiscExclusioSocial.nop
-    entity = Familia
-    definition_period = MONTH
-    set_input = set_input_dispatch_by_period
-    label = "Level of social exclusion risk"
-
-
 class TipusFamiliaNombrosa(Enum):
     nop = "no"
     general = "general"
     especial = "especial"
-
-
-class tipus_familia_nombrosa(Variable):
-    value_type = Enum
-    possible_values = TipusFamiliaNombrosa
-    default_value = TipusFamiliaNombrosa.nop
-    entity = Familia
-    definition_period = MONTH
-    set_input = set_input_dispatch_by_period
-    label = "Type of large family certification"
 
 
 class TipusFamiliaMonoparental(Enum):
@@ -118,13 +78,6 @@ class tipus_familia_monoparental(Variable):
     definition_period = MONTH
     set_input = set_input_dispatch_by_period
     label = "Type of monoparental family certification"
-
-
-class nacionalitat(Variable):
-    value_type = str
-    entity = Persona
-    definition_period = MONTH
-    label = "Person nationality"
 
 
 class TipusCustodia(Enum):

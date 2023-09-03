@@ -23,14 +23,6 @@ class ingressos_bruts_ultims_sis_mesos(Variable):
     default_value = False
 
 
-class ingressos_per_pnc(Variable):
-    value_type = float
-    entity = Persona
-    definition_period = YEAR
-    label = "Total amount earned in a year by pnc"
-    set_input = set_input_divide_by_period
-
-
 class ingressos_bruts_familiars(Variable):
     value_type = float
     entity = Persona

@@ -5,10 +5,7 @@
 # See https://doc.openfisca.fr/variables.html
 
 # Import from openfisca-core the common python objects used to code the legislation in OpenFisca
-from datetime import datetime
 from openfisca_core.model_api import *
-
-# Import the entities specifically defined for this tax and benefit system
 from openfisca_barcelona.entities import *
 
 
@@ -39,30 +36,6 @@ def varem_irsc_016(nr_members):
     )
 
 
-class es_usuari_serveis_socials(Variable):
-    value_type = bool
-    entity = Familia
-    definition_period = MONTH
-    label = "The user is a Social services user"
-    set_input = set_input_dispatch_by_period
-    default_value = False
-
-
-class data_obertura_expedient_serveis_socials(Variable):
-    value_type = date
-    entity = Familia
-    definition_period = MONTH
-    label = "Date in which the user file opened"
-    set_input = set_input_dispatch_by_period
-
-
-class ordre_del_menor(Variable):
-    value_type = int
-    entity = Persona
-    definition_period = ETERNITY
-    label = "Ordinal number of this person within a family"
-
-
 class data_alta_padro_valida_AE_230(Variable):
     value_type = bool
     entity = Persona
@@ -85,22 +58,6 @@ class solicitant_AE_230_valid(Variable):
         return persona("data_alta_padro_valida_AE_230", period) * persona.has_role(
             Familia.SUSTENTADOR_I_CUSTODIA
         )
-
-
-def clau_ordre_del_menor(membres):
-    return select(
-        [membres == 0, membres == 1, membres >= 2], ["primer", "segon", "tercer_o_mes"]
-    )
-
-
-def clau_custodia(tipus_custodia):
-    return select(
-        [
-            tipus_custodia == tipus_custodia.possible_values.compartida,
-            tipus_custodia != tipus_custodia.possible_values.compartida,
-        ],
-        ["compartida", "total"],
-    )
 
 
 class compleix_criteris_AE230(Variable):
@@ -139,7 +96,4 @@ class AE_230_mensual(Variable):
     label = "Ajuda 0-16"
 
     def formula(persona, period, parameters):
-        #    tipus_custodia = persona.familia('tipus_custodia', period)
-        #    import_ajuda = parameters(period).benefits.AE230.import_ajuda[clau_custodia(tipus_custodia)][clau_ordre_del_menor(persona("ordre_del_menor", period))]
         return persona("compleix_criteris_AE230", period)
-        # * import_ajuda
