@@ -186,7 +186,7 @@ class import_GG_270(Variable):
         return import_ajuda * persona("solicitant_GG_270_valid", period)
 
 
-class GG_270(Variable):
+class GG_270_00(Variable):
     value_type = float
     unit = "currency"
     entity = Persona
