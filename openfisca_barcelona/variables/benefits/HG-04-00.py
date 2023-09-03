@@ -66,7 +66,7 @@ class pot_ser_solicitant_HG_077_02_i_victima_violencia_masclista(Variable):
         return es_possible_solicitant * es_victima_violencia_masclista
 
 
-class HG_077_02(Variable):
+class HG_04_00(Variable):
     value_type = bool
     unit = "currency"
     entity = UnitatDeConvivencia
