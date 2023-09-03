@@ -52,12 +52,12 @@ class pot_ser_solicitant_HG_077_03(Variable):
         return (has_DNI + has_NIE) * empadronat_a_lhabitatge * titular_hipoteca
 
 
-class HG_077_03(Variable):
+class HG_01_00(Variable):
     value_type = bool
     unit = "currency"
     entity = UnitatDeConvivencia
     definition_period = MONTH
-    label = "AJUTS ESPECIAL URGENCIA AMORTITZACIO HIPOTECARIA - Habitatge: Deute de quotes hipotecàries (pdf: HG-01)"
+    label = "AJUTS ESPECIAL URGENCIA AMORTITZACIO HIPOTECARIA - Habitatge: Deute de quotes hipotecàries (pdf: HG-01-00)"
 
     def formula(unitatDeConvivencia, period, legislation):
         nr_membres = unitatDeConvivencia.nb_persons()
