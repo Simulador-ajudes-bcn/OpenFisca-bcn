@@ -86,15 +86,26 @@ class HG_04_00(Variable):
         ingressos_bruts = unitatDeConvivencia.members(
             "ingressos_bruts_ultims_sis_mesos", period
         )
-        ingressos_no_familia =  unitatDeConvivencia("ingressos_bruts_persones_no_unitat_familiar", period.last_year) / 2
-        ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts + ingressos_no_familia) / 6
+        ingressos_no_familia = (
+            unitatDeConvivencia(
+                "ingressos_bruts_persones_no_unitat_familiar", period.last_year
+            )
+            / 2
+        )
+        ingressos_familia_mensuals = (
+            unitatDeConvivencia.sum(ingressos_bruts + ingressos_no_familia) / 6
+        )
 
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period) > 33
         dependencies = unitatDeConvivencia.members("grau_dependencia", period) == 3
-        discapacitat_no_familiar = unitatDeConvivencia("discapacitat_persones_no_unitat_familiar", period)
-        existeix_discapacitat_o_dependencia = unitatDeConvivencia.any(
-            discapacitats
-        ) + unitatDeConvivencia.any(dependencies) + discapacitat_no_familiar
+        discapacitat_no_familiar = unitatDeConvivencia(
+            "discapacitat_persones_no_unitat_familiar", period
+        )
+        existeix_discapacitat_o_dependencia = (
+            unitatDeConvivencia.any(discapacitats)
+            + unitatDeConvivencia.any(dependencies)
+            + discapacitat_no_familiar
+        )
         nivell_ingressos_maxim = legislation(period).benefits.HG07704.ingressos_maxims[
             clauDependencia(existeix_discapacitat_o_dependencia)
         ][clauNombreDeMebres(nr_membres)]

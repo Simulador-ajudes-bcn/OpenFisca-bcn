@@ -68,7 +68,9 @@ class pot_solicitar_ajudes_lloguer(Variable):
         )
         ingressos_bruts = unitatDeConvivencia.members(
             "ingressos_bruts", period.last_year
-        ) + unitatDeConvivencia("ingressos_bruts_persones_no_unitat_familiar", period.last_year)
+        ) + unitatDeConvivencia(
+            "ingressos_bruts_persones_no_unitat_familiar", period.last_year
+        )
         ingressos_familia = unitatDeConvivencia.sum(ingressos_bruts)
         nivell_ingressos_maxim = parameters(period).benefits.HE02.renda_anual_maxima_uc
         ingressos_compleix_maxim = ingressos_familia <= nivell_ingressos_maxim

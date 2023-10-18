@@ -84,9 +84,7 @@ class solicitant_GG_270_valid(Variable):
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
         es_familia_nombrosa = persona.has_role(FamiliaNombrosa.FAMILIARS)
-        es_victima_violencia_de_genere = persona(
-            "victima_violencia_de_genere", period
-        )
+        es_victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
         ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos = persona(
             "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos",
             period,
