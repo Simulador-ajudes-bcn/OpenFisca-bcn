@@ -1,0 +1,230 @@
+- name: Cas basic familia monoparental
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      c6babf3a-a695-4d03-8ec3-733268f491ae:
+        sustentadors_i_custodia:
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+        altres_familiars: []
+        menors:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        altres_persones: []
+        tipus_custodia:
+          2023-10: total
+        tipus_familia_monoparental:
+          2023-10: nop
+    persones:
+      24cdc9b0-875a-4339-b924-0557e813c9ca:
+        anys_empadronat_a_barcelona:
+          2023-10: 2
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 5
+        sexe:
+          2023-10: dona
+        tipus_document_identitat:
+          2023-10: DNI
+        treballa_per_compte_propi:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: false
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      c6babf3a-a695-4d03-8ec3-733268f491ae:
+        anys_empadronat_a_barcelona:
+          2023-10: 2
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 44
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: altres
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 4444.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 444.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+        relacio_habitatge:
+          2023-10: altres
+        valor_de_patrimoni:
+          '2022': 6
+        demarcacio_de_lhabitatge:
+          2023-10: desconeguda
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: desconegut
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+    families_nombroses: {}
+  output:
+    NG_02_00:
+    - 0.0
+    - 1.0
+
+- name: Cas basic familia monoparental rebutjat per custodia compartida
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      c6babf3a-a695-4d03-8ec3-733268f491ae:
+        sustentadors_i_custodia:
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+        altres_familiars: []
+        menors:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        altres_persones: []
+        tipus_custodia:
+          2023-10: compartida
+        tipus_familia_monoparental:
+          2023-10: nop
+    persones:
+      24cdc9b0-875a-4339-b924-0557e813c9ca:
+        anys_empadronat_a_barcelona:
+          2023-10: 2
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 5
+        sexe:
+          2023-10: dona
+        tipus_document_identitat:
+          2023-10: DNI
+        treballa_per_compte_propi:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: false
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      c6babf3a-a695-4d03-8ec3-733268f491ae:
+        anys_empadronat_a_barcelona:
+          2023-10: 2
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 44
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: altres
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 4444.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 444.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+        relacio_habitatge:
+          2023-10: altres
+        valor_de_patrimoni:
+          '2022': 6
+        demarcacio_de_lhabitatge:
+          2023-10: desconeguda
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: desconegut
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 24cdc9b0-875a-4339-b924-0557e813c9ca
+        - c6babf3a-a695-4d03-8ec3-733268f491ae
+    families_nombroses: {}
+  output:
+    NG_02_00:
+    - 0.0
+    - 0.0
+
