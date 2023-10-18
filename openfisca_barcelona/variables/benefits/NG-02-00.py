@@ -26,7 +26,9 @@ class familia_monoparental(Variable):
     definition_period = MONTH
 
     def formula(familia, period, parameters):
-        nb_adults = familia.nb_persons(Familia.PRIMER_ADULT) + familia.nb_persons(Familia.SEGON_ADULT)
+        nb_adults = familia.nb_persons(Familia.PRIMER_ADULT) + familia.nb_persons(
+            Familia.SEGON_ADULT
+        )
         return nb_adults == 1
 
 
@@ -39,11 +41,23 @@ class NG_02_00(Variable):
 
     def formula(persona, period, parameters):
         # Només un adult
-        es_monoparental = persona.familia.nb_persons(Familia.PRIMER_ADULT).sum() + persona.familia.nb_persons(Familia.SEGON_ADULT).sum() == persona.familia.nb_persons()
+        es_monoparental = (
+            persona.familia.nb_persons(Familia.PRIMER_ADULT).sum()
+            + persona.familia.nb_persons(Familia.SEGON_ADULT).sum()
+            == persona.familia.nb_persons()
+        )
         fills_menors = persona.familia.members("es_menor_monoparental", period).any()
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
-        no_carnet_monoparental = tipus_monoparental == tipus_monoparental.possible_values.nop
+        no_carnet_monoparental = (
+            tipus_monoparental == tipus_monoparental.possible_values.nop
+        )
         es_primer_adult = persona.has_role(Familia.PRIMER_ADULT)
         tipus_custodia = persona.familia("tipus_custodia", period)
         custodia_valida = tipus_custodia == tipus_custodia.possible_values.total
-        return es_monoparental * fills_menors * no_carnet_monoparental * es_primer_adult * custodia_valida
+        return (
+            es_monoparental
+            * fills_menors
+            * no_carnet_monoparental
+            * es_primer_adult
+            * custodia_valida
+        )
