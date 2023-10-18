@@ -28,3 +28,15 @@ class es_familia_nombrosa(Variable):
         return (existeix_algun_discapacitat * (nb_menors_de_25 >= 2)) + (
             nb_menors_de_25 >= 3
         )
+
+    def formula_2023_10(familia, period, parameters):
+        nb_menors = familia.nb_persons(Familia.MENOR)
+        nb_altres_familiars_menors_25 = familia.sum(
+            familia.members("es_menor_de_25", period)
+        )
+        nb_menors_de_25 = nb_menors + nb_altres_familiars_menors_25
+        discapacitats = familia.members("grau_discapacitat", period)
+        existeix_algun_discapacitat = familia.any(discapacitats)
+        return (existeix_algun_discapacitat * (nb_menors_de_25 >= 2)) + (
+            nb_menors_de_25 >= 3
+        )
