@@ -1,5 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+import numpy
 
 
 class es_menor_de_25(Variable):
@@ -9,6 +10,32 @@ class es_menor_de_25(Variable):
 
     def formula(person, period, parameters):
         return (person("edat", period) < 25) * person.has_role(Familia.ALTRES_FAMILIARS)
+
+
+class es_menor_familia_nombrosa(Variable):
+    value_type = int
+    entity = Persona
+    definition_period = MONTH
+
+    def formula(persona, period, parameters):
+        menor_21 = persona("edat", period) < 21
+
+        entre_21_i_26 = (persona("edat", period) >= 21) * (persona("edat", period) < 26)
+        situacio_laboral = persona("situacio_laboral", period)
+        estudiant = situacio_laboral == situacio_laboral.possible_values.estudiant
+        estudiant_entre_21_i_26 = entre_21_i_26 * estudiant
+
+        discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
+
+        values = (
+            menor_21 + estudiant_entre_21_i_26 + discapacitat_superior_al_33_percent
+        ) * persona.has_role(Familia.MENOR)
+        return numpy.array(
+            [
+                int(v) if not discapacitat_superior_al_33_percent[idx] else 2
+                for idx, v in enumerate(values)
+            ]
+        )
 
 
 class es_familia_nombrosa(Variable):
@@ -30,13 +57,26 @@ class es_familia_nombrosa(Variable):
         )
 
     def formula_2023_10(familia, period, parameters):
-        nb_menors = familia.nb_persons(Familia.MENOR)
-        nb_altres_familiars_menors_25 = familia.sum(
-            familia.members("es_menor_de_25", period)
+        nb_menors = familia.members("es_menor_familia_nombrosa", period).sum()
+        mes_de_3_fills = nb_menors >= 3
+        mes_de_2_fills = nb_menors >= 2
+
+        nb_orfes = familia.sum(familia.members("es_orfe_dels_dos_progenitors", period))
+        mes_de_2_orfes = nb_orfes >= 2
+
+        discapacitat_adults_major_33_discapacitat = familia.sum(
+            familia.members.has_role(Familia.SUSTENTADOR_I_CUSTODIA)
+            * (familia.members("grau_discapacitat", period) >= 33)
         )
-        nb_menors_de_25 = nb_menors + nb_altres_familiars_menors_25
-        discapacitats = familia.members("grau_discapacitat", period)
-        existeix_algun_discapacitat = familia.any(discapacitats)
-        return (existeix_algun_discapacitat * (nb_menors_de_25 >= 2)) + (
-            nb_menors_de_25 >= 3
+        mes_de_2_discapacitat_33 = discapacitat_adults_major_33_discapacitat == 2
+        algun_adult_mes_65_discapacitat = familia.any(
+            familia.members.has_role(Familia.SUSTENTADOR_I_CUSTODIA)
+            * (familia.members("grau_discapacitat", period) >= 65)
+        )
+
+        return (
+            mes_de_3_fills
+            + mes_de_2_orfes
+            + (algun_adult_mes_65_discapacitat * mes_de_2_fills)
+            + (mes_de_2_discapacitat_33 * mes_de_2_fills)
         )
