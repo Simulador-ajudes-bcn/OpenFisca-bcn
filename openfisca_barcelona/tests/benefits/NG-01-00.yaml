@@ -1,0 +1,1734 @@
+- name: El simulador compta els fills amb ingressos superiors a l'IPREM (1)
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        sustentadors_i_custodia:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        altres_familiars: []
+        menors:
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        altres_persones: []
+        tipus_custodia:
+          2023-10: total
+        tipus_familia_monoparental:
+          2023-10: nop
+    persones:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        anys_empadronat_a_barcelona:
+          2023-10: 36
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 36
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: treball_compte_daltri_jornada_parcial
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 7800.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 3900.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      37d304ed-d9d5-4f30-ac70-86d0ed071c22:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      5d64a29e-40a3-4e2b-9b47-6b0f70183993:
+        anys_empadronat_a_barcelona:
+          2023-10: 15
+        titular_contracte_de_lloguer:
+          2023-10: true
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 37
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: aturat
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 4000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 2000.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        temps_empadronat_habitatge_actual:
+          2023-10: nou_mesos_o_mes
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+          2023-10: true
+        percep_prestacions_incompatibles_amb_la_feina:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      97d3da17-0f99-4c7a-920c-a966e1b83ef0:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 27
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: treball_compte_propi
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 10000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 5000.0
+        treballa_per_compte_propi:
+          2023-10: true
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: 35
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      fd8f568f-2c65-40c8-8161-3b98b2d72467:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        relacio_habitatge:
+          2023-10: llogater
+        codi_postal_habitatge:
+          2023-10: 08035
+        valor_de_patrimoni:
+          '2022': 1
+        demarcacio_de_lhabitatge:
+          2023-10: barcelona_ciutat
+        es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+          2023-10: false
+        existeix_deute_en_el_pagament_del_lloguer:
+          2023-10: true
+        ha_pagat_almenys_3_quotes_del_lloguer:
+          2023-10: true
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+          2023-10: false
+        import_del_lloguer:
+          2023-10: 575.0
+        import_deute_en_el_pagament_del_lloguer:
+          2023-10: 2000.0
+        relacio_de_parentiu_amb_el_propietari:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: zona_a
+        ha_rebut_una_notificacio_de_desnonament:
+          2023-10: false
+        ates_pel_servei_de_mediacio_de_barcelona:
+          2023-10: true
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+    families_nombroses: {}
+  output:
+    NG_01_00:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+- name: El simulador compta els fills amb ingressos superiors a l'IPREM (2)
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        sustentadors_i_custodia:
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        altres_familiars: []
+        menors:
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        altres_persones: []
+        tipus_custodia:
+          2023-10: total
+        tipus_familia_monoparental:
+          2023-10: nop
+    persones:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        anys_empadronat_a_barcelona:
+          2023-10: 36
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 36
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: treball_compte_daltri_jornada_parcial
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 7800.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 3900.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      37d304ed-d9d5-4f30-ac70-86d0ed071c22:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: treball_compte_daltri_jornada_parcial
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 9000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 4500.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      5d64a29e-40a3-4e2b-9b47-6b0f70183993:
+        anys_empadronat_a_barcelona:
+          2023-10: 15
+        titular_contracte_de_lloguer:
+          2023-10: true
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 37
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: aturat
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 4000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 2000.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        temps_empadronat_habitatge_actual:
+          2023-10: nou_mesos_o_mes
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+          2023-10: true
+        percep_prestacions_incompatibles_amb_la_feina:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      97d3da17-0f99-4c7a-920c-a966e1b83ef0:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 27
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: treball_compte_propi
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 10000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 5000.0
+        treballa_per_compte_propi:
+          2023-10: true
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: 35
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      fd8f568f-2c65-40c8-8161-3b98b2d72467:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        relacio_habitatge:
+          2023-10: llogater
+        codi_postal_habitatge:
+          2023-10: 08035
+        valor_de_patrimoni:
+          '2022': 1
+        demarcacio_de_lhabitatge:
+          2023-10: barcelona_ciutat
+        es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+          2023-10: false
+        existeix_deute_en_el_pagament_del_lloguer:
+          2023-10: true
+        ha_pagat_almenys_3_quotes_del_lloguer:
+          2023-10: true
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+          2023-10: false
+        import_del_lloguer:
+          2023-10: 575.0
+        import_deute_en_el_pagament_del_lloguer:
+          2023-10: 2000.0
+        relacio_de_parentiu_amb_el_propietari:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: zona_a
+        ha_rebut_una_notificacio_de_desnonament:
+          2023-10: false
+        ates_pel_servei_de_mediacio_de_barcelona:
+          2023-10: true
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+    families_nombroses: {}
+  output:
+    NG_01_00:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+- name: Assigna correctament amb famílies amb 3 fills menors o 2 si algún té discapacitat igual o superior al 33%
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      fb35ca88-17bf-4428-882f-c04d34ece4f7:
+        sustentadors_i_custodia:
+        - fb35ca88-17bf-4428-882f-c04d34ece4f7
+        altres_familiars: []
+        menors:
+        - 6332bcc3-991a-4a10-bb49-fdb7606c26cc
+        - dc056416-ff65-4054-8142-2b8e56f0eda4
+        altres_persones: []
+        tipus_custodia:
+          2023-10: total
+        tipus_familia_monoparental:
+          2023-10: general
+    persones:
+      6332bcc3-991a-4a10-bb49-fdb7606c26cc:
+        anys_empadronat_a_barcelona:
+          2023-10: 10
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 10
+        sexe:
+          2023-10: dona
+        tipus_document_identitat:
+          2023-10: DNI
+        treballa_per_compte_propi:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: 35
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      dc056416-ff65-4054-8142-2b8e56f0eda4:
+        anys_empadronat_a_barcelona:
+          2023-10: 6
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 6
+        sexe:
+          2023-10: home
+        tipus_document_identitat:
+          2023-10: DNI
+        treballa_per_compte_propi:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      fb35ca88-17bf-4428-882f-c04d34ece4f7:
+        anys_empadronat_a_barcelona:
+          2023-10: 10
+        titular_contracte_de_lloguer:
+          2023-10: true
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 40
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: aturat
+        tipus_document_identitat:
+          2023-10: NIE
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 8000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 4000.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        temps_empadronat_habitatge_actual:
+          2023-10: nou_mesos_o_mes
+        percep_prestacio_menys_de_1080:
+          2023-10: true
+        gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: false
+        inscrit_com_a_demandant_docupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+          2023-10: true
+        percep_prestacions_incompatibles_amb_la_feina:
+          2023-10: false
+        victima_violencia_de_genere:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 6332bcc3-991a-4a10-bb49-fdb7606c26cc
+        - dc056416-ff65-4054-8142-2b8e56f0eda4
+        - fb35ca88-17bf-4428-882f-c04d34ece4f7
+        relacio_habitatge:
+          2023-10: llogater
+        codi_postal_habitatge:
+          2023-10: 08003
+        valor_de_patrimoni:
+          '2022': 1
+        demarcacio_de_lhabitatge:
+          2023-10: barcelona_ciutat
+        es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+          2023-10: false
+        existeix_deute_en_el_pagament_del_lloguer:
+          2023-10: true
+        ha_pagat_almenys_3_quotes_del_lloguer:
+          2023-10: true
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+          2023-10: false
+        import_del_lloguer:
+          2023-10: 450.0
+        import_deute_en_el_pagament_del_lloguer:
+          2023-10: 1800.0
+        relacio_de_parentiu_amb_el_propietari:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: zona_a
+        ha_rebut_una_notificacio_de_desnonament:
+          2023-10: true
+        ates_pel_servei_de_mediacio_de_barcelona:
+          2023-10: true
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 6332bcc3-991a-4a10-bb49-fdb7606c26cc
+        - dc056416-ff65-4054-8142-2b8e56f0eda4
+        - fb35ca88-17bf-4428-882f-c04d34ece4f7
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 6332bcc3-991a-4a10-bb49-fdb7606c26cc
+        - dc056416-ff65-4054-8142-2b8e56f0eda4
+        - fb35ca88-17bf-4428-882f-c04d34ece4f7
+    families_nombroses:
+      familia_nombrosa_0:
+        familiars:
+        - 6332bcc3-991a-4a10-bb49-fdb7606c26cc
+        - dc056416-ff65-4054-8142-2b8e56f0eda4
+        - fb35ca88-17bf-4428-882f-c04d34ece4f7
+  output:
+    NG_01_00:
+    - 1.0
+    - 1.0
+    - 1.0
+
+- name: 2 Fills de 2 anys i 1 de 20 estudiant
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        sustentadors_i_custodia:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        altres_familiars: []
+        menors:
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        altres_persones: []
+        tipus_custodia:
+          2023-10: total
+        tipus_familia_monoparental:
+          2023-10: nop
+    persones:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        anys_empadronat_a_barcelona:
+          2023-10: 36
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 36
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: treball_compte_daltri_jornada_parcial
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 7800.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 3900.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      37d304ed-d9d5-4f30-ac70-86d0ed071c22:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 3
+        sexe:
+          2023-10: dona
+        tipus_document_identitat:
+          2023-10: DNI
+        treballa_per_compte_propi:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      5d64a29e-40a3-4e2b-9b47-6b0f70183993:
+        anys_empadronat_a_barcelona:
+          2023-10: 15
+        titular_contracte_de_lloguer:
+          2023-10: true
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 37
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: aturat
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 4000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 2000.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        temps_empadronat_habitatge_actual:
+          2023-10: nou_mesos_o_mes
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+          2023-10: true
+        percep_prestacions_incompatibles_amb_la_feina:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      97d3da17-0f99-4c7a-920c-a966e1b83ef0:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      fd8f568f-2c65-40c8-8161-3b98b2d72467:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 3
+        sexe:
+          2023-10: home
+        tipus_document_identitat:
+          2023-10: DNI
+        treballa_per_compte_propi:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        relacio_habitatge:
+          2023-10: llogater
+        codi_postal_habitatge:
+          2023-10: 08035
+        valor_de_patrimoni:
+          '2022': 1
+        demarcacio_de_lhabitatge:
+          2023-10: barcelona_ciutat
+        es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+          2023-10: false
+        existeix_deute_en_el_pagament_del_lloguer:
+          2023-10: true
+        ha_pagat_almenys_3_quotes_del_lloguer:
+          2023-10: true
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+          2023-10: false
+        import_del_lloguer:
+          2023-10: 575.0
+        import_deute_en_el_pagament_del_lloguer:
+          2023-10: 2000.0
+        relacio_de_parentiu_amb_el_propietari:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: zona_a
+        ha_rebut_una_notificacio_de_desnonament:
+          2023-10: false
+        ates_pel_servei_de_mediacio_de_barcelona:
+          2023-10: true
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+    families_nombroses: {}
+  output:
+    NG_01_00:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+
+- name: 3 fills de 20 anys estudiant
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        sustentadors_i_custodia:
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        altres_familiars: []
+        menors:
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        altres_persones: []
+        tipus_custodia:
+          2023-10: total
+        tipus_familia_monoparental:
+          2023-10: nop
+    persones:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        anys_empadronat_a_barcelona:
+          2023-10: 36
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 36
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: treball_compte_daltri_jornada_parcial
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 7800.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 3900.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      37d304ed-d9d5-4f30-ac70-86d0ed071c22:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      5d64a29e-40a3-4e2b-9b47-6b0f70183993:
+        anys_empadronat_a_barcelona:
+          2023-10: 15
+        titular_contracte_de_lloguer:
+          2023-10: true
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 37
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: aturat
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 4000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 2000.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        temps_empadronat_habitatge_actual:
+          2023-10: nou_mesos_o_mes
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+          2023-10: true
+        percep_prestacions_incompatibles_amb_la_feina:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      97d3da17-0f99-4c7a-920c-a966e1b83ef0:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      fd8f568f-2c65-40c8-8161-3b98b2d72467:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        relacio_habitatge:
+          2023-10: llogater
+        codi_postal_habitatge:
+          2023-10: 08035
+        valor_de_patrimoni:
+          '2022': 1
+        demarcacio_de_lhabitatge:
+          2023-10: barcelona_ciutat
+        es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+          2023-10: false
+        existeix_deute_en_el_pagament_del_lloguer:
+          2023-10: true
+        ha_pagat_almenys_3_quotes_del_lloguer:
+          2023-10: true
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+          2023-10: false
+        import_del_lloguer:
+          2023-10: 575.0
+        import_deute_en_el_pagament_del_lloguer:
+          2023-10: 2000.0
+        relacio_de_parentiu_amb_el_propietari:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: zona_a
+        ha_rebut_una_notificacio_de_desnonament:
+          2023-10: false
+        ates_pel_servei_de_mediacio_de_barcelona:
+          2023-10: true
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+    families_nombroses: {}
+  output:
+    NG_01_00:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+
+- name: Deixa de dar el títol quan un fill té més de 26 anys
+  period: 2023-10
+  absolute_error_margin: false
+  input:
+    families:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        sustentadors_i_custodia:
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        altres_familiars: []
+        menors:
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        altres_persones: []
+        tipus_custodia:
+          2023-10: total
+        tipus_familia_monoparental:
+          2023-10: nop
+    persones:
+      26024c1b-843d-4cb7-8dd6-39f0ba8b82fb:
+        anys_empadronat_a_barcelona:
+          2023-10: 36
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 36
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: treball_compte_daltri_jornada_parcial
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 7800.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 3900.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      37d304ed-d9d5-4f30-ac70-86d0ed071c22:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: dona
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        victima_violencia_de_genere:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      5d64a29e-40a3-4e2b-9b47-6b0f70183993:
+        anys_empadronat_a_barcelona:
+          2023-10: 15
+        titular_contracte_de_lloguer:
+          2023-10: true
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 37
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: aturat
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 2
+        ingressos_bruts:
+          '2022': 4000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 2000.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-10: false
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        temps_empadronat_habitatge_actual:
+          2023-10: nou_mesos_o_mes
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+          2023-10: false
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio:
+          2023-10: true
+        inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+          2023-10: true
+        percep_prestacions_incompatibles_amb_la_feina:
+          2023-10: false
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      97d3da17-0f99-4c7a-920c-a966e1b83ef0:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 27
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+      fd8f568f-2c65-40c8-8161-3b98b2d72467:
+        anys_empadronat_a_barcelona:
+          2023-10: 3
+        titular_contracte_de_lloguer:
+          2023-10: false
+        titular_hipoteca:
+          2023-10: false
+        municipi_empadronament:
+          2023-10: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-10: true
+        edat:
+          2023-10: 20
+        prove_de_centre_tutelat:
+          2023-10: false
+        sexe:
+          2023-10: home
+        situacio_laboral:
+          2023-10: estudiant
+        tipus_document_identitat:
+          2023-10: DNI
+        vida_independent:
+          2023-10: 0
+        ingressos_bruts:
+          '2022': 0.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-10: 0.0
+        treballa_per_compte_propi:
+          2023-10: false
+        victima_violencia_domestica:
+          2023-10: false
+        percep_ajut_serveis_socials_municipals:
+          2023-10: false
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-10: true
+        grau_discapacitat:
+          2023-10: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-10: true
+        esta_o_ha_estat_en_erto:
+          2023-10: false
+        beneficiari_de_prestacio_residencial:
+          2023-10: false
+        es_divorciada_de_familia_reagrupada:
+          2023-10: false
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        relacio_habitatge:
+          2023-10: llogater
+        codi_postal_habitatge:
+          2023-10: 08035
+        valor_de_patrimoni:
+          '2022': 1
+        demarcacio_de_lhabitatge:
+          2023-10: barcelona_ciutat
+        es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+          2023-10: false
+        existeix_deute_en_el_pagament_del_lloguer:
+          2023-10: true
+        ha_pagat_almenys_3_quotes_del_lloguer:
+          2023-10: true
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-10: false
+        ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+          2023-10: false
+        import_del_lloguer:
+          2023-10: 575.0
+        import_deute_en_el_pagament_del_lloguer:
+          2023-10: 2000.0
+        relacio_de_parentiu_amb_el_propietari:
+          2023-10: false
+        zona_de_lhabitatge:
+          2023-10: zona_a
+        ha_rebut_una_notificacio_de_desnonament:
+          2023-10: false
+        ates_pel_servei_de_mediacio_de_barcelona:
+          2023-10: true
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - 97d3da17-0f99-4c7a-920c-a966e1b83ef0
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - 26024c1b-843d-4cb7-8dd6-39f0ba8b82fb
+        - 37d304ed-d9d5-4f30-ac70-86d0ed071c22
+        - 5d64a29e-40a3-4e2b-9b47-6b0f70183993
+        - fd8f568f-2c65-40c8-8161-3b98b2d72467
+    families_nombroses: {}
+  output:
+    NG_01_00:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+

@@ -2,6 +2,7 @@ from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 import numpy
 
+IPREM_2023 = 8400
 
 class es_menor_de_25(Variable):
     value_type = bool
@@ -12,8 +13,8 @@ class es_menor_de_25(Variable):
         return (person("edat", period) < 25) * person.has_role(Familia.ALTRES_FAMILIARS)
 
 
-class es_menor_familia_nombrosa(Variable):
-    value_type = int
+class es_menor_familia_nombrosa_o_monoparental(Variable):
+    value_type = bool
     entity = Persona
     definition_period = MONTH
 
@@ -24,15 +25,25 @@ class es_menor_familia_nombrosa(Variable):
         situacio_laboral = persona("situacio_laboral", period)
         estudiant = situacio_laboral == situacio_laboral.possible_values.estudiant
         estudiant_entre_21_i_26 = entre_21_i_26 * estudiant
-
         discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
+        ingressos_menors_iprem = persona("ingressos_bruts", period.last_year) < IPREM_2023
 
-        values = (
-            menor_21 + estudiant_entre_21_i_26 + discapacitat_superior_al_33_percent
-        ) * persona.has_role(Familia.MENOR)
+        return (menor_21 + estudiant_entre_21_i_26 + discapacitat_superior_al_33_percent) * ingressos_menors_iprem
+
+
+class es_menor_familia_nombrosa(Variable):
+    value_type = int
+    entity = Persona
+    definition_period = MONTH
+
+    def formula(persona, period, parameters):
+        es_menor = persona("es_menor_familia_nombrosa_o_monoparental", period)
+        discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
+        discapacitat_valida = persona("ingressos_bruts", period.last_year) < IPREM_2023
+        values = es_menor * persona.has_role(Familia.MENOR)
         return numpy.array(
             [
-                int(v) if not discapacitat_superior_al_33_percent[idx] else 2
+                2 if discapacitat_valida[idx] * discapacitat_superior_al_33_percent[idx] else int(v)
                 for idx, v in enumerate(values)
             ]
         )
