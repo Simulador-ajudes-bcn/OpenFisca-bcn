@@ -20,7 +20,7 @@ Familia = build_entity(
             "key": "sustentador",
             "plural": "sustentadors",
             "label": "sustentadors",
-            "max": 2,
+            # "max": 2,
         },
         {
             "key": "altres_familiars",

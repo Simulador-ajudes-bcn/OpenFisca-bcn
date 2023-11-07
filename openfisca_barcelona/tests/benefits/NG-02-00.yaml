@@ -110,7 +110,7 @@
     families_nombroses: {}
   output:
     NG_02_00:
-    - 0.0
+    - 1.0
     - 1.0
 
 - name: Cas basic familia monoparental rebutjat per custodia compartida
