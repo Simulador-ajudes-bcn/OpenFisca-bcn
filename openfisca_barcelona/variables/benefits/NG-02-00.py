@@ -10,8 +10,11 @@ class sols_un_sustentador(Variable):
 
     def formula(familia, period, parameters):
         tipus_custodia = familia("tipus_custodia", period) != TipusCustodia.compartida
-        print(tipus_custodia)
-        valid_sustentadors = familia.nb_persons(Familia.SUSTENTADOR_I_CUSTODIA) + familia.nb_persons(Familia.SUSTENTADOR) == 1
+        valid_sustentadors = (
+            familia.nb_persons(Familia.SUSTENTADOR_I_CUSTODIA)
+            + familia.nb_persons(Familia.SUSTENTADOR)
+            == 1
+        )
         return tipus_custodia * valid_sustentadors
 
 
@@ -26,10 +29,9 @@ class NG_02_00(Variable):
         # Només un adult
         es_monoparental = persona.familia("sols_un_sustentador", period)
         # Si un fill i no adult, què?
-        fills_menors = persona.familia.members("es_menor_familia_nombrosa_o_monoparental", period).any()
+        fills_menors = persona.familia.members(
+            "es_menor_familia_nombrosa_o_monoparental", period
+        ).any()
         # es_primer_adult = persona.has_role(Familia.PRIMER_ADULT)
 
-        return (
-            es_monoparental
-            * fills_menors
-        )
+        return es_monoparental * fills_menors

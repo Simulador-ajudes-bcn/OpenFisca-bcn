@@ -4,6 +4,7 @@ import numpy
 
 IPREM_2023 = 8400
 
+
 class es_menor_de_25(Variable):
     value_type = bool
     entity = Persona
@@ -26,9 +27,13 @@ class es_menor_familia_nombrosa_o_monoparental(Variable):
         estudiant = situacio_laboral == situacio_laboral.possible_values.estudiant
         estudiant_entre_21_i_26 = entre_21_i_26 * estudiant
         discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
-        ingressos_menors_iprem = persona("ingressos_bruts", period.last_year) < IPREM_2023
+        ingressos_menors_iprem = (
+            persona("ingressos_bruts", period.last_year) < IPREM_2023
+        )
 
-        return (menor_21 + estudiant_entre_21_i_26 + discapacitat_superior_al_33_percent) * ingressos_menors_iprem
+        return (
+            menor_21 + estudiant_entre_21_i_26 + discapacitat_superior_al_33_percent
+        ) * ingressos_menors_iprem
 
 
 class es_menor_familia_nombrosa(Variable):
@@ -43,7 +48,9 @@ class es_menor_familia_nombrosa(Variable):
         values = es_menor * persona.has_role(Familia.MENOR)
         return numpy.array(
             [
-                2 if discapacitat_valida[idx] * discapacitat_superior_al_33_percent[idx] else int(v)
+                2
+                if discapacitat_valida[idx] * discapacitat_superior_al_33_percent[idx]
+                else int(v)
                 for idx, v in enumerate(values)
             ]
         )
