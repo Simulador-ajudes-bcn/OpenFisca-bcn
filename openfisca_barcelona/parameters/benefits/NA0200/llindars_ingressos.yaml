@@ -1,112 +1,105 @@
 minim_maxim:
   zero_persones_carrec:
     zero_discapacitada:
-      minim:
-        values:
-          2023-11-01:
-            value: 2788.80
       maxim:
         values:
           2023-11-01:
             value: 27888
     una_discapacitada:
-      minim:
-        values:
-          2023-11-01:
-            value: 0
       maxim:
         values:
           2023-11-01:
             value: 0
     dues_discapacitades:
-      minim:
+      maxim:
         values:
           2023-11-01:
             value: 0
+    no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:
             value: 0
   una_persona_carrec:
     zero_discapacitada:
-      minim:
-        values:
-          2023-11-01:
-            value: 10756.53
       maxim:
         values:
           2023-11-01:
             value: 35855.74
     una_discapacitada:
-      minim:
-        values:
-          2023-11-01:
-            value: 10753.53
       maxim:
         values:
           2023-11-01:
             value: 35855.74
     dues_discapacitades:
-      minim:
+      maxim:
         values:
           2023-11-01:
             value: 0
+    no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:
             value: 0
   dues_persones_carrec:
     zero_discapacitada:
-      minim:
-        values:
-          2023-11-01:
-            value: 16333.94
       maxim:
         values:
           2023-11-01:
             value: 41433.14
     una_discapacitada:
-      minim:
-        values:
-          2023-11-01:
-            value: 18724.26
       maxim:
         values:
           2023-11-01:
             value: 43823.46
     dues_discapacitades:
-      minim:
-        values:
-          2023-11-01:
-            value: 18724.26
       maxim:
         values:
           2023-11-01:
             value: 43823.466
-  tres_persones_carrec:
-    zero_discapacitada:
-      minim:
+    no_computa_discapacitades:
+      maxim:
         values:
           2023-11-01:
-            value: 21911.35
+            value: 0
+  tres_persones_carrec:
+    zero_discapacitada:
       maxim:
         values:
           2023-11-01:
             value: 47010.55
     una_discapacitada:
-      minim:
-        values:
-          2023-11-01:
-            value: 24301.67
       maxim:
         values:
           2023-11-01:
             value: 49400.87
     dues_discapacitades:
-      minim:
+      maxim:
         values:
           2023-11-01:
             value: 0
+    no_computa_discapacitades:
+      maxim:
+        values:
+          2023-11-01:
+            value: 0
+  no_computa:
+    zero_discapacitada:
+      maxim:
+        values:
+          2023-11-01:
+            value: 0
+    una_discapacitada:
+      maxim:
+        values:
+          2023-11-01:
+            value: 0
+    dues_discapacitades:
+      maxim:
+        values:
+          2023-11-01:
+            value: 0
+    no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:

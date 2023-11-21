@@ -40,7 +40,6 @@ Familia = build_entity(
     ],
 )
 
-
 FamiliaFins2onGrau = build_entity(
     key="familia_fins_a_segon_grau",
     plural="families_fins_a_segon_grau",
@@ -87,6 +86,35 @@ FamiliaNombrosa = build_entity(
     roles=[{"key": "familiars", "plural": "familiars", "label": "persones familiars"}],
 )
 
+Origen = build_entity(
+    key="origen",
+    plural="origens",
+    label="origen",
+    roles=[
+        {
+            "key": "descendent",
+            "plural": "descendents",
+            "label": "descendent",
+        },
+        {
+            "key": "ascendent",
+            "plural": "ascendents",
+            "label": "ascendent"
+        },
+        {
+            "key": "parella",
+            "plural": "parelles",
+            "label": "parella",
+            "max": 1
+        },
+        {
+            "key": "altre",
+            "plural": "altres",
+            "label": "altre"
+        }
+    ]
+)
+
 Persona = build_entity(
     key="persona",
     plural="persones",
@@ -98,6 +126,7 @@ Persona = build_entity(
 entities = [
     Familia,
     Persona,
+    Origen,
     UnitatDeConvivencia,
     FamiliaFins2onGrau,
     FamiliaRai,

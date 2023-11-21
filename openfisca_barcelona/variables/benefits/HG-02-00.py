@@ -33,7 +33,7 @@ class grau_dependencia(Variable):
     definition_period = MONTH
     label = "User's grade of dependency"
     set_input = set_input_dispatch_by_period
-    default_value = 0
+    default_value = -1
 
 
 class quota_lloguer_inferior_al_maxim_HG_02_00_00(Variable):
