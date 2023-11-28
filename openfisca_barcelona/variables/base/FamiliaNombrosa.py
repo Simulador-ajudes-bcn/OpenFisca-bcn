@@ -5,6 +5,14 @@ import numpy
 IPREM_2023 = 8400
 
 
+class te_carnet_familia_nombrosa(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = ""
+    default_value = False
+
+
 class es_menor_de_25(Variable):
     value_type = bool
     entity = Persona

@@ -4,6 +4,10 @@
 
 from openfisca_core.entities import build_entity
 
+# TODO: Remove it!
+#  This is deprecated as leads to confusion and makes difficult to deal with family relations. Use
+#  Origen and Custodia instead. This must be removed once we properly deal with Monoparental and
+#  Nombrosa family types.
 Familia = build_entity(
     key="familia",
     plural="families",
@@ -105,12 +109,30 @@ Origen = build_entity(
             "key": "parella",
             "plural": "parelles",
             "label": "parella",
-            "max": 1
+            "max": 2
         },
         {
             "key": "altre",
             "plural": "altres",
             "label": "altre"
+        }
+    ]
+)
+
+Custodia = build_entity(
+    key="custodia",
+    plural="custodies",
+    label="Custodia",
+    roles=[
+        {
+            "key": "compartida",
+            "plural": "compartides",
+            "label": "compartida"
+        },
+        {
+            "key": "total",
+            "plural": "totals",
+            "label": "total"
         }
     ]
 )
@@ -125,6 +147,7 @@ Persona = build_entity(
 
 entities = [
     Familia,
+    Custodia,
     Persona,
     Origen,
     UnitatDeConvivencia,

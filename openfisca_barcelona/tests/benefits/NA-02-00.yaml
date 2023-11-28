@@ -1243,4 +1243,300 @@
   output:
     NA_02_00:
     - 1.0
-
+- name: Assigna amb pocs ingressos
+  period: 2023-11
+  absolute_error_margin: false
+  input:
+    families:
+      familia_0:
+        sustentadors_i_custodia:
+        - maria-36
+        - juan
+        sustentadors: []
+        altres_familiars: []
+        menors:
+        - lu
+        - ot
+        - pol
+        altres_persones: []
+        tipus_custodia:
+          2023-11: total
+        tipus_familia_monoparental:
+          2023-11: nop
+    persones:
+      lu:
+        anys_empadronat_a_barcelona:
+          2023-11: 3
+        titular_contracte_de_lloguer:
+          2023-11: false
+        titular_hipoteca:
+          2023-11: false
+        municipi_empadronament:
+          2023-11: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-11: true
+        edat:
+          2023-11: 3
+        sexe:
+          2023-11: dona
+        tipus_document_identitat:
+          2023-11: DNI
+        treballa_per_compte_propi:
+          2023-11: false
+        te_carnet_familia_nombrosa:
+          2023-11: true
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-11: true
+        grau_discapacitat:
+          2023-11: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-11: true
+        beneficiari_de_prestacio_residencial:
+          2023-11: false
+        es_divorciada_de_familia_reagrupada:
+          2023-11: false
+      ot:
+        anys_empadronat_a_barcelona:
+          2023-11: 3
+        titular_contracte_de_lloguer:
+          2023-11: false
+        titular_hipoteca:
+          2023-11: false
+        municipi_empadronament:
+          2023-11: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-11: true
+        edat:
+          2023-11: 3
+        sexe:
+          2023-11: home
+        tipus_document_identitat:
+          2023-11: DNI
+        treballa_per_compte_propi:
+          2023-11: false
+        te_carnet_familia_nombrosa:
+          2023-11: true
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-11: true
+        grau_discapacitat:
+          2023-11: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-11: true
+        beneficiari_de_prestacio_residencial:
+          2023-11: false
+        es_divorciada_de_familia_reagrupada:
+          2023-11: false
+      pol:
+        anys_empadronat_a_barcelona:
+          2023-11: 3
+        titular_contracte_de_lloguer:
+          2023-11: false
+        titular_hipoteca:
+          2023-11: false
+        municipi_empadronament:
+          2023-11: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-11: true
+        edat:
+          2023-11: 3
+        sexe:
+          2023-11: home
+        tipus_document_identitat:
+          2023-11: DNI
+        treballa_per_compte_propi:
+          2023-11: false
+        te_carnet_familia_nombrosa:
+          2023-11: true
+        es_escolaritzat_entre_P3_i_4rt_ESO:
+          2023-11: true
+        grau_discapacitat:
+          2023-11: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-11: true
+        beneficiari_de_prestacio_residencial:
+          2023-11: false
+        es_divorciada_de_familia_reagrupada:
+          2023-11: false
+      juan:
+        anys_empadronat_a_barcelona:
+          2023-11: 15
+        titular_contracte_de_lloguer:
+          2023-11: true
+        titular_hipoteca:
+          2023-11: false
+        municipi_empadronament:
+          2023-11: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-11: true
+        edat:
+          2023-11: 67
+        sexe:
+          2023-11: home
+        situacio_laboral:
+          2023-11: jubilat
+        tipus_document_identitat:
+          2023-11: DNI
+        vida_independent:
+          2023-11: 2
+        ingressos_bruts:
+          '2022': 4000.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-11: 2000.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-11: false
+        treballa_per_compte_propi:
+          2023-11: false
+        victima_violencia_domestica:
+          2023-11: false
+        temps_empadronat_habitatge_actual:
+          2023-11: nou_mesos_o_mes
+        te_carnet_familia_nombrosa:
+          2023-11: true
+        percep_ajut_serveis_socials_municipals:
+          2023-11: false
+        gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+          2023-11: false
+        grau_discapacitat:
+          2023-11: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-11: true
+        inscrit_com_a_demandant_docupacio:
+          2023-11: true
+        inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+          2023-11: true
+        percep_prestacions_incompatibles_amb_la_feina:
+          2023-11: false
+        esta_o_ha_estat_en_erto:
+          2023-11: false
+        grau_dependencia:
+          2023-11: 3
+        beneficiari_de_prestacio_residencial:
+          2023-11: false
+        es_divorciada_de_familia_reagrupada:
+          2023-11: false
+      maria-36:
+        anys_empadronat_a_barcelona:
+          2023-11: 36
+        titular_contracte_de_lloguer:
+          2023-11: false
+        titular_hipoteca:
+          2023-11: false
+        municipi_empadronament:
+          2023-11: barcelona
+        porta_dos_anys_o_mes_empadronat_a_catalunya:
+          2023-11: true
+        edat:
+          2023-11: 36
+        sexe:
+          2023-11: dona
+        situacio_laboral:
+          2023-11: treball_compte_daltri_jornada_parcial
+        tipus_document_identitat:
+          2023-11: DNI
+        vida_independent:
+          2023-11: 2
+        ingressos_bruts:
+          '2022': 7800.0
+        ingressos_bruts_ultims_sis_mesos:
+          2023-11: 3900.0
+        ha_treballat_a_l_estranger_6_mesos:
+          2023-11: false
+        treballa_per_compte_propi:
+          2023-11: false
+        te_carnet_familia_nombrosa:
+          2023-11: true
+        percep_ajut_serveis_socials_municipals:
+          2023-11: false
+        grau_discapacitat:
+          2023-11: null
+        ha_esgotat_prestacio_de_desocupacio:
+          2023-11: true
+        victima_violencia_de_genere:
+          2023-11: false
+        esta_o_ha_estat_en_erto:
+          2023-11: false
+        beneficiari_de_prestacio_residencial:
+          2023-11: false
+        es_divorciada_de_familia_reagrupada:
+          2023-11: false
+    origens:
+      origen:
+        descendents:
+        - lu
+        - ot
+        - pol
+        ascendents: []
+        parelles:
+        - juan
+        - maria-36
+        altres: []
+    unitats_de_convivencia:
+      unitat_de_convivencia:
+        persones_que_conviuen:
+        - lu
+        - ot
+        - pol
+        - juan
+        - maria-36
+        relacio_habitatge:
+          2023-11: llogater
+        codi_postal_habitatge:
+          2023-11: 08035
+        valor_de_patrimoni:
+          '2022': 1
+        demarcacio_de_lhabitatge:
+          2023-11: barcelona_ciutat
+        es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+          2023-11: false
+        existeix_deute_en_el_pagament_del_lloguer:
+          2023-11: true
+        ha_pagat_almenys_3_quotes_del_lloguer:
+          2023-11: true
+        ha_perdut_lhabitatge_en_els_ultims_2_anys:
+          2023-11: false
+        ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+          2023-11: false
+        import_del_lloguer:
+          2023-11: 575.0
+        import_deute_en_el_pagament_del_lloguer:
+          2023-11: 2000.0
+        relacio_de_parentiu_amb_el_propietari:
+          2023-11: false
+        zona_de_lhabitatge:
+          2023-11: zona_a
+        ha_rebut_una_notificacio_de_desnonament:
+          2023-11: false
+        ates_pel_servei_de_mediacio_de_barcelona:
+          2023-11: true
+    families_fins_a_segon_grau:
+      familia_fins_a_segon_grau:
+        familiars:
+        - lu
+        - ot
+        - pol
+        - juan
+        - maria-36
+        no_familiars: []
+    families_rai:
+      familia_rai:
+        familiars:
+        - lu
+        - ot
+        - pol
+        - juan
+        - maria-36
+    families_nombroses:
+      familia_nombrosa_0:
+        familiars:
+        - ot
+        - maria-36
+        - lu
+        - juan
+        - pol
+  output:
+    NA_02_00:
+    - false
+    - false
+    - false
+    - true
+    - false

@@ -28,6 +28,7 @@ class NA_01_00(Variable):
             unitatDeConvivencia.members("ingressos_bruts", period.last_year),
             Familia.ALTRES_PERSONES,
         )
+        es_familia_nombrosa = unitatDeConvivencia.members("te_carnet_familia_nombrosa", period)
         compleix_renda = ingressos_familia < 90000
-        values = empadronats_a_bcn * es_propietari * compleix_renda
+        values = empadronats_a_bcn * es_propietari * compleix_renda * es_familia_nombrosa
         return values.all()
