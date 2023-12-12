@@ -9,7 +9,7 @@ def clauPersonesCarrec_NA_02_00(valor):
             "zero_persones_carrec",
             "una_persona_carrec",
             "dues_persones_carrec",
-            "tres_persones_carrec"
+            "tres_persones_carrec",
         ],
     )
 
@@ -39,7 +39,9 @@ class es_persona_carrec_NG_02_00(Variable):
         edat = persona("edat", period)
         te_discapacitat = persona("grau_discapacitat", period) >= 33
 
-        es_descendent_valid = (es_descendent * (edat < 25)) + (es_descendent * (edat >= 25) * te_discapacitat)
+        es_descendent_valid = (es_descendent * (edat < 25)) + (
+            es_descendent * (edat >= 25) * te_discapacitat
+        )
 
         return (
             (es_parella * (ingressos < 7967.73))
@@ -78,8 +80,6 @@ class NA_02_00(Variable):
             .maxim
         )
 
-        intressos_valids = (
-            persona("ingressos_bruts", period.last_year) <= maxim
-        )
+        intressos_valids = persona("ingressos_bruts", period.last_year) <= maxim
 
         return edat_grau_valides * empadronament_valid * temps_valid * intressos_valids

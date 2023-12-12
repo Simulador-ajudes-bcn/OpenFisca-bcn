@@ -100,23 +100,10 @@ Origen = build_entity(
             "plural": "descendents",
             "label": "descendent",
         },
-        {
-            "key": "ascendent",
-            "plural": "ascendents",
-            "label": "ascendent"
-        },
-        {
-            "key": "parella",
-            "plural": "parelles",
-            "label": "parella",
-            "max": 2
-        },
-        {
-            "key": "altre",
-            "plural": "altres",
-            "label": "altre"
-        }
-    ]
+        {"key": "ascendent", "plural": "ascendents", "label": "ascendent"},
+        {"key": "parella", "plural": "parelles", "label": "parella", "max": 2},
+        {"key": "altre", "plural": "altres", "label": "altre"},
+    ],
 )
 
 Custodia = build_entity(
@@ -124,17 +111,9 @@ Custodia = build_entity(
     plural="custodies",
     label="Custodia",
     roles=[
-        {
-            "key": "compartida",
-            "plural": "compartides",
-            "label": "compartida"
-        },
-        {
-            "key": "total",
-            "plural": "totals",
-            "label": "total"
-        }
-    ]
+        {"key": "compartida", "plural": "compartides", "label": "compartida"},
+        {"key": "total", "plural": "totals", "label": "total"},
+    ],
 )
 
 Persona = build_entity(
