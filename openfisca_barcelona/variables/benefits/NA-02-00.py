@@ -4,19 +4,19 @@ from openfisca_barcelona.entities import *
 
 def clauPersonesCarrec_NA_02_00(valor):
     return select(
-        [valor == 0, valor == 1, valor == 2, valor > 3],
+        [valor == 0, valor == 1, valor == 2, valor >= 3],
         [
             "zero_persones_carrec",
             "una_persona_carrec",
             "dues_persones_carrec",
-            "tres_persones_carrec"
+            "tres_persones_carrec",
         ],
     )
 
 
 def clauPersonesDiscapacitades_NA_02_00(valor):
     return select(
-        [valor == 0, valor == 1, valor > 2],
+        [valor == 0, valor == 1, valor >= 2],
         [
             "zero_discapacitada",
             "una_discapacitada",
