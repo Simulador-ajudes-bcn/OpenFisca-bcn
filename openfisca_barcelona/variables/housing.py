@@ -18,6 +18,13 @@ class anys_empadronat_a_barcelona(Variable):
     label = "how many years have this person been living in barcelona"
 
 
+class anys_empadronat_a_catalunya(Variable):
+    value_type = int
+    entity = Persona
+    definition_period = MONTH
+    label = "how many years have this person been living in catalunya"
+
+
 class titular_contracte_de_lloguer(Variable):
     value_type = bool
     entity = Persona

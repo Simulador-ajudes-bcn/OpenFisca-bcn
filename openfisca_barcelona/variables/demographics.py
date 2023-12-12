@@ -27,6 +27,7 @@ class SituacionsLaborals(Enum):
     estudiant = "estudiant"
     jubilat = "jubilat"
     tasques_de_la_llar = "tasques_de_la_llar"
+    incapacitat_permanent = "incapacitat_permanent"
     altres = "altres"
 
 
