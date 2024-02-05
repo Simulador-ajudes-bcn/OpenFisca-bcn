@@ -2,19 +2,29 @@ un:
   values:
     2023-07-01:
       value: 0
+    2024-02-01:
+      value: 0
 dos:
   values:
     2023-07-01:
       value: 26459.64
+    2024-02-01:
+      value: 28277.28
 tres:
   values:
     2023-07-01:
       value: 32565.60
+    2024-02-01:
+      value: 34802.64
 quatre:
   values:
     2023-07-01:
       value: 38671.56
+    2024-02-01:
+      value: 41328.36
 cincomes:
   values:
     2023-07-01:
       value: 44777.88
+    2024-02-01:
+      value: 47853.72

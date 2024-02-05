@@ -2,19 +2,29 @@ cap:
   values:
     2021-07-01:  # TODO: Set 2023
       value: 0
+    2024-02-01:
+      value: 0
 un:
   values:
     2021-07-01:  # TODO: Set 2023
       value: 859.37
+    2024-02-01:
+      value: 1089.67
 dos:
   values:
     2021-07-01:  # TODO: Set 2023
       value: 1018.98
+    2024-02-01:
+      value: 1270.93
 tres:
   values:
     2021-07-01:  # TODO: Set 2023
       value: 1188.60
+    2024-02-01:
+      value: 1452.20
 quatreomes:
   values:
     2021-07-01:  # TODO: Set 2023
       value: 1358.21
+    2024-02-01:
+      value: 1452.20
