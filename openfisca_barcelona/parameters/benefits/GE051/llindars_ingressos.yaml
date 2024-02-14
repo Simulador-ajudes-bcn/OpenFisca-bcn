@@ -8,6 +8,8 @@ reference: openfisca
       value: 712.50
     2023-05-01:
       value: 810.00
+    2024-02-01:
+      value: 850.50
 2:
   values:
     2017-01-01:
@@ -16,6 +18,8 @@ reference: openfisca
       value: 1425.00
     2023-05-01:
       value: 1620.00
+    2024-02-01:
+      value: 1701.00
 3:
   values:
     2017-01-01:
@@ -24,6 +28,8 @@ reference: openfisca
       value: 2137.50
     2023-05-01:
       value: 2430.00
+    2024-02-01:
+      value: 2551.50
 4:
   values:
     2017-01-01:
@@ -32,6 +38,8 @@ reference: openfisca
       value: 2850.00
     2023-05-01:
       value: 3240.00
+    2024-02-01:
+      value: 3402.00
 5_o_mes:
   values:
     2017-01-01:
@@ -40,3 +48,5 @@ reference: openfisca
       value: 3562.50
     2023-05-01:
       value: 3240.00
+    2024-02-01:
+      value:  3402.00
