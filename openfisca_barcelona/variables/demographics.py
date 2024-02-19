@@ -29,6 +29,8 @@ class SituacionsLaborals(Enum):
     tasques_de_la_llar = "tasques_de_la_llar"
     incapacitat_permanent = "incapacitat_permanent"
     altres = "altres"
+    viudetat = "viudetat"
+    sovi = "sovi"
 
 
 class situacio_laboral(Variable):
@@ -45,6 +47,8 @@ class TipusDocumentIdentitat(Enum):
     NIE = "NIE"
     passaport = "passaport"
     sense_documents = "sense_documents"
+    registre_ciutadans = "registre_ciutadans"
+    familiar_ue = "familiar_ue"
     altres = "altres"
     especial = "especial"
 
