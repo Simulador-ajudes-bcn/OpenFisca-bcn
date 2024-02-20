@@ -78,7 +78,7 @@ class solicitant_GG_270_valid(Variable):
         es_empadronat_a_catalunya = (
             (persona("municipi_empadronament", period) == b"barcelona")
             + (persona("municipi_empadronament", period) == b"municipis_atm")
-            + (persona("municipi_empadronament", period) == b"municipis_altres")
+            + (persona("municipi_empadronament", period) == b"altres")
         )
         es_orfe_de_progenitors = persona("es_orfe_dels_dos_progenitors", period)
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
