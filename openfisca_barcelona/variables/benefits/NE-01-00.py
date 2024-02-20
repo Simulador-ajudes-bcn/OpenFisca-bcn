@@ -19,13 +19,17 @@ class requisits_comuns_NE_01_00(Variable):
 
     def formula(persona, period, parameters):
         discapacitat = persona.familia.members("grau_discapacitat", period) >= 33
-        victima_violencia = persona.familia.members("victima_violencia_de_genere", period)
+        victima_violencia = persona.familia.members(
+            "victima_violencia_de_genere", period
+        )
         dependencia_2 = persona.familia.members("grau_dependencia", period) == 2
         dependencia_3 = persona.familia.members("grau_dependencia", period) == 3
         dependencia = dependencia_2 + dependencia_3
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
-        condicio_especial_familia = discapacitat + victima_violencia + dependencia + es_monoparental
+        condicio_especial_familia = (
+            discapacitat + victima_violencia + dependencia + es_monoparental
+        )
 
         condicio_especial = condicio_especial_familia.any()
         adults = persona.familia.members("edat", period) >= 18
@@ -34,9 +38,10 @@ class requisits_comuns_NE_01_00(Variable):
         nr_menors = menors.sum()
         iprem = 8400
 
-        llindar = formula_llindar_NE_01_00(iprem, nr_adults, nr_menors, condicio_especial)
+        llindar = formula_llindar_NE_01_00(
+            iprem, nr_adults, nr_menors, condicio_especial
+        )
         return persona("ingressos_bruts", period.last_year) <= llindar
-
 
 
 class NE_01_00(Variable):

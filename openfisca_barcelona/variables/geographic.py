@@ -23,6 +23,15 @@ class municipi_empadronament(Variable):
     set_input = set_input_dispatch_by_period
 
 
+class municipi_atm(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "Is this person living in an ATM town"
+    set_input = set_input_dispatch_by_period
+    default_value = False
+
+
 class porta_dos_anys_o_mes_empadronat_a_catalunya(Variable):
     value_type = bool
     entity = Persona
