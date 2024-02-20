@@ -44,14 +44,14 @@ class RE_03_00(Variable):
         amb_dni = (
             tipus_document_identitat == tipus_document_identitat.possible_values.DNI
         )
-        amb_nie = (
-            tipus_document_identitat == tipus_document_identitat.possible_values.NIE
+        amb_tie = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
         )
         amb_passport = (
             tipus_document_identitat
             == tipus_document_identitat.possible_values.passaport
         )
-        valid_document = amb_nie + amb_dni + amb_passport
+        valid_document = amb_tie + amb_dni + amb_passport
 
         ingressos_bruts_familia = persona.familia(
             "familia_ingressos_bruts", period.last_year

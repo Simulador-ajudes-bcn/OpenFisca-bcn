@@ -37,8 +37,8 @@ class pot_ser_solicitant_HG_077_03(Variable):
         has_DNI = (
             tipus_document_identitat == tipus_document_identitat.possible_values.DNI
         )
-        has_NIE = (
-            tipus_document_identitat == tipus_document_identitat.possible_values.NIE
+        has_tie = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
         )
         temps_empadronat_a_lhabitatge = persona(
             "temps_empadronat_habitatge_actual", period
@@ -49,7 +49,7 @@ class pot_ser_solicitant_HG_077_03(Variable):
         )
         titular_hipoteca = persona("titular_hipoteca", period)
 
-        return (has_DNI + has_NIE) * empadronat_a_lhabitatge * titular_hipoteca
+        return (has_DNI + has_tie) * empadronat_a_lhabitatge * titular_hipoteca
 
 
 class HG_01_00(Variable):

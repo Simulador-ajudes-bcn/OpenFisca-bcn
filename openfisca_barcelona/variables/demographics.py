@@ -45,6 +45,7 @@ class situacio_laboral(Variable):
 class TipusDocumentIdentitat(Enum):
     DNI = "DNI"
     NIE = "NIE"
+    tie = "tie"
     passaport = "passaport"
     sense_documents = "sense_documents"
     registre_ciutadans = "registre_ciutadans"
