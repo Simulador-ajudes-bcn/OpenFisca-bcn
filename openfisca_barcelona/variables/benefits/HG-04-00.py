@@ -40,10 +40,8 @@ class pot_ser_solicitant_HG_077_02(Variable):
         has_NIE = (
             tipus_document_identitat == tipus_document_identitat.possible_values.NIE
         )
-        empadronat_a_catalunya = (
-            (persona("municipi_empadronament", period) == b"barcelona")
-            + (persona("municipi_empadronament", period) == b"altres")
-            + (persona("municipi_empadronament", period) == b"municipis_atm")
+        empadronat_a_catalunya = persona("municipi_atm", period) + (
+            persona("municipi_empadronament", period) == b"altres"
         )
         titular_contracte_de_lloguer = persona("titular_contracte_de_lloguer", period)
 

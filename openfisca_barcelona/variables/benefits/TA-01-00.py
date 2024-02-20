@@ -9,9 +9,7 @@ class solicitant_TA_01_00_00_valid(Variable):
     label = "Is this person a valid TA-01-00-00 benefitiary"
 
     def formula(persona, period, parameters):
-        es_empadronat_a_municipi_integrat_atm = (
-            persona("municipi_empadronament", period) == b"barcelona"
-        ) + (persona("municipi_empadronament", period) == b"municipis_atm")
+        es_empadronat_a_municipi_integrat_atm = persona("municipi_atm", period)
         major_3 = persona("edat", period) >= 4
         menor_17 = persona("edat", period) <= 16
 

@@ -43,10 +43,8 @@ class pot_ser_solicitant_HG_077_04(Variable):
     default_value = False
 
     def formula(persona, period, legislation):
-        empadronat_a_catalunya = (
-            (persona("municipi_empadronament", period) == b"barcelona")
-            + (persona("municipi_empadronament", period) == b"altres")
-            + (persona("municipi_empadronament", period) == b"municipis_atm")
+        empadronat_a_catalunya = persona("municipi_atm", period) + (
+            persona("municipi_empadronament", period) == b"altres"
         )
         temps_empadronat_a_lhabitatge = persona(
             "temps_empadronat_habitatge_actual", period

@@ -32,9 +32,7 @@ class solicitant_TA_02_00_00_valid(Variable):
         demandant_ocupacio_llarga_durada = (
             persona("inscrit_com_a_demandant_docupacio_mes_de_12_mesos", period) == True
         )
-        es_empadronat_a_municipi_integrat_atm = (
-            persona("municipi_empadronament", period) == b"barcelona"
-        ) + (persona("municipi_empadronament", period) == b"municipis_atm")
+        es_empadronat_a_municipi_integrat_atm = persona("municipi_atm", period)
         percep_ajut_serveis_socials_municipals = (
             persona("percep_ajut_serveis_socials_municipals", period) == True
         )

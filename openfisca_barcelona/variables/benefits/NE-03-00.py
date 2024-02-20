@@ -52,9 +52,7 @@ class NE_03_00(Variable):
         )
 
         edat_valida = menor_60 + es_jubilat_o_viudetat
-        empadronat_valid = (
-            persona("municipi_empadronament", period) == b"barcelona"
-        ) + (persona("municipi_empadronament", period) == b"municipis_atm")
+        empadronat_valid = persona("municipi_atm", period)
         ingressos_valids = (logical_not(es_viudeatat) * ingressos_valids_comuns) + (
             es_viudeatat * ingressos_valids_viudetat
         )
