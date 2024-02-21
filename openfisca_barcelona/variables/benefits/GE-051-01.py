@@ -15,6 +15,15 @@ class grau_discapacitat(Variable):
     default_value = 0
 
 
+class mobilitat_reduida(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "Exceed the scale of reduced mobility"
+    set_input = set_input_dispatch_by_period
+    default_value = False
+
+
 class ha_esgotat_prestacio_de_desocupacio(Variable):
     value_type = bool
     entity = Persona

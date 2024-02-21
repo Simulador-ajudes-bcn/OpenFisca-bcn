@@ -81,7 +81,6 @@ class HG_03_00(Variable):
             + unitatDeConvivencia.any(dependencies)
             + discapacitat_no_familiar
         )
-        zona_de_lhabitatge = unitatDeConvivencia("zona_de_lhabitatge", period)
         poden_solicitar = unitatDeConvivencia.members(
             "pot_ser_solicitant_HG_077_04", period
         )

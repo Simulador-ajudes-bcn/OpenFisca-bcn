@@ -29,15 +29,6 @@ class ZonaDeLHabitatge(Enum):
     desconegut = "desconegut"
 
 
-class zona_de_lhabitatge(Variable):
-    value_type = Enum
-    possible_values = ZonaDeLHabitatge
-    default_value = ZonaDeLHabitatge.desconegut
-    entity = UnitatDeConvivencia
-    label = "Zone of the house"
-    definition_period = MONTH
-
-
 class es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge(Variable):
     value_type = bool
     entity = UnitatDeConvivencia
