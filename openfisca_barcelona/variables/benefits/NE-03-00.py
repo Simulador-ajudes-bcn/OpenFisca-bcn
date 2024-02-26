@@ -32,10 +32,11 @@ class NE_03_00(Variable):
             persona("situacio_laboral", period)
             == situacio_laboral.possible_values.viudetat
         )
-        es_jubilat_o_viudetat = (
+        es_jubilat = (
             persona("situacio_laboral", period)
             == situacio_laboral.possible_values.jubilat
-        ) + es_viudeatat
+        )
+        es_jubilat_o_viudetat = es_jubilat + es_viudeatat
 
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
         ingressos_valids_comuns = (
@@ -51,7 +52,7 @@ class NE_03_00(Variable):
             ]
         )
 
-        edat_valida = menor_60 + es_jubilat_o_viudetat
+        edat_valida = logical_not(menor_60 * es_jubilat_o_viudetat)
         empadronat_valid = persona("municipi_atm", period)
         ingressos_valids = (logical_not(es_viudeatat) * ingressos_valids_comuns) + (
             es_viudeatat * ingressos_valids_viudetat
