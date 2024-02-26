@@ -159,7 +159,10 @@ class GG_270_per_menors(Variable):
         menor_23 = persona("edat", period) <= 23
         between_18_23 = major_18 + menor_23
         es_victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
-        return between_18_23 * es_victima_violencia_de_genere
+        es_empadronat_a_catalunya = persona("municipi_atm", period) + (
+                persona("municipi_empadronament", period) == b"altres"
+        )
+        return between_18_23 * es_victima_violencia_de_genere * es_empadronat_a_catalunya
 
 
 class import_GG_270(Variable):
