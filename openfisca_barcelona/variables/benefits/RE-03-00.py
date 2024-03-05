@@ -31,54 +31,31 @@ class RE_03_00(Variable):
         menor_23 = persona("edat", period) < 23
         menor = persona("edat", period) < 18
 
-        empadronat_a_estat_espanyol = (
-            persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
-        ).all()
+        empadronat_a_estat_espanyol = (persona("municipi_empadronament", period) != b"no_empadronat_a_esp").all()
 
-        orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (
-            persona.unitat_de_convivencia.nb_persons() == 1
-        )
+        orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (persona.unitat_de_convivencia.nb_persons() == 1)
         is_exception = major_17 * menor_23 * orfe_absolut * empadronat_a_estat_espanyol
 
         tipus_document_identitat = persona("tipus_document_identitat", period)
-        amb_dni = (
-            tipus_document_identitat == tipus_document_identitat.possible_values.DNI
-        )
-        amb_tie = (
-            tipus_document_identitat == tipus_document_identitat.possible_values.tie
-        )
-        amb_passport = (
-            tipus_document_identitat
-            == tipus_document_identitat.possible_values.passaport
-        )
+        amb_dni = (tipus_document_identitat == tipus_document_identitat.possible_values.DNI)
+        amb_tie = (tipus_document_identitat == tipus_document_identitat.possible_values.tie)
+        amb_passport = (tipus_document_identitat== tipus_document_identitat.possible_values.passaport)
         valid_document = amb_tie + amb_dni + amb_passport
 
-        ingressos_bruts_familia = persona.familia(
-            "familia_ingressos_bruts", period.last_year
-        )
+        ingressos_bruts_familia = persona.familia("familia_ingressos_bruts", period.last_year)
 
         # hi_ha_menors = persona.familia.nb_persons(Familia.MENOR).any()  # Why it does not work?!
         hi_ha_menors = menor.any()
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
 
-        llindar_ingressos = parameters(period).benefits.RE03.llindars_ingressos[
-            clauNombreDeMebresIngressos(nr_membres)
-        ]
-        compleix_nivell_ingressos = hi_ha_menors * (
-            ingressos_bruts_familia <= llindar_ingressos
-        )
+        llindar_ingressos = parameters(period).benefits.RE03.llindars_ingressos[clauNombreDeMebresIngressos(nr_membres)]
+        compleix_nivell_ingressos = hi_ha_menors * (ingressos_bruts_familia <= llindar_ingressos)
 
-        patrimoni_familia = persona.unitat_de_convivencia(
-            "valor_de_patrimoni", period.last_year
-        )
-        llindar_patrimoni = parameters(period).benefits.RE03.llindars_patrimoni[
-            clauNombreDeMebresPatrimoni(nr_membres)
-        ]
-        compleix_nivell_patrimoni = hi_ha_menors * (
-            patrimoni_familia <= llindar_patrimoni
-        )
+        patrimoni_familia = persona.unitat_de_convivencia("valor_de_patrimoni", period.last_year)
+        llindar_patrimoni = parameters(period).benefits.RE03.llindars_patrimoni[clauNombreDeMebresPatrimoni(nr_membres)]
+        compleix_nivell_patrimoni = hi_ha_menors * (patrimoni_familia <= llindar_patrimoni)
 
-        return (
+        compleix_els_requeriments = (
             major_23
             * empadronat_a_estat_espanyol
             * valid_document
@@ -86,3 +63,4 @@ class RE_03_00(Variable):
             * compleix_nivell_patrimoni
             * logical_not(is_exception)
         )
+        return compleix_els_requeriments
