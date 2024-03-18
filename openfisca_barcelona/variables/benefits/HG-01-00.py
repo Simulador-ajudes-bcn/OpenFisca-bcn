@@ -59,7 +59,7 @@ class HG_01_00(Variable):
     definition_period = MONTH
     label = "AJUTS ESPECIAL URGENCIA AMORTITZACIO HIPOTECARIA - Habitatge: Deute de quotes hipotecàries (pdf: HG-01-00)"
 
-    def formula(unitatDeConvivencia, period, legislation):
+    def formula(unitatDeConvivencia, period, parameters):
         nr_membres = unitatDeConvivencia.nb_persons()
         resident_a_barcelona_ciutat = (
             unitatDeConvivencia("demarcacio_de_lhabitatge", period)
@@ -94,7 +94,7 @@ class HG_01_00(Variable):
             + unitatDeConvivencia.any(dependencies)
             + discapacitat_no_familiar
         )
-        nivell_ingressos_maxim = legislation(period).benefits.HG07704.ingressos_maxims[
+        nivell_ingressos_maxim = parameters(period).benefits.HG07704.ingressos_maxims[
             clauDependencia(existeix_discapacitat_o_dependencia)
         ][clauNombreDeMebres(nr_membres)]
         ingressos_bruts_dins_barems = (
