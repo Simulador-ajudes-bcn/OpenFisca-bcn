@@ -115,33 +115,36 @@ class solicitant_GG_270_valid(Variable):
             "porta_dos_anys_o_mes_empadronat_a_catalunya", period
         )
 
+        casos_per_empadronament = (
+            es_empadronat_a_catalunya
+            + es_divorciada_de_familia_reagrupada
+            + ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos
+            + es_victima_violencia_de_genere
+        )
+        casos_per_edat = major_23 + (
+            major_18
+            * (
+                es_orfe_de_progenitors
+                + es_victima_violencia_de_genere
+                + discapacitats_a_carrec
+            )
+        )
+
+        casos_familia = (
+            inscrit_com_a_demandant_docupacio
+            + es_familia_nombrosa
+            + (es_monoparental * es_contracte_jornada_parcial)
+        )
+
         # TODO Revisar el cas de menors discapacitats a carrec
         compleix_criteris = (
-            (
-                es_empadronat_a_catalunya
-                + es_divorciada_de_familia_reagrupada
-                + ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos
-            )
+            casos_per_empadronament
             * porta_dos_anys_o_mes_empadronat_a_catalunya
-            * (
-                major_23
-                + (
-                    major_18
-                    * (
-                        es_orfe_de_progenitors
-                        + es_victima_violencia_de_genere
-                        + discapacitats_a_carrec
-                    )
-                )
-            )
+            * casos_per_edat
             * en_els_ultims_12_mesos_no_ha_fet_baixa_voluntaria_de_la_feina
             * no_beneficiari_de_prestacio_residencial
             * compleix_nivell_ingressos
-            * (
-                inscrit_com_a_demandant_docupacio
-                + es_familia_nombrosa
-                + (es_monoparental * es_contracte_jornada_parcial)
-            )
+            * casos_familia
             * no_ingressat_en_centre_penitenciari
         )
 
@@ -160,9 +163,11 @@ class GG_270_per_menors(Variable):
         between_18_23 = major_18 + menor_23
         es_victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
         es_empadronat_a_catalunya = persona("municipi_atm", period) + (
-                persona("municipi_empadronament", period) == b"altres"
+            persona("municipi_empadronament", period) == b"altres"
         )
-        return between_18_23 * es_victima_violencia_de_genere * es_empadronat_a_catalunya
+        return (
+            between_18_23 * es_victima_violencia_de_genere * es_empadronat_a_catalunya
+        )
 
 
 class import_GG_270(Variable):
@@ -185,6 +190,22 @@ class import_GG_270(Variable):
         return import_ajuda * persona("solicitant_GG_270_valid", period)
 
 
+class GG_270_00_Exception(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+
+    def formula(persona, period, parameters):
+        tipus_document_identitat = persona("tipus_document_identitat", period)
+        has_tie = (
+                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+        )
+        porta_dos_anys_o_mes_empadronat_a_catalunya = persona(
+            "porta_dos_anys_o_mes_empadronat_a_catalunya", period
+        )
+        return has_tie * porta_dos_anys_o_mes_empadronat_a_catalunya
+
+
 class GG_270_00(Variable):
     value_type = float
     unit = "currency"
@@ -201,7 +222,7 @@ class GG_270_00(Variable):
 
         return (
             es_solicitant_viable_GG_270
-            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
+            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)  # It assigns the benefit to the one whose earning is the max
             * import_ajuda_aquesta_persona
         )
 
@@ -212,8 +233,11 @@ class GG_270_00(Variable):
         )
         import_ajuda_aquesta_persona = persona("import_GG_270", period)
 
+        exception = persona("GG_270_00_Exception", period)
+        es_viable = es_solicitant_viable_GG_270 + exception
+
         return (persona("GG_270_per_menors", period)) + (
-            es_solicitant_viable_GG_270
-            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
+            es_viable
+            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)  # It assigns the benefit to the one whose earning is the max
             * import_ajuda_aquesta_persona
         )
