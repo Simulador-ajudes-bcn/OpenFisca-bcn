@@ -1,28 +1,40 @@
-barcelona_ciutat:
-  values:
-    2021-10-01:
-      value: 800
-barcelona_provincia:
-  values:
-    2021-10-01:
-      value: 800
 desconeguda:
   values:
     2017-01-01:
       value: 0
+barcelona_ciutat:
+  values:
+    2021-10-01:
+      value: 800
+    2024-03-01:
+      value: 900
+barcelona_provincia:
+  values:
+    2021-10-01:
+      value: 800
+    2024-03-01:
+      value: 900
 girona:
   values:
     2017-01-01:
       value: 550
+    2024-03-01:
+      value: 650
 lleida:
   values:
     2017-01-01:
       value: 500
-terres_de_lebre:
-  values:
-    2017-01-01:
-      value: 400
+    2024-03-01:
+      value: 600
 tarragona:
   values:
     2017-01-01:
       value: 550
+    2024-03-01:
+      value: 600
+terres_de_lebre:
+  values:
+    2017-01-01:
+      value: 400
+    2024-03-01:
+      value: 600

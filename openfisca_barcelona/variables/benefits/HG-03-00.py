@@ -24,12 +24,12 @@ class lloguer_inferior_al_maxim_per_demarcacio_HG_077_04(Variable):
     label = "Some person has a familiar relation to the owner"
     default_value = False
 
-    def formula(unitatDeConvivencia, period, legislation):
+    def formula(unitatDeConvivencia, period, parameters):
         import_del_lloguer = unitatDeConvivencia("import_del_lloguer", period)
         demarcacio_de_lhabitatge = unitatDeConvivencia(
             "demarcacio_de_lhabitatge", period
         )
-        lloguer_maxim_per_demarcacio = legislation(
+        lloguer_maxim_per_demarcacio = parameters(
             period
         ).benefits.HG07704.import_lloguer_maxim[demarcacio_de_lhabitatge]
         return import_del_lloguer <= lloguer_maxim_per_demarcacio

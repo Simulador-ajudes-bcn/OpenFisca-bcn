@@ -3,9 +3,9 @@ from openfisca_core.model_api import *
 
 
 class demarcacioDeLHabitatge(Enum):
+    desconeguda = "desconeguda"
     barcelona_ciutat = "barcelona_ciutat"
     barcelona_provincia = "barcelona_provincia"
-    desconeguda = "desconeguda"
     girona = "girona"
     lleida = "lleida"
     terres_de_lebre = "terres_de_lebre"
