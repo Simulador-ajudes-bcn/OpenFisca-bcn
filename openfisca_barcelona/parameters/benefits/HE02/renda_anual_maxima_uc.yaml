@@ -3,3 +3,5 @@ reference: openfisca
 values:
   2023-07-01:
     value: 23725.79
+  2024-03-01:
+    value: 24301.58
