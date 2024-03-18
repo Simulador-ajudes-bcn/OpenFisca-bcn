@@ -12,10 +12,10 @@ class TA_04_00(Variable):
     def formula(persona, period, parameters):
         tipus_document_identitat = persona("tipus_document_identitat", period)
         has_DNI = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.DNI
+            tipus_document_identitat == tipus_document_identitat.possible_values.DNI
         )
         has_tie = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
         )
         docs_valids = has_tie + has_DNI
         empadronat_valid = persona("municipi_empadronament", period) == b"barcelona"
