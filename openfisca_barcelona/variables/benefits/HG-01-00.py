@@ -125,8 +125,8 @@ class HG_01_00(Variable):
             "quota_hipoteca_inferior_al_maxim_per_demarcacio_HG_077_03", period
         )
 
-        deute_lloguer = (
-            unitatDeConvivencia("existeix_deute_en_el_pagament_del_lloguer", period)
+        deute_hipoteca = (
+            unitatDeConvivencia("existeix_deute_en_el_pagament_de_la_hipoteca", period)
             == True
         )
 
@@ -139,5 +139,5 @@ class HG_01_00(Variable):
             * no_tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
             * no_relacio_de_parentiu_amb_el_propietari
             * quota_hipoteca_inferior_al_maxim_per_demarcacio_HG_077_03
-            * deute_lloguer
+            * deute_hipoteca
         )
