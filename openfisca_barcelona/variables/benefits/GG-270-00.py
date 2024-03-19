@@ -222,7 +222,7 @@ class GG_270_00(Variable):
 
         return (
             es_solicitant_viable_GG_270
-            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)  # It assigns the benefit to the one whose earning is the max
+            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
             * import_ajuda_aquesta_persona
         )
 
@@ -236,8 +236,12 @@ class GG_270_00(Variable):
         exception = persona("GG_270_00_Exception", period)
         es_viable = es_solicitant_viable_GG_270 + exception
 
+        """
+        Aqui treiem la condicio que fa que l'ajuda es doni a una sola persona de la familia. Ara es 
+        donarà a qui li toqui i no per familia.
+        """
         return (persona("GG_270_per_menors", period)) + (
             es_viable
-            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)  # It assigns the benefit to the one whose earning is the max
+            # * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
             * import_ajuda_aquesta_persona
         )
