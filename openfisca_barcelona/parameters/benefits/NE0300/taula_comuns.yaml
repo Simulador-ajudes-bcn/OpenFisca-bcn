@@ -2,23 +2,35 @@ un:
   values:
     2024-02-01:
       value: 17210.20
+    2024-03-01:
+      value: 18139.68
 dos:
   values:
     2024-02-01:
       value: 17210.20
+    2024-03-01:
+      value: 18139.68
 tres:
   values:
     2024-02-01:
       value: 19791.80
+    2024-03-01:
+      value: 20860.68
 quatre:
   values:
     2024-02-01:
       value: 22373.26
+    2024-03-01:
+      value: 23581.56
 cinc:
   values:
     2024-02-01:
       value: 24954.86
+    2024-03-01:
+      value: 26302.56
 sisomes:
   values:
     2024-02-01:
       value: 27536.32
+    2024-03-01:
+      value: 29023.44

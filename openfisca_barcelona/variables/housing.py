@@ -39,6 +39,13 @@ class titular_hipoteca(Variable):
     label = "is the user who owns the house and has a mortage"
 
 
+class titular_habitatge(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "is the user who owns the house"
+
+
 class RelacioHabitatge(Enum):
     llogater = "llogater"
     propietari = "propietari"

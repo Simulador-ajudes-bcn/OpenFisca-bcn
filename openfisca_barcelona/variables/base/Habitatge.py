@@ -17,5 +17,5 @@ class es_persona_titular_empadronada_habitatge(Variable):
         )
         es_titular = persona("titular_contracte_de_lloguer", period) + persona(
             "titular_hipoteca", period
-        )
+        ) + persona("titular_habitatge", period)
         return empadronat_a_lhabitatge * es_titular
