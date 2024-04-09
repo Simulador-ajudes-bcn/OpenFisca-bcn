@@ -1,5 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_core import periods
 
 
 def formula_llindar_NE_01_00(iprem, adults, menors, condicio_especial):
@@ -36,7 +37,8 @@ class requisits_comuns_NE_01_00(Variable):
         menors = persona.familia.members("edat", period) < 18
         nr_adults = adults.sum()
         nr_menors = menors.sum()
-        iprem = 8400
+        period_2024 = periods.period("2024-01-01")
+        iprem = parameters(period_2024).indicators.iprem
 
         llindar = formula_llindar_NE_01_00(
             iprem, nr_adults, nr_menors, condicio_especial

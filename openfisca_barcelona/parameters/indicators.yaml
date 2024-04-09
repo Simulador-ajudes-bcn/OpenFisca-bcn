@@ -1,0 +1,12 @@
+# Values cannot be updated at the same time for all benefits. Benefits require to update these
+#  indicators when indicated, not at the beginning of the year; so you need to pass a constant value
+#  to parameters function.
+
+iprem:
+  values:
+    2023-01-01:
+      value: 8400
+smi:
+  values:
+    2024-01-01:
+      value: 1134

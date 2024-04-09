@@ -1,5 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_core import periods
 
 
 class percep_ajut_serveis_socials_municipals(Variable):
@@ -48,7 +49,8 @@ class solicitant_TA_02_00_00_valid(Variable):
         compleix_per_ajudes = demandant_ocupacio_llarga_durada + percep_sols_ajuda_serveis_social + percep_prestacio_menys_de_salari_minim
 
         ingressos = persona("ingressos_bruts", period.last_year)
-        smi = parameters(period).indicators.smi.smi
+        period_2024 = periods.period("2024-01-01")
+        smi = parameters(period_2024).indicators.smi
         yearly_smi = (smi * 12)
         ingressos_valids = ingressos < yearly_smi
 
