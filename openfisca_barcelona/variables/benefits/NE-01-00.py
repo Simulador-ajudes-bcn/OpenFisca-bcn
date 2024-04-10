@@ -1,16 +1,7 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 from openfisca_core import periods
-
-
-def formula_llindar_NE_01_00(iprem, adults, menors, condicio_especial):
-    base = 1.5
-    base_adults = adults - 1 if adults > 0 else 0
-    value_adults = 0.3 * base_adults
-    value_menors = 0.5 * menors
-    value_especial = 1 if condicio_especial else 0
-    llindar = iprem * (base + value_adults + value_menors + value_especial)
-    return llindar
+from openfisca_barcelona.variables.formulas import formula_llindar_NE_01_00
 
 
 class requisits_comuns_NE_01_00(Variable):
@@ -37,7 +28,7 @@ class requisits_comuns_NE_01_00(Variable):
         menors = persona.familia.members("edat", period) < 18
         nr_adults = adults.sum()
         nr_menors = menors.sum()
-        period_2024 = periods.period("2024-01-01")
+        period_2024 = periods.period("2024")
         iprem = parameters(period_2024).indicators.iprem
 
         llindar = formula_llindar_NE_01_00(

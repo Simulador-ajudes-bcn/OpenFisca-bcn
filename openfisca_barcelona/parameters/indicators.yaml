@@ -4,7 +4,11 @@
 
 iprem:
   values:
+    2022-01-01:
+      value: 8106.28
     2023-01-01:
+      value: 8400
+    2024-01-01:
       value: 8400
 smi:
   values:
