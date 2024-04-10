@@ -281,8 +281,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -598,8 +598,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -737,7 +737,7 @@
           2023-10: false
         temps_empadronat_habitatge_actual:
           2023-10: nou_mesos_o_mes
-        percep_prestacio_menys_de_1080:
+        percep_prestacio_menys_de_salari_minim:
           2023-10: true
         gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
           2023-10: true
@@ -789,8 +789,8 @@
           2023-10: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: true
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1071,8 +1071,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1386,8 +1386,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1701,8 +1701,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:

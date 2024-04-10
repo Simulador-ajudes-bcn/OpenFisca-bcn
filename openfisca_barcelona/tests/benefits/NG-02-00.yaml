@@ -94,8 +94,8 @@
           2023-10: desconeguda
         ha_perdut_lhabitatge_en_els_ultims_2_anys:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: desconegut
+#        zona_de_lhabitatge:
+#          2023-10: : desconegut
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:
@@ -209,8 +209,8 @@
           2023-10: desconeguda
         ha_perdut_lhabitatge_en_els_ultims_2_anys:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: desconegut
+#        zona_de_lhabitatge:
+#          2023-10: : desconegut
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:

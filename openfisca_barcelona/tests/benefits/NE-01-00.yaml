@@ -89,8 +89,8 @@
           2023-12: 400.0
         import_del_lloguer:
           2023-12: 5000.0
-        zona_de_lhabitatge:
-          2023-12: zona_a
+#        zona_de_lhabitatge:
+#          2023-12:  zona_a
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:
@@ -196,8 +196,8 @@
           2023-12: 400.0
         import_del_lloguer:
           2023-12: 5000.0
-        zona_de_lhabitatge:
-          2023-12: zona_a
+#        zona_de_lhabitatge:
+#          2023-12:  zona_a
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:
@@ -303,8 +303,8 @@
           2023-12: 400.0
         import_del_lloguer:
           2023-12: 5000.0
-        zona_de_lhabitatge:
-          2023-12: zona_a
+#        zona_de_lhabitatge:
+#          2023-12:  zona_a
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:
@@ -506,8 +506,8 @@
           2023-12: 400.0
         import_del_lloguer:
           2023-12: 5000.0
-        zona_de_lhabitatge:
-          2023-12: zona_a
+#        zona_de_lhabitatge:
+#          2023-12:  zona_a
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:

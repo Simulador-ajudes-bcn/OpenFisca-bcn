@@ -96,8 +96,8 @@
           2023-11: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -287,8 +287,8 @@
           2023-11: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -489,8 +489,8 @@
           2023-11: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -691,8 +691,8 @@
           2023-11: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -893,8 +893,8 @@
           2023-11: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1095,8 +1095,8 @@
           2023-11: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1224,8 +1224,8 @@
           2023-11: 1800.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1502,8 +1502,8 @@
           2023-11: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-11: false
-        zona_de_lhabitatge:
-          2023-11: zona_a
+#        zona_de_lhabitatge:
+#          2023-11: zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-11: false
         ates_pel_servei_de_mediacio_de_barcelona:

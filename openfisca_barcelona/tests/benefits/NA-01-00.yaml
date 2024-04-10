@@ -172,8 +172,8 @@
           '2022': 1
         demarcacio_de_lhabitatge:
           2023-10: barcelona_ciutat
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:
@@ -369,8 +369,8 @@
           '2022': 1
         demarcacio_de_lhabitatge:
           2023-10: barcelona_ciutat
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
     families_fins_a_segon_grau:
       familia_fins_a_segon_grau:
         familiars:
@@ -644,8 +644,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -928,8 +928,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1212,8 +1212,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
@@ -1486,8 +1486,8 @@
           2023-10: 2000.0
         relacio_de_parentiu_amb_el_propietari:
           2023-10: false
-        zona_de_lhabitatge:
-          2023-10: zona_a
+#        zona_de_lhabitatge:
+#          2023-10: : zona_a
         ha_rebut_una_notificacio_de_desnonament:
           2023-10: false
         ates_pel_servei_de_mediacio_de_barcelona:
