@@ -76,3 +76,21 @@ class discapacitat_persones_no_unitat_familiar(Variable):
     value_type = bool
     entity = UnitatDeConvivencia
     definition_period = MONTH
+
+
+class es_empadronada_a_catalunya(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = ""
+
+    def formula(persona, period):
+        es_empadronada_a_barcelona = (
+            persona("municipi_empadronament", period) == b"barcelona"
+        )
+        es_empadronada_a_catalunya = (
+            persona("municipi_empadronament", period) == b"altres"
+        )
+        es_empadronada_a_municipi_integrat_atm = persona("municipi_atm", period)
+        return es_empadronada_a_municipi_integrat_atm + es_empadronada_a_catalunya + es_empadronada_a_barcelona
+    

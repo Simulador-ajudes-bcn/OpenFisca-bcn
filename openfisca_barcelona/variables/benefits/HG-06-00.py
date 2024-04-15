@@ -13,9 +13,7 @@ class pot_ser_solicitant_HG_06_00(Variable):
         major_de_35 = 35 < persona("edat", period)
         menor_de_65 = persona("edat", period) < 65
         en_rang_edat = major_de_35 * menor_de_65
-        empadronat_a_barcelona = (
-            persona("municipi_empadronament", period) == b"barcelona"
-        )
+        empadronada_a_catalunya = persona("es_empadronada_a_catalunya", period)
         temps_empadronat_a_lhabitatge = persona(
             "temps_empadronat_habitatge_actual", period
         )
@@ -27,7 +25,7 @@ class pot_ser_solicitant_HG_06_00(Variable):
 
         return (
             en_rang_edat
-            * empadronat_a_barcelona
+            * empadronada_a_catalunya
             * empadronat_a_lhabitatge
             * titular_contracte_de_lloguer
         )
