@@ -3,33 +3,49 @@ sense_discapacitat_dependencia:
     values:
       2017-01-01:
         value: 1770.61
+      2024-04-01:
+        value: 1912.25
   dos:
     values:
       2017-01-01:
         value: 2281.71
+      2024-04-01:
+        value: 2464.24
   tres:
     values:
       2017-01-01:
         value: 2379.85
+      2024-04-01:
+        value: 2570.23
   quatreomes:
     values:
       2017-01-01:
         value: 2459.18
+      2024-04-01:
+        value: 2655.91
 
 amb_discapacitat_dependencia:
   un:
     values:
       2017-01-01:
         value: 2655.91
+      2024-01-01:
+        value: 2868.38
   dos:
     values:
       2017-01-01:
         value: 2738.05
+      2024-01-01:
+        value: 2957.09
   tres:
     values:
       2017-01-01:
         value: 2855.82
+      2024-01-01:
+        value: 3084.28
   quatreomes:
     values:
       2017-01-01:
         value: 2951.01
+      2024-01-01:
+        value: 3187.09

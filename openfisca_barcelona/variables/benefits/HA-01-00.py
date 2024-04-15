@@ -57,10 +57,19 @@ class pot_ser_solicitant_HC_01_00_00(Variable):
         )
         titular_contracte_de_lloguer = persona("titular_contracte_de_lloguer", period)
 
+        tipus_document_identitat = persona("tipus_document_identitat", period)
+        has_DNI = (
+                tipus_document_identitat == tipus_document_identitat.possible_values.DNI
+        )
+        has_tie = (
+                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+        )
+
         return (
             empadronat_a_barcelona
             * empadronat_a_lhabitatge
             * titular_contracte_de_lloguer
+            * (has_DNI + has_tie)
         )
 
 
