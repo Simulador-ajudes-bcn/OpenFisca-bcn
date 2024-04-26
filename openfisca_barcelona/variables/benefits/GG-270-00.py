@@ -1,5 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from numpy.ma import logical_not
 
 
 class es_orfe_dels_dos_progenitors(Variable):
@@ -115,6 +116,16 @@ class solicitant_GG_270_valid(Variable):
             "porta_dos_anys_o_mes_empadronat_a_catalunya", period
         )
 
+        tipus_document_identitat = persona("tipus_document_identitat", period)
+        has_altres = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.altres
+        )
+        has_passport = (
+            tipus_document_identitat
+            == tipus_document_identitat.possible_values.passaport
+        )
+        documentacio_valida = logical_not(has_altres + has_passport)
+
         casos_per_empadronament = (
             es_empadronat_a_catalunya
             + es_divorciada_de_familia_reagrupada
@@ -138,7 +149,8 @@ class solicitant_GG_270_valid(Variable):
 
         # TODO Revisar el cas de menors discapacitats a carrec
         compleix_criteris = (
-            casos_per_empadronament
+            documentacio_valida
+            * casos_per_empadronament
             * porta_dos_anys_o_mes_empadronat_a_catalunya
             * casos_per_edat
             * en_els_ultims_12_mesos_no_ha_fet_baixa_voluntaria_de_la_feina
@@ -228,9 +240,9 @@ class GG_270_00(Variable):
 
     def formula_2023(persona, period, parameters):  # TODO: Test
         es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
-        import_ajuda_maxim_familia = persona.familia_fins_a_segon_grau.max(
-            persona.familia_fins_a_segon_grau.members("import_GG_270", period)
-        )
+        # import_ajuda_maxim_familia = persona.familia_fins_a_segon_grau.max(
+        #     persona.familia_fins_a_segon_grau.members("import_GG_270", period)
+        # )
         import_ajuda_aquesta_persona = persona("import_GG_270", period)
 
         exception = persona("GG_270_00_Exception", period)
