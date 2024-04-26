@@ -46,6 +46,27 @@ class titular_habitatge(Variable):
     label = "is the user who owns the house"
 
 
+class titular_contracte_de_llum(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "is the user who owns the energy contract"
+
+
+class titular_contracte_daigua(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "is the user who owns the water contract"
+
+
+class titular_contracte_de_gas(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "is the user who owns the gas contract"
+
+
 class RelacioHabitatge(Enum):
     llogater = "llogater"
     propietari = "propietari"

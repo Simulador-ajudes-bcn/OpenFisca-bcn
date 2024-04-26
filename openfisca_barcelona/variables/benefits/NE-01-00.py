@@ -58,6 +58,7 @@ class NE_01_00(Variable):
         te_ingres_minim = persona("RE_01_00", period)
         ingressos_valids = persona("ingressos_bruts", period.last_year) <= 500
         situacio_laboral = persona("situacio_laboral", period)
+        titular_llum = persona("titular_contracte_de_llum", period)
         jubilacio_valida = ingressos_valids * (
             persona("situacio_laboral", period)
             == situacio_laboral.possible_values.jubilat
@@ -66,7 +67,7 @@ class NE_01_00(Variable):
             ingressos_valids * persona("situacio_laboral", period)
             == situacio_laboral.possible_values.incapacitat_permanent
         )
-        return empadronada * (
+        return titular_llum * empadronada * (
             requisits_comuns
             + es_familia_nombrosa
             + te_ingres_minim

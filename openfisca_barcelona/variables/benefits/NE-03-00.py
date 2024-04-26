@@ -67,5 +67,5 @@ class NE_03_00(Variable):
             == tipus_document_identitat.possible_values.passaport
         )
         documentacio_valida = logical_not(has_altres + has_passport)
-
-        return documentacio_valida * edat_valida * empadronat_valid * ingressos_valids
+        titular_aigua = persona("titular_contracte_daigua", period)
+        return titular_aigua * documentacio_valida * edat_valida * empadronat_valid * ingressos_valids
