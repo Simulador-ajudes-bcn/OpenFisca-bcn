@@ -36,11 +36,21 @@ class RE_03_00(Variable):
         orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (persona.unitat_de_convivencia.nb_persons() == 1)
         is_exception = major_17 * menor_23 * orfe_absolut * empadronat_a_estat_espanyol
 
+        # tipus_document_identitat = persona("tipus_document_identitat", period)
+        # amb_dni = (tipus_document_identitat == tipus_document_identitat.possible_values.DNI)
+        # amb_tie = (tipus_document_identitat == tipus_document_identitat.possible_values.tie)
+        # amb_passport = (tipus_document_identitat== tipus_document_identitat.possible_values.passaport)
+        # valid_document = amb_tie + amb_dni + amb_passport
+
         tipus_document_identitat = persona("tipus_document_identitat", period)
-        amb_dni = (tipus_document_identitat == tipus_document_identitat.possible_values.DNI)
-        amb_tie = (tipus_document_identitat == tipus_document_identitat.possible_values.tie)
-        amb_passport = (tipus_document_identitat== tipus_document_identitat.possible_values.passaport)
-        valid_document = amb_tie + amb_dni + amb_passport
+        has_altres = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.altres
+        )
+        has_passport = (
+            tipus_document_identitat
+            == tipus_document_identitat.possible_values.passaport
+        )
+        valid_document = logical_not(has_altres + has_passport)
 
         ingressos_bruts_familia = persona.familia("familia_ingressos_bruts", period.last_year)
 

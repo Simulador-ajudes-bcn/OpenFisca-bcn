@@ -228,6 +228,16 @@ class RE_01_00(Variable):
         centre_tutelat = persona("prove_de_centre_tutelat", period)
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
 
+        tipus_document_identitat = persona("tipus_document_identitat", period)
+        has_altres = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.altres
+        )
+        has_passport = (
+            tipus_document_identitat
+            == tipus_document_identitat.possible_values.passaport
+        )
+        documentacio_valida = logical_not(has_altres + has_passport)
+
         situacio_laboral = persona("situacio_laboral", period)
         no_jubilat = situacio_laboral != situacio_laboral.possible_values.jubilat
 
@@ -281,15 +291,20 @@ class RE_01_00(Variable):
             clauNombreDeMebres(nr_membres)
         ]
         sota_llindar_maxim = patrimoni_familia < 6
-        compleix_nivell_patrimoni = sota_llindar_maxim * (patrimoni_familia <= llindar_patrimoni)
+        compleix_nivell_patrimoni = sota_llindar_maxim * (
+            patrimoni_familia <= llindar_patrimoni
+        )
 
-        compleix_els_requeriments = prioritat_orfe_absolut + (
-            compleix_edat
-            * no_jubilat
-            * compleix_vida_independent
-            * compleix_nivell_ingressos
-            * compleix_nivell_patrimoni
-            * empadronat_a_estat_espanyol
+        compleix_els_requeriments = documentacio_valida * (
+            prioritat_orfe_absolut
+            + (
+                compleix_edat
+                * no_jubilat
+                * compleix_vida_independent
+                * compleix_nivell_ingressos
+                * compleix_nivell_patrimoni
+                * empadronat_a_estat_espanyol
+            )
         )
 
         return compleix_els_requeriments

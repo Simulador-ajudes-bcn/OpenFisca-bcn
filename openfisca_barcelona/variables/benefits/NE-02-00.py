@@ -18,4 +18,5 @@ class NE_02_00(Variable):
         )
         a_catalunya = es_empadronat_a_catalunya + es_empadronat_a_barcelona
         te_bo_social_electric = persona("NE_01_00", period)
-        return a_catalunya * te_bo_social_electric
+        titular_gas = persona("titular_contracte_de_gas", period)
+        return a_catalunya * te_bo_social_electric * titular_gas

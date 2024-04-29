@@ -46,6 +46,27 @@ class titular_habitatge(Variable):
     label = "is the user who owns the house"
 
 
+class titular_contracte_de_llum(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "is the user who owns the energy contract"
+
+
+class titular_contracte_daigua(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "is the user who owns the water contract"
+
+
+class titular_contracte_de_gas(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = "is the user who owns the gas contract"
+
+
 class RelacioHabitatge(Enum):
     llogater = "llogater"
     propietari = "propietari"
@@ -76,3 +97,21 @@ class discapacitat_persones_no_unitat_familiar(Variable):
     value_type = bool
     entity = UnitatDeConvivencia
     definition_period = MONTH
+
+
+class es_empadronada_a_catalunya(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+    label = ""
+
+    def formula(persona, period):
+        es_empadronada_a_barcelona = (
+            persona("municipi_empadronament", period) == b"barcelona"
+        )
+        es_empadronada_a_catalunya = (
+            persona("municipi_empadronament", period) == b"altres"
+        )
+        es_empadronada_a_municipi_integrat_atm = persona("municipi_atm", period)
+        return es_empadronada_a_municipi_integrat_atm + es_empadronada_a_catalunya + es_empadronada_a_barcelona
+    
