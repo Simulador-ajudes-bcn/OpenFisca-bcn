@@ -16,5 +16,7 @@ smi:
       value: 1134
 irsc:
   values:
+    2022-01-01:
+      value: 7967.73
     2024-01-01:
       value: 9069.83
