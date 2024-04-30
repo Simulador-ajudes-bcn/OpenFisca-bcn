@@ -18,7 +18,19 @@ class TA_05_00(Variable):
         es_familia_nombrosa = persona.unitat_de_convivencia.members(
             "te_carnet_familia_nombrosa", period
         )
-        major_16 = persona("edat", period) >= 16
-        menor_29 = persona("edat", period) < 16
 
-        return (te_dret_a_fn + te_dret_a_fm) + ((es_monoparental + es_familia_nombrosa) * major_16 * menor_29)
+        es_atm = persona("municipi_atm", period)
+
+        tipus_document_identitat = persona("tipus_document_identitat", period)
+        has_DNI = (
+                tipus_document_identitat == tipus_document_identitat.possible_values.DNI
+        )
+        has_tie = (
+                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+        )
+        has_passaport = (
+                tipus_document_identitat == tipus_document_identitat.possible_values.passaport
+        )
+        documentacio_valida = has_DNI + has_tie + has_passaport
+
+        return documentacio_valida + es_atm * ((te_dret_a_fn + te_dret_a_fm) + (es_monoparental + es_familia_nombrosa))
