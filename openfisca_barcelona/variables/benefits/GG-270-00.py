@@ -1,6 +1,7 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 from numpy.ma import logical_not
+from openfisca_core.periods import period as Period
 
 
 class es_orfe_dels_dos_progenitors(Variable):
@@ -100,9 +101,11 @@ class solicitant_GG_270_valid(Variable):
             / 6
         )
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
-        llindar_ingressos = parameters(period).benefits.GG270.llindars_ingressos[
+        percentatge = parameters(period).benefits.GG270.llindars_percentatge[
             clauNombreDeMebres(nr_membres)
         ]
+        irsc = parameters(Period("2024")).indicators.irsc / 12
+        llindar_ingressos = irsc * percentatge
         compleix_nivell_ingressos = ingressos_mensuals_familia <= llindar_ingressos
         major_18 = persona("edat", period) >= 18
         major_23 = persona("edat", period) >= 23
@@ -223,7 +226,7 @@ class GG_270_00(Variable):
     unit = "currency"
     entity = Persona
     definition_period = MONTH
-    label = "RENDA GARANTIDA CIUTADANA"
+    label = "RENDA GARANTIDA CIUTADANA (RGC)"
 
     def formula(persona, period, parameters):
         es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
