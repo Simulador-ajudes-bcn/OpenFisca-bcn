@@ -53,6 +53,27 @@ def clauNombreDeMebres(membres):
     )
 
 
+class llindar_ingressos_GG_270(Variable):
+    value_type = float
+    entity = Persona
+    definition_period = MONTH
+
+    def formula(persona, period, parameters):
+        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
+        return parameters(period).benefits.GG270.llindars_ingressos[
+            clauNombreDeMebres(nr_membres)
+        ]
+
+    def formula_2024_04(persona, period, parameters):
+        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
+        percentatge = parameters(period).benefits.GG270.llindars_percentatge[
+            clauNombreDeMebres(nr_membres)
+        ]
+        irsc = parameters(Period("2024")).indicators.irsc / 12
+        llindar_ingressos = irsc * percentatge
+        return llindar_ingressos
+
+
 class solicitant_GG_270_valid(Variable):
     value_type = bool
     entity = Persona
@@ -100,12 +121,7 @@ class solicitant_GG_270_valid(Variable):
             )
             / 6
         )
-        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
-        percentatge = parameters(period).benefits.GG270.llindars_percentatge[
-            clauNombreDeMebres(nr_membres)
-        ]
-        irsc = parameters(Period("2024")).indicators.irsc / 12
-        llindar_ingressos = irsc * percentatge
+        llindar_ingressos = persona("llindar_ingressos_GG_270", period)
         compleix_nivell_ingressos = ingressos_mensuals_familia <= llindar_ingressos
         major_18 = persona("edat", period) >= 18
         major_23 = persona("edat", period) >= 23
