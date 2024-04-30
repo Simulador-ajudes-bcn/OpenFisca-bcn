@@ -5,6 +5,8 @@ from openfisca_core.model_api import *
 
 # Import the entities specifically defined for this tax and benefit system
 from openfisca_barcelona.entities import *
+from openfisca_barcelona.variables.formulas import formula_GA246_gratuita, formula_GA246_reduida
+from openfisca_core.periods import period as Period
 
 
 def clauNombreDeMebres(membres):
@@ -30,6 +32,21 @@ class GA_246_01(Variable):
         llindar_ingressos = parameters(period).benefits.GA246.llindars_ingressos[
             "gratuita"
         ][clauNombreDeMebres(nr_membres)]
+        compleix_nivell_ingressos = ingressos_bruts_familia <= llindar_ingressos
+
+        compleix_els_requeriments = requeriments_generals * compleix_nivell_ingressos
+
+        return compleix_els_requeriments
+
+    def formula_2024(persona, period, parameters):
+        requeriments_generals = persona("GA_246", period)
+
+        ingressos_bruts_familia = persona.familia(
+            "familia_ingressos_bruts", period.last_year
+        )
+        nr_membres = persona.familia_fins_a_segon_grau.members.count
+        iprem = parameters(Period("2024")).indicators.iprem
+        llindar_ingressos = formula_GA246_gratuita(iprem, nr_membres)
         compleix_nivell_ingressos = ingressos_bruts_familia <= llindar_ingressos
 
         compleix_els_requeriments = requeriments_generals * compleix_nivell_ingressos

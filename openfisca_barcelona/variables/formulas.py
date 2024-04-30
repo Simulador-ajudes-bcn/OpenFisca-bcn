@@ -15,3 +15,13 @@ def formula_llindar_NE_03_00_comun(irsc, n_persones):
     irsc = Decimal(irsc)
     llindar = (irsc * 2) + (max(n_persones - 2, 0) * (irsc * Decimal(0.3)))
     return float(llindar)
+
+
+def formula_GA246_gratuita(iprem, n_persones):
+    n_persones = min(n_persones, 4)
+    llindar = (iprem + iprem * 0.1) * n_persones
+    return llindar
+
+
+def formula_GA246_reduida(iprem, n_persones):
+    return formula_GA246_gratuita(iprem, n_persones) * 2
