@@ -1,6 +1,7 @@
 from numpy.ma import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_core.periods import period as Period
 
 
 def clauNombreDeMebres(membres):
@@ -9,6 +10,17 @@ def clauNombreDeMebres(membres):
         ["1", "2", "3", "4", "5_o_mes"],
     )
 
+
+class smi_rai(Variable):
+    value_type = float
+    entity = FamiliaRai
+    definition_period = MONTH
+    label = "Total income for familiar unit following RAI critieria"
+    set_input = set_input_dispatch_by_period
+
+    def formula_2024(familiaRai, period, parameters):
+        smi = parameters(Period("2024")).indicators.smi
+        return smi
 
 class compleix_ingressos_maxims_rai(Variable):
     value_type = bool
@@ -26,6 +38,16 @@ class compleix_ingressos_maxims_rai(Variable):
             familiaRai.sum(familiaRai.members("ingressos_bruts", period.last_year)) / 12
         )
         return ingressos_bruts_familia <= llindar_ingressos_rai
+
+    def formula_2024(familiaRai, period, parameters):
+        nr_membres = min(familiaRai.members.count, 4)
+        smi = familiaRai("smi_rai", period)
+        llindar_ingressos_rai = smi * 0.75 * 12 * nr_membres
+        ingressos_bruts_familia = (
+                familiaRai.sum(familiaRai.members("ingressos_bruts", period.last_year))
+        )
+        return ingressos_bruts_familia <= llindar_ingressos_rai
+
 
 
 class renda_mensual_disponible_inferior_a_75_percent_SMI(Variable):
