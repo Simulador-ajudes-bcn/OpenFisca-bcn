@@ -1,6 +1,8 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 from numpy.ma import logical_not
+from openfisca_core.periods import period as Period
+from openfisca_barcelona.variables.formulas import formula_llindar_NE_03_00_comun
 
 
 def clauNombreDeMebresIngressos(membres):
@@ -15,6 +17,38 @@ def clauNombreDeMebresIngressos(membres):
         ],
         ["un", "dos", "tres", "quatre", "cinc", "sisomes"],
     )
+
+
+def clauNombreDeMebres(membres):
+    return select(
+        [membres == 1, membres == 2, membres == 3, membres == 4, membres > 4],
+        ["1", "2", "3", "4", "5_o_mes"],
+    )
+
+
+class irsc_NE03(Variable):
+    value_type = float
+    entity = Persona
+    definition_period = MONTH
+
+    def formula_2024(persona, period, parameters):
+        return parameters(Period("2024")).indicators.irsc
+
+
+class ingressos_bruts_viudetat_NE_03(Variable):
+    value_type = float
+    entity = Persona
+    definition_period = MONTH
+
+    def formula(persona, period, parameters):
+        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
+        percentatge = parameters(period).benefits.NE0300.llindars_percentatge[
+            clauNombreDeMebres(nr_membres)
+        ]
+        irsc = persona("irsc_NE03", period)
+        llindar_ingressos = irsc * percentatge
+        return llindar_ingressos
+
 
 
 class NE_03_00(Variable):
@@ -38,18 +72,14 @@ class NE_03_00(Variable):
         )
         es_jubilat_o_viudetat = es_jubilat + es_viudeatat
 
-        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
+        nr_membres = persona.familia_fins_a_segon_grau.members.count
         ingressos_valids_comuns = (
             persona("ingressos_bruts", period.last_year)
-            < parameters(period).benefits.NE0300.taula_comuns[
-                clauNombreDeMebresIngressos(nr_membres)
-            ]
+            < formula_llindar_NE_03_00_comun(persona("irsc_NE03", period), nr_membres)
         )
         ingressos_valids_viudetat = (
             persona("ingressos_bruts", period.last_year)
-            < parameters(period).benefits.NE0300.taula_viudetat[
-                clauNombreDeMebresIngressos(nr_membres)
-            ]
+            < persona("ingressos_bruts_viudetat_NE_03", period)
         )
 
         edat_valida = logical_not(menor_60 * es_jubilat_o_viudetat)

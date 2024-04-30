@@ -21,5 +21,3 @@ class TestLlindarNE_03_00(unittest.TestCase):
             rounded_given_result = given_result.quantize(precision, rounding=ROUND_CEILING)
             rounded_result = result.quantize(precision, rounding=ROUND_CEILING)
             assert rounded_result == rounded_given_result
-
-
