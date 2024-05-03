@@ -33,4 +33,4 @@ class TA_05_00(Variable):
         )
         documentacio_valida = has_DNI + has_tie + has_passaport
 
-        return documentacio_valida + es_atm * ((te_dret_a_fn + te_dret_a_fm) + (es_monoparental + es_familia_nombrosa))
+        return documentacio_valida * es_atm * ((te_dret_a_fn + te_dret_a_fm) + (es_monoparental + es_familia_nombrosa))
