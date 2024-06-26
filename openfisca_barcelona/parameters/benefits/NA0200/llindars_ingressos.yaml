@@ -5,20 +5,28 @@ minim_maxim:
         values:
           2023-11-01:
             value: 27888
+          2024-05-01:
+            value: 31744.40
     una_discapacitada:
       maxim:
         values:
           2023-11-01:
+            value: 0
+          2024-05-01:
             value: 0
     dues_discapacitades:
       maxim:
         values:
           2023-11-01:
             value: 0
+          2024-05-01:
+            value: 0
     no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:
+            value: 0
+          2024-05-01:
             value: 0
   una_persona_carrec:
     zero_discapacitada:
@@ -26,20 +34,28 @@ minim_maxim:
         values:
           2023-11-01:
             value: 35855.74
+          2024-05-01:
+            value: 40814.23
     una_discapacitada:
       maxim:
         values:
           2023-11-01:
             value: 35855.74
+          2024-05-01:
+            value: 40814.23
     dues_discapacitades:
       maxim:
         values:
           2023-11-01:
             value: 0
+          2024-05-01:
+            value: 0
     no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:
+            value: 0
+          2024-05-01:
             value: 0
   dues_persones_carrec:
     zero_discapacitada:
@@ -47,20 +63,28 @@ minim_maxim:
         values:
           2023-11-01:
             value: 41433.14
+          2024-05-01:
+            value: 47163.11
     una_discapacitada:
       maxim:
         values:
           2023-11-01:
             value: 43823.46
+          2024-05-01:
+            value: 49884.06
     dues_discapacitades:
       maxim:
         values:
           2023-11-01:
             value: 43823.466
+          2024-05-01:
+            value: 49884.06
     no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:
+            value: 0
+          2024-05-01:
             value: 0
   tres_persones_carrec:
     zero_discapacitada:
@@ -68,20 +92,28 @@ minim_maxim:
         values:
           2023-11-01:
             value: 47010.55
+          2024-05-01:
+            value: 53511.99
     una_discapacitada:
       maxim:
         values:
           2023-11-01:
             value: 49400.87
+          2024-05-01:
+            value: 56232.94
     dues_discapacitades:
       maxim:
         values:
           2023-11-01:
             value: 0
+          2024-05-01:
+            value: 0
     no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:
+            value: 0
+          2024-05-01:
             value: 0
   no_computa:
     zero_discapacitada:
@@ -89,18 +121,26 @@ minim_maxim:
         values:
           2023-11-01:
             value: 0
+          2024-05-01:
+            value: 0
     una_discapacitada:
       maxim:
         values:
           2023-11-01:
+            value: 0
+          2024-05-01:
             value: 0
     dues_discapacitades:
       maxim:
         values:
           2023-11-01:
             value: 0
+          2024-05-01:
+            value: 0
     no_computa_discapacitades:
       maxim:
         values:
           2023-11-01:
+            value: 0
+          2024-05-01:
             value: 0

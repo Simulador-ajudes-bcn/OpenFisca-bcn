@@ -1,5 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_core.periods import period as Period
 
 
 def clauPersonesCarrec_NA_02_00(valor):
@@ -25,6 +26,18 @@ def clauPersonesDiscapacitades_NA_02_00(valor):
     )
 
 
+class IRSC_NG_02_00(Variable):
+    value_type = float
+    entity = Persona
+    definition_period = MONTH
+
+    def formula(persona, period, parameters):
+        return parameters(Period("2022")).indicators.irsc
+
+    def formula_2024(persona, period, parameters):
+        return parameters(Period("2024")).indicators.irsc
+
+
 class es_persona_carrec_NG_02_00(Variable):
     value_type = bool
     entity = Persona
@@ -43,10 +56,12 @@ class es_persona_carrec_NG_02_00(Variable):
             es_descendent * (edat >= 25) * te_discapacitat
         )
 
+        irsc = persona("IRSC_NG_02_00", period)
+
         return (
-            (es_parella * (ingressos < 7967.73))
+            (es_parella * (ingressos < irsc))
             # + (es_ascendent * (ingressos < 7967.73) * (edat >= 65))
-            + (es_descendent_valid * (ingressos < 7967.73))
+            + (es_descendent_valid * (ingressos < irsc))
         )
 
 
