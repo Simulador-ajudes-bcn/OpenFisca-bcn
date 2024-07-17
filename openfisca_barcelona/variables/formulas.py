@@ -12,7 +12,7 @@ def formula_llindar_NE_01_00(iprem, adults, menors, condicio_especial):
 
 
 def formula_llindar_NE_03_00_comun(irsc, n_persones):
-    llindar = (irsc * 2) + (max(n_persones - 2, 0) * (irsc * 0.3))
+    llindar = (float(irsc) * 2) + (max(n_persones - 2, 0) * (float(irsc) * 0.3))
     return llindar
 
 

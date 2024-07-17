@@ -202,7 +202,7 @@ class GG_270_per_menors(Variable):
 
 
 class import_GG_270(Variable):
-    value_type = float
+    value_type = bool
     entity = Persona
     definition_period = MONTH
     label = "GG-270 amount for a given person"
@@ -218,6 +218,7 @@ class import_GG_270(Variable):
         import_ajuda = round_(llindar_ingressos - ingressos_mensuals, decimals=2) + (
             es_monoparental * 75
         )
+        import_ajuda = import_ajuda > 0  # Transform to "boolean"
         return import_ajuda * persona("solicitant_GG_270_valid", period)
 
 
@@ -235,6 +236,38 @@ class GG_270_00_Exception(Variable):
             "porta_dos_anys_o_mes_empadronat_a_catalunya", period
         )
         return has_tie * porta_dos_anys_o_mes_empadronat_a_catalunya
+
+
+class Requisits_GG_270_00(Variable):
+    value_type = float
+    unit = "currency"
+    entity = Persona
+    definition_period = MONTH
+    label = "RENDA GARANTIDA CIUTADANA (RGC)"
+
+    def formula(persona, period, parameters):  # TODO: Test
+        es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
+        import_ajuda_aquesta_persona = persona("import_GG_270", period)
+
+        exception = persona("GG_270_00_Exception", period)
+        es_viable = es_solicitant_viable_GG_270 + exception
+
+        situacio_laboral = persona("situacio_laboral", period)
+        es_jornada_complerta = (
+                situacio_laboral
+                == situacio_laboral.possible_values.treball_compte_daltri_jornada_complerta
+        )
+
+        """
+        Aqui treiem la condicio que fa que l'ajuda es doni a una sola persona de la familia. Ara es 
+        donarà a qui li toqui i no per familia.
+        """
+        return (persona("GG_270_per_menors", period)) + (
+            es_viable
+            # * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
+            * import_ajuda_aquesta_persona
+            * logical_not(es_jornada_complerta)
+        )
 
 
 class GG_270_00(Variable):
@@ -276,3 +309,10 @@ class GG_270_00(Variable):
             # * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
             * import_ajuda_aquesta_persona
         )
+
+    def formula_2024(persona, period, parameters):
+        # complement = persona("RG_02_00", period)
+        # return persona("Requisits_GG_270_00", period) * logical_not(complement)
+
+        complement = any(persona.familia.members("RG_02_00", period))
+        return persona("Requisits_GG_270_00", period) * logical_not(complement)

@@ -20,17 +20,23 @@ class edat(Variable):
 
 
 class SituacionsLaborals(Enum):
+    estudiant = "estudiant"
+    aturat = "Aturat"
+    altres = "altres"
     treball_compte_daltri_jornada_complerta = "treball_compte_daltri_jornada_complerta"
     treball_compte_daltri_jornada_parcial = "treball_compte_daltri_jornada_parcial"
     treball_compte_propi = "treball_compte_propi"
-    aturat = "Aturat"
-    estudiant = "estudiant"
-    jubilat = "jubilat"
-    tasques_de_la_llar = "tasques_de_la_llar"
+    jubilacio_contributiva = "jubilacio_contributiva"
+    jubilacio_no_contributiva = "jubilacio_no_contributiva"
+    pensio_viudetat = "pensio_viudetat"
+    pensio_orfandat = "pensio_orfandat"
     incapacitat_permanent = "incapacitat_permanent"
-    altres = "altres"
-    viudetat = "viudetat"
+    pensio_no_contributiva_invalidesa = "pensio_no_contributiva_invalidesa"
     sovi = "sovi"
+    # deprecated
+    tasques_de_la_llar = "tasques_de_la_llar"
+    viudetat = "viudetat"
+    jubilat = "jubilat"
 
 
 class situacio_laboral(Variable):
@@ -135,4 +141,10 @@ class prove_de_centre_tutelat(Variable):
     value_type = bool
     entity = Persona
     label = "From minor age center"
+    definition_period = MONTH
+
+
+class tinc_alguna_propietat_a_part_habitatge_habitual(Variable):
+    value_type = bool
+    entity = UnitatDeConvivencia
     definition_period = MONTH

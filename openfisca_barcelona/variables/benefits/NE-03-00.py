@@ -26,13 +26,8 @@ def clauNombreDeMebres(membres):
     )
 
 
-class irsc_NE03(Variable):
-    value_type = float
-    entity = Persona
-    definition_period = MONTH
-
-    def formula_2024(persona, period, parameters):
-        return parameters(Period("2024")).indicators.irsc
+def irsc_NE03(parameters, period):
+    return parameters(period).indicators.irsc
 
 
 class ingressos_bruts_viudetat_NE_03(Variable):
@@ -45,7 +40,7 @@ class ingressos_bruts_viudetat_NE_03(Variable):
         percentatge = parameters(period).benefits.NE0300.llindars_percentatge[
             clauNombreDeMebres(nr_membres)
         ]
-        irsc = persona("irsc_NE03", period)
+        irsc = irsc_NE03(parameters, Period("2024"))
         llindar_ingressos = irsc * percentatge
         return llindar_ingressos
 
@@ -73,9 +68,10 @@ class NE_03_00(Variable):
         es_jubilat_o_viudetat = es_jubilat + es_viudeatat
 
         nr_membres = persona.familia_fins_a_segon_grau.members.count
+        irsc = irsc_NE03(parameters, Period("2024"))
         ingressos_valids_comuns = (
             persona("ingressos_bruts", period.last_year)
-            < formula_llindar_NE_03_00_comun(persona("irsc_NE03", period), nr_membres)
+            < formula_llindar_NE_03_00_comun(irsc, nr_membres)
         )
         ingressos_valids_viudetat = (
             persona("ingressos_bruts", period.last_year)
