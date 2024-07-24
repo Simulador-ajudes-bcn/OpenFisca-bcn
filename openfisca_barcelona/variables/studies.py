@@ -2,10 +2,9 @@ from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 
 
-class EstudisPropers(Enum):
+class Estudis(Enum):
     batxillerat = "batxillerat"
-    fp = "fp"
-    cfp = "cfp"
+    educacio_especial = "educacio_especial"
     curs = "curs"
     art = "art"
     esports = "esports"
@@ -13,13 +12,22 @@ class EstudisPropers(Enum):
     idiomes = "idiomes"
     universitari = "universitari"
     estudisprevists = "estudisprevists"
+    transicio_adulta = "transicio_adulta"
+
+    fp_basic = "fp_basic"
+    cfp = "cfp"
+    cfgb = "cfgb"
+    altres_fp = "altres_fp"
+    cfg = "cfg"
+
     noestudisprevists = "noestudisprevists"
+    no_curs = "no_curs"
 
 
 class estudis_propers(Variable):
     value_type = Enum
-    possible_values = EstudisPropers
-    default_value = EstudisPropers.noestudisprevists
+    possible_values = Estudis
+    default_value = Estudis.noestudisprevists
     entity = Persona
     label = "next studies"
     definition_period = MONTH
@@ -42,20 +50,10 @@ class estudis_necessitat_especifica(Variable):
     definition_period = MONTH
 
 
-class EstudisActuals(Enum):
-    batxillerat = "batxillerat"
-    cfgb = "cfgb"
-    cfg = "cfg"
-    art = "art"
-    transicio_adulta = "transicio_adulta"
-    altres_fp = "altres_fp"
-    no_curs = "no_curs"
-
-
 class estudis_actuals(Variable):
     value_type = Enum
-    possible_values = EstudisActuals
-    default_value = EstudisActuals.no_curs
+    possible_values = Estudis
+    default_value = Estudis.no_curs
     entity = Persona
     label = "requirements for studies"
     definition_period = MONTH
