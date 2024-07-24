@@ -102,7 +102,7 @@ class AE_230_00(Variable):
     unit = "currency"
     entity = Persona
     definition_period = MONTH
-    label = "Ajuda 0-16"
+    label = "Prestacions econòmiques d'urgència social a les famílies de Barcelona amb infants i/o adolescents menors de 16 anys, en situació de vulnerabilitat"
 
     def formula(persona, period, parameters):
         return persona("compleix_criteris_AE230", period)

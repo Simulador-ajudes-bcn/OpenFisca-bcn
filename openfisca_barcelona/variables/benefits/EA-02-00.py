@@ -115,7 +115,6 @@ class EA_02_00(Variable):
 
         return (
             empadronament_valid
-            * empadronament_valid
             * document_identitat_valid
             * patrimoni_valid
             * ingressos_valids
