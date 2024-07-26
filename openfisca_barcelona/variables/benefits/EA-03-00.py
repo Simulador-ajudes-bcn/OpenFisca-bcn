@@ -1,5 +1,7 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_barcelona.variables.studies import Estudis
+from numpy import logical_not
 
 
 def clauNombreDeMebres(membres):
@@ -77,7 +79,11 @@ class EA_03_00(Variable):
             )
         )
         edat_valid = necessitat_especifica + (
-            (edat >= 6) * (estudis_necessitat_especifica == estudis_necessitat_especifica.possible_values.altes_capacitats)
+            (edat >= 6)
+            * (
+                estudis_necessitat_especifica
+                == estudis_necessitat_especifica.possible_values.altes_capacitats
+            )
         )
         is_dni = (
             tipus_document_identitat_familia
@@ -100,10 +106,17 @@ class EA_03_00(Variable):
         exceptions = es_familia_nombrosa * necessitat_especifica
         ingressos_valids = exceptions + (ingressos_totals < llindar)
 
+        tipus_estudi = persona("estudis_propers", period)
+        estudiants_universitaris = tipus_estudi == Estudis.universitari
+        no_universitaris = logical_not(estudiants_universitaris)
+        estudis_prevists = persona("estudis_propers", period) != Estudis.noestudisprevists
+
         return (
             empadronament_valid
             * edat_valid
             * document_identitat_valid
             * patrimoni_valid
             * ingressos_valids
+            * no_universitaris
+            * estudis_prevists
         )

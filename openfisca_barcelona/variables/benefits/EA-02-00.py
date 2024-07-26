@@ -1,6 +1,7 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 from numpy import logical_not
+from openfisca_barcelona.variables.studies import Estudis
 
 
 def clauNombreDeMebres(membres):
@@ -79,18 +80,17 @@ class EA_02_00(Variable):
 
         discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
         discapacitat_superior_al_65_percent = persona("grau_discapacitat", period) >= 65
-        if any(discapacitat_superior_al_65_percent):
-            ingressos_totals -= 2881
-        elif any(discapacitat_superior_al_33_percent):
-            ingressos_totals -= 1811
+        discapacitat_menor_al_65_percent = persona("grau_discapacitat", period) < 65
+        ingressos_totals -= 2881 * sum(discapacitat_superior_al_65_percent)
+        ingressos_totals -= 1811 * sum(discapacitat_superior_al_33_percent * discapacitat_menor_al_65_percent)
 
         es_familia_nombrosa = persona.familia("es_familia_nombrosa", period)
         es_fill_familia_nombrosa = es_familia_nombrosa * es_descendent
-        germans = sum(es_fill_familia_nombrosa)
-        if germans >= 5:
-            ingressos_totals -= 800
-        elif germans < 5:
-            ingressos_totals -= 525
+        n_germans = sum(es_fill_familia_nombrosa)
+        if n_germans >= 5:
+            ingressos_totals -= 800 * n_germans
+        elif n_germans < 5:
+            ingressos_totals -= 525 * n_germans
 
         is_dni = (
             tipus_document_identitat_familia
@@ -113,9 +113,16 @@ class EA_02_00(Variable):
         patrimoni_valid = patrimoni_familia <= 4
         ingressos_valids = ingressos_totals < llindar
 
+        tipus_estudi = persona("estudis_propers", period)
+        estudiants_universitaris = tipus_estudi == Estudis.universitari
+        no_universitaris = logical_not(estudiants_universitaris)
+        estudis_prevists = persona("estudis_propers", period) != Estudis.noestudisprevists
+
         return (
             empadronament_valid
             * document_identitat_valid
             * patrimoni_valid
             * ingressos_valids
+            * no_universitaris
+            * estudis_prevists
         )
