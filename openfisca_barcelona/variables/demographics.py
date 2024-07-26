@@ -148,3 +148,12 @@ class tinc_alguna_propietat_a_part_habitatge_habitual(Variable):
     value_type = bool
     entity = UnitatDeConvivencia
     definition_period = MONTH
+
+
+class codi_postal_empadronament(Variable):
+    value_type = str
+    max_length = 5
+    entity = Persona
+    definition_period = MONTH
+    label = "Postal code where the person lives"
+    set_input = set_input_dispatch_by_period
