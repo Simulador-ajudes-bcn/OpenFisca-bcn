@@ -29,7 +29,9 @@ class EA_04_00(Variable):
             (edat < 26) * estudiants_universitaris * es_descendent
         )
         # Obtenim tots els codis postals en una llista
-        array_codis_postals = persona.get_holder("codi_postal_empadronament").get_array(period) or []
+        np_array = persona.get_holder("codi_postal_empadronament").get_array(period)
+        # we cannot use 'or' here (var = array or []) if will fail if array is not empty
+        array_codis_postals = [] if np_array is None else np_array
         n_absence_cp = persona.count - len(array_codis_postals)
         # Si no hi ha codis postals és perquè o bé viuen fora de catalunya o altres municipis, ho
         # contarem com a diferent codi postal
