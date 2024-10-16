@@ -114,4 +114,9 @@ class es_empadronada_a_catalunya(Variable):
         )
         es_empadronada_a_municipi_integrat_atm = persona("municipi_atm", period)
         return es_empadronada_a_municipi_integrat_atm + es_empadronada_a_catalunya + es_empadronada_a_barcelona
-    
+
+
+class is_pregnant(Variable):
+    value_type = bool
+    entity = UnitatDeConvivencia
+    definition_period = MONTH
