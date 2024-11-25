@@ -23,7 +23,7 @@ class RG_03_00(Variable):
             n_members += 1
         tipus_monoparental = unitatDeConvivencia.simulation.persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
-        if es_monoparental:
+        if any(es_monoparental):
             n_members += 1
             n_members = min(n_members, 4)
 

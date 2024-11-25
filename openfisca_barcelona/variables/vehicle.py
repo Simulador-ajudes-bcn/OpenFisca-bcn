@@ -9,6 +9,7 @@ class TipusVehicle(Enum):
     biogas = "biogas"
     hibid = "hibid"
     historic = "historic"
+    no_vehicle = "no_vehicle"
     cap = "cap"
 
 

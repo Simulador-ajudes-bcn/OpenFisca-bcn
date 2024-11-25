@@ -14,5 +14,5 @@ class TA_07_00(Variable):
         empadronament = persona("municipi_empadronament", period)
         empadronat_barcelona = empadronament == b"barcelona"
         tipus_vehicle = persona("tipus_vehicle", period)
-        vehicle_valid = tipus_vehicle != TipusVehicle.cap
+        vehicle_valid = (tipus_vehicle != TipusVehicle.cap) + (tipus_vehicle != TipusVehicle.no_vehicle)
         return empadronat_barcelona * vehicle_valid
