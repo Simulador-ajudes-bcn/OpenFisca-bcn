@@ -39,3 +39,12 @@ class porta_dos_anys_o_mes_empadronat_a_catalunya(Variable):
     label = "Has this person been living in Catalunya for more than 2 years"
     set_input = set_input_dispatch_by_period
     default_value = False
+
+
+class resideix_a_espanya(Variable):
+    value_type = bool
+    entity = Persona
+    definition_period = MONTH
+
+    def formula(persona, period, parameters):
+        return persona("municipi_empadronament", period) != b"no_empadronat_a_esp"

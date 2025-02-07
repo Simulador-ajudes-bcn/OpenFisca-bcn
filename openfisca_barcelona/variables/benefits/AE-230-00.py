@@ -58,15 +58,15 @@ class data_alta_padro_valida_AE_230(Variable):
         )
 
 
-class solicitant_AE_230_valid(Variable):
-    value_type = bool
-    entity = Persona
-    definition_period = MONTH
-
-    def formula(persona, period, parameters):
-        return persona("data_alta_padro_valida_AE_230", period) * persona.has_role(
-            Familia.SUSTENTADOR_I_CUSTODIA
-        )
+# class solicitant_AE_230_valid(Variable):
+#     value_type = bool
+#     entity = Persona
+#     definition_period = MONTH
+#
+#     def formula(persona, period, parameters):
+#         return persona("data_alta_padro_valida_AE_230", period) * persona.has_role(
+#             Familia.SUSTENTADOR_I_CUSTODIA
+#         )
 
 
 class compleix_criteris_AE230(Variable):
@@ -84,16 +84,21 @@ class compleix_criteris_AE230(Variable):
             persona("municipi_empadronament", period) == b"barcelona"
         )
         anys_empadronament_valid = persona("data_alta_padro_valida_AE_230", period)
-        existeix_algun_solicitant_AE_230 = persona.familia.any(
-            persona.familia.members("solicitant_AE_230_valid", period)
-        )
+        # existeix_algun_solicitant_AE_230 = persona.familia.any(
+        #     persona.familia.members("solicitant_AE_230_valid", period)
+        # )
+
+        """
+        Tenim que filtrem per persona sustentadora. Però llavors a infants mai li donariem.
+        Comento la regla existeix_algun_solicitant_AE_230.
+        """
 
         return (
             te_16_anys_o_menys
             * ingressos_inferiors_varem
             * es_empadronat_a_barcelona
             * anys_empadronament_valid
-            * existeix_algun_solicitant_AE_230
+            # * existeix_algun_solicitant_AE_230
         )
 
 

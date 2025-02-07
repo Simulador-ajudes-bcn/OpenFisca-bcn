@@ -23,6 +23,14 @@ class ingressos_bruts_ultims_sis_mesos(Variable):
     default_value = False
 
 
+class ingressos_bruts_ultims_dos_mesos(Variable):
+    value_type = float
+    entity = Persona
+    definition_period = MONTH
+    label = "income in the last two months"
+    default_value = False
+
+
 class ingressos_bruts_familiars(Variable):
     value_type = float
     entity = Persona

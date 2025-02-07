@@ -22,7 +22,7 @@ class RE_03_00(Variable):
     unit = "currency"
     entity = Persona
     definition_period = MONTH
-    label = "Ingrés Mínim Vital (IMV) – Complement d’ajuda per a la infantesa"
+    label = "Ingrés Mínim Vital (IMV) – Complement d’ajuda per a la infantesa (CAPI)"
 
     def formula_2023_07_01(persona, period, parameters):  # TODO: Test
         major_23 = persona("edat", period) >= 23

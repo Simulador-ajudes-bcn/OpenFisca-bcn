@@ -10,7 +10,8 @@ class sols_un_sustentador(Variable):
     definition_period = MONTH
 
     def formula(familia, period, parameters):
-        tipus_custodia = familia("tipus_custodia", period) != TipusCustodia.compartida
+        tipus_custodia_value = familia("tipus_custodia", period)
+        tipus_custodia = tipus_custodia_value == TipusCustodia.total
         valid_sustentadors = (
             familia.nb_persons(Familia.SUSTENTADOR_I_CUSTODIA)
             + familia.nb_persons(Familia.SUSTENTADOR)

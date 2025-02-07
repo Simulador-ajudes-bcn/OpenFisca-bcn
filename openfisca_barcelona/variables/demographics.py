@@ -69,6 +69,31 @@ class tipus_document_identitat(Variable):
     default_value = TipusDocumentIdentitat.altres
 
 
+class TipusRelacions(Enum):
+    parella = "parella"
+    fill = "fill"
+    fillastre = "fillastre"
+    net = "net"
+    infant_acollit = "infant_acollit"
+    pare = "pare"
+    avi = "avi"
+    sogre = "sogre"
+    germa = "germa"
+    cunyat = "cunyat"
+    gendre = "gendre"
+    altres = "altres"
+    cap = "cap"
+
+
+class relacio_parentiu(Variable):
+    value_type = Enum
+    possible_values = TipusRelacions
+    entity = Persona
+    label = "Tipus relacio"
+    definition_period = MONTH
+    default_value = TipusRelacions.cap
+
+
 class TipusFamiliaNombrosa(Enum):
     nop = "no"
     general = "general"

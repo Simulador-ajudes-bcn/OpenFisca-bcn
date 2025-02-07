@@ -4,27 +4,37 @@ un:
       value: 1
     2024-02-01:
       value: 0
+    2024-12-01:
+      value: 2
 dos:
   values:
     2022-02-01:
       value: 2
     2024-02-01:
       value: 4
+    2024-12-01:
+      value: 3
 tres:
   values:
     2022-02-01:
       value: 3
     2024-02-01:
       value: 6
+    2024-12-01:
+      value: 4
 quatre:
   values:
     2022-02-01:
       value: 4
     2024-02-01:
       value: 6
+    2024-12-01:
+      value: 5
 cincomes:
   values:
     2022-02-01:
       value: 5
     2024-02-01:
+      value: 6
+    2024-12-01:
       value: 6

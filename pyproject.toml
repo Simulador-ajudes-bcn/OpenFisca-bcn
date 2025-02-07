@@ -9,7 +9,7 @@ packages = [{include = "openfisca_barcelona"}]
 
 [tool.poetry.dependencies]
 python = "^3.10"
-openfisca-core = {version = "43.2.6", extras = ["web-api"]}
+openfisca-core = {version = "43.2.7", extras = ["web-api"]}
 
 
 [build-system]

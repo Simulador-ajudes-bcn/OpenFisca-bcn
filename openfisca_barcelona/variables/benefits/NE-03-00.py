@@ -70,7 +70,7 @@ class NE_03_00(Variable):
         nr_membres = persona.familia_fins_a_segon_grau.members.count
         irsc = irsc_NE03(parameters, Period("2024"))
         ingressos_valids_comuns = (
-            persona("ingressos_bruts", period.last_year)
+            persona("ingressos_bruts", period.last_year).sum()
             < formula_llindar_NE_03_00_comun(irsc, nr_membres)
         )
         ingressos_valids_viudetat = (
