@@ -53,7 +53,8 @@ class es_menor_familia_nombrosa(Variable):
         es_menor = persona("es_menor_familia_nombrosa_o_monoparental", period)
         discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
         discapacitat_valida = persona("ingressos_bruts", period.last_year) < IPREM_2023
-        values = es_menor * persona.has_role(Familia.MENOR)
+        # I remove the check of MENOR as a person with 21 and studying is not accepted
+        values = es_menor  # * persona.has_role(Familia.MENOR)
         return numpy.array(
             [
                 2

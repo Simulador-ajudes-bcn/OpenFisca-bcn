@@ -73,10 +73,10 @@ class HG_04_00(Variable):
 
     def formula(unitatDeConvivencia, period, legislation):
         nr_membres = unitatDeConvivencia.nb_persons()
+
         resident_a_barcelona_ciutat = (
-            unitatDeConvivencia("demarcacio_de_lhabitatge", period)
-            == demarcacioDeLHabitatge.barcelona_ciutat
-        )
+            unitatDeConvivencia.members("municipi_empadronament", period) == b"barcelona"
+        ).all()
         poden_solicitar = unitatDeConvivencia.members(
             "pot_ser_solicitant_HG_077_02", period
         )
@@ -155,7 +155,8 @@ class HG_04_00(Variable):
         )
 
         return (
-            (
+            resident_a_barcelona_ciutat
+            * (
                 ha_perdut_lhabitatge_en_els_ultims_2_anys
                 + existeix_solicitant_i_victima_violencia_masclista
             )

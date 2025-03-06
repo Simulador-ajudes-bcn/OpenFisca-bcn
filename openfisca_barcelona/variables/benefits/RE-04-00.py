@@ -29,7 +29,7 @@ class compleix_RE_0x_00(Variable):
             )
         )
 
-        TOPALL_MENSUAL = 850.5
+        TOPALL_MENSUAL = 888
         ingressos_mensuals_totals = (
             persona.familia.sum(
                 persona.familia.members("ingressos_bruts_ultims_dos_mesos", period)
@@ -79,6 +79,8 @@ class RE_04_00(Variable):
     def formula(persona, period, parameters):
         compleix_base = persona("compleix_RE_0x_00", period)
 
+        sense_responsabilitat = persona.familia.members.count == 1
+
         aturat = persona("situacio_laboral", period) == SituacionsLaborals.aturat
         inscrit_com_a_demandant_docupacio = persona(
             "inscrit_com_a_demandant_docupacio", period
@@ -98,11 +100,14 @@ class RE_04_00(Variable):
             persona("duracio_prestacio_esgotada", period)
             == TempsPrestacioEsgotada.m12_o_mes
         )
+        sense_responsabilitat_compleix_durada = sense_responsabilitat * (durada_prestacio_valida_menor_45 + durada_prestacio_valida_major_44)
+        amb_responsabilitat = logical_not(sense_responsabilitat)
+        compleix_edat = sense_responsabilitat_compleix_durada + amb_responsabilitat
 
         return (
             compleix_base
             * aturat
             * inscrit_com_a_demandant_docupacio
             * no_gaudeix_prestacio
-            * (durada_prestacio_valida_menor_45 + durada_prestacio_valida_major_44)
+            * compleix_edat
         )

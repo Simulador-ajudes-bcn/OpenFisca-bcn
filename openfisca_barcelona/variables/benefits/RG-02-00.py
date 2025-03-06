@@ -142,8 +142,11 @@ class RG_02_00(Variable):
             treballador_temps_parcial * ingressos_valids * rgc
         )
         imv = persona("RE_01_00", period)
+        gaudeix_prestacio = persona(
+            "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", period
+        )
 
-        return (
+        return gaudeix_prestacio * (
             titular_pensions_no_contributives
             + titular_pensions_contributives_valid
             + titular_altres_ajuts_valid

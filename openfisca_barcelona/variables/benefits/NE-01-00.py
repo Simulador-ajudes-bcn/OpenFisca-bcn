@@ -45,7 +45,13 @@ class NE_01_00(Variable):
     label = "Bo Social Elèctric"
 
     def formula(persona, period, parameters):
-        empadronada = persona("es_persona_titular_empadronada_habitatge", period)
+        # temps_empadronat_a_lhabitatge = persona(
+        #     "temps_empadronat_habitatge_actual", period
+        # )
+        # empadronat_a_lhabitatge = (
+        #         temps_empadronat_a_lhabitatge
+        #         != temps_empadronat_a_lhabitatge.possible_values.no_empadronat
+        # )
         requisits_comuns = persona("requisits_comuns_NE_01_00", period)
         es_familia_nombrosa = persona.familia("es_familia_nombrosa", period)
         te_ingres_minim = persona("RE_01_00", period)
@@ -60,7 +66,7 @@ class NE_01_00(Variable):
             ingressos_valids * persona("situacio_laboral", period)
             == situacio_laboral.possible_values.incapacitat_permanent
         )
-        return titular_llum * empadronada * (
+        return titular_llum * (  # empadronat_a_lhabitatge * (
             requisits_comuns
             + es_familia_nombrosa
             + te_ingres_minim

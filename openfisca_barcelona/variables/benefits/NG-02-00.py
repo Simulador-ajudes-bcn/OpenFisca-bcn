@@ -17,7 +17,8 @@ class sols_un_sustentador(Variable):
             + familia.nb_persons(Familia.SUSTENTADOR)
             == 1
         )
-        return tipus_custodia * valid_sustentadors
+        menors = familia.nb_persons(Familia.MENOR)
+        return tipus_custodia * valid_sustentadors * menors
 
 
 class NG_02_00(Variable):

@@ -17,6 +17,8 @@ class NE_02_00(Variable):
             persona("municipi_empadronament", period) == b"altres"
         )
         a_catalunya = es_empadronat_a_catalunya + es_empadronat_a_barcelona
-        te_bo_social_electric = persona("NE_01_00", period)
+        # te_bo_social_electric = persona.familia.any("NE_01_00", period)
+        existeix_bo_social_electric = any(persona("NE_01_00", period))
         titular_gas = persona("titular_contracte_de_gas", period)
-        return a_catalunya * te_bo_social_electric * titular_gas
+        # return a_catalunya * te_bo_social_electric * titular_gas
+        return a_catalunya * existeix_bo_social_electric * titular_gas

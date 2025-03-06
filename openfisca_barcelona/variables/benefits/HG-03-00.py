@@ -1,6 +1,7 @@
 from numpy import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_barcelona.variables.base.H import demarcacioDeLHabitatge
 
 
 def clauNombreDeMebres(membres):
@@ -70,6 +71,9 @@ class HG_03_00(Variable):
     label = "Prestacions econòmiques d’especial urgència - Habitatge: Deutes de rendes de lloguer (pdf: HG-03)"
 
     def formula(unitatDeConvivencia, period, legislation):
+        resident_a_barcelona_ciutat = (
+            unitatDeConvivencia.members("municipi_empadronament", period) == b"barcelona"
+        ).all()
         nr_membres = unitatDeConvivencia.nb_persons()
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period) > 33
         dependencies = unitatDeConvivencia.members("grau_dependencia", period) == 3
@@ -85,17 +89,24 @@ class HG_03_00(Variable):
             "pot_ser_solicitant_HG_077_04", period
         )
         existeix_solicitant_viable = unitatDeConvivencia.any(poden_solicitar)
-        ingressos_bruts = unitatDeConvivencia.members(
-            "ingressos_bruts", period.last_year
-        ) + unitatDeConvivencia(
-            "ingressos_bruts_persones_no_unitat_familiar", period.last_year
+
+        ingressos_mensuals = (
+                unitatDeConvivencia.members("ingressos_bruts_ultims_dos_mesos", period).sum()
+                / 2
         )
-        ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 12
+        ingressos_mensuals_trimestre = ingressos_mensuals * 3
+
+        # ingressos_bruts = unitatDeConvivencia.members(
+        #     "ingressos_bruts", period.last_year
+        # ) + unitatDeConvivencia(
+        #     "ingressos_bruts_persones_no_unitat_familiar", period.last_year
+        # )
+        # ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 12
         nivell_ingressos_maxim = legislation(period).benefits.HG07704.ingressos_maxims[
             clauDependencia(existeix_discapacitat_o_dependencia)
         ][clauNombreDeMebres(nr_membres)]
         ingressos_bruts_dins_barems = (
-            ingressos_familia_mensuals <= nivell_ingressos_maxim
+            ingressos_mensuals_trimestre <= nivell_ingressos_maxim
         )
         deute_lloguer = (
             unitatDeConvivencia("existeix_deute_en_el_pagament_del_lloguer", period)
@@ -138,7 +149,8 @@ class HG_03_00(Variable):
         )
 
         return (
-            existeix_solicitant_viable
+            resident_a_barcelona_ciutat
+            * existeix_solicitant_viable
             * ingressos_bruts_dins_barems
             * deute_lloguer
             * ha_pagat_almenys_3_quotes_del_lloguer

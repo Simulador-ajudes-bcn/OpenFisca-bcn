@@ -10,6 +10,9 @@ class pot_ser_solicitant_HG_06_00(Variable):
     default_value = False
 
     def formula(persona, period, legislation):
+        resident_a_barcelona_ciutat = (
+            persona("municipi_empadronament", period) == b"barcelona"
+        )
         major_de_35 = 35 < persona("edat", period)
         menor_de_65 = persona("edat", period) < 65
         en_rang_edat = major_de_35 * menor_de_65
@@ -24,7 +27,8 @@ class pot_ser_solicitant_HG_06_00(Variable):
         titular_contracte_de_lloguer = persona("titular_contracte_de_lloguer", period)
 
         return (
-            en_rang_edat
+            resident_a_barcelona_ciutat
+            * en_rang_edat
             * empadronada_a_catalunya
             * empadronat_a_lhabitatge
             * titular_contracte_de_lloguer
