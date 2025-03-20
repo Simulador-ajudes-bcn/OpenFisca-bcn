@@ -64,7 +64,7 @@ class NE_01_00(Variable):
         )
         incapacitat_valida = (
             ingressos_valids * persona("situacio_laboral", period)
-            == situacio_laboral.possible_values.incapacitat_permanent
+            == situacio_laboral.possible_values.incapacitat_permanent_invalidesa
         )
         return titular_llum * (  # empadronat_a_lhabitatge * (
             requisits_comuns

@@ -21,7 +21,7 @@ class NG_03_00(Variable):
         situacio_laboral = persona("situacio_laboral", period)
         incapacitat = (
             ingressos_valids * persona("situacio_laboral", period)
-            == situacio_laboral.possible_values.incapacitat_permanent
+            == situacio_laboral.possible_values.incapacitat_permanent_invalidesa
         )
         discapacitat_valida = incapacitat + discapacitat
 

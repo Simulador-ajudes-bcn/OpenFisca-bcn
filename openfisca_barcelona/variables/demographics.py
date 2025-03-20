@@ -30,7 +30,7 @@ class SituacionsLaborals(Enum):
     jubilacio_no_contributiva = "jubilacio_no_contributiva"
     pensio_viudetat = "pensio_viudetat"
     pensio_orfandat = "pensio_orfandat"
-    incapacitat_permanent = "incapacitat_permanent"
+    incapacitat_permanent_invalidesa = "incapacitat_permanent_invalidesa"
     pensio_no_contributiva_invalidesa = "pensio_no_contributiva_invalidesa"
     sovi = "sovi"
     # deprecated
