@@ -28,7 +28,9 @@ class EG_01_00(Variable):
         educacio_fp = tipus_estudi == Estudis.fp_basic
 
         en_rang_edat = major_4 * menor_15 * es_escolaritzat_entre_P3_i_4rt_ESO
-        estudis = major_15 * ((estudia_ed_especial * menor_22) + (educacio_fp * menor_18))
+        estudis = major_15 * (
+            (estudia_ed_especial * menor_22) + (educacio_fp * menor_18)
+        )
 
         empadronada = persona("es_empadronada_a_catalunya", period)
 

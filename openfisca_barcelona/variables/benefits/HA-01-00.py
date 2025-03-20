@@ -59,10 +59,10 @@ class pot_ser_solicitant_HC_01_00_00(Variable):
 
         tipus_document_identitat = persona("tipus_document_identitat", period)
         has_DNI = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.DNI
+            tipus_document_identitat == tipus_document_identitat.possible_values.DNI
         )
         has_tie = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
         )
 
         return (
@@ -108,9 +108,12 @@ class HA_01_00(Variable):
         # )
         # ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 12
 
-        ingressos_no_familiar_mensual = unitatDeConvivencia(
-            "ingressos_bruts_persones_no_unitat_familiar", period.last_year
-        ) / 12
+        ingressos_no_familiar_mensual = (
+            unitatDeConvivencia(
+                "ingressos_bruts_persones_no_unitat_familiar", period.last_year
+            )
+            / 12
+        )
         ingressos_bruts = unitatDeConvivencia.members(
             "ingressos_bruts_ultims_dos_mesos", period
         )

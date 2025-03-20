@@ -17,7 +17,9 @@ class TestLlindarNE_03_00(unittest.TestCase):
         for n_persones, result in parameters:
             given_result = formula_llindar_NE_03_00_comun(Decimal(9069.83), n_persones)
             given_result = Decimal(given_result)
-            precision = Decimal('0.1')
-            rounded_given_result = given_result.quantize(precision, rounding=ROUND_CEILING)
+            precision = Decimal("0.1")
+            rounded_given_result = given_result.quantize(
+                precision, rounding=ROUND_CEILING
+            )
             rounded_result = result.quantize(precision, rounding=ROUND_CEILING)
             assert rounded_result == rounded_given_result

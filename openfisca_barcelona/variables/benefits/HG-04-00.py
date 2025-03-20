@@ -75,7 +75,8 @@ class HG_04_00(Variable):
         nr_membres = unitatDeConvivencia.nb_persons()
 
         resident_a_barcelona_ciutat = (
-            unitatDeConvivencia.members("municipi_empadronament", period) == b"barcelona"
+            unitatDeConvivencia.members("municipi_empadronament", period)
+            == b"barcelona"
         ).all()
         poden_solicitar = unitatDeConvivencia.members(
             "pot_ser_solicitant_HG_077_02", period

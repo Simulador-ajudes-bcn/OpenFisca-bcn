@@ -72,7 +72,8 @@ class HG_03_00(Variable):
 
     def formula(unitatDeConvivencia, period, legislation):
         resident_a_barcelona_ciutat = (
-            unitatDeConvivencia.members("municipi_empadronament", period) == b"barcelona"
+            unitatDeConvivencia.members("municipi_empadronament", period)
+            == b"barcelona"
         ).all()
         nr_membres = unitatDeConvivencia.nb_persons()
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period) > 33
@@ -91,8 +92,10 @@ class HG_03_00(Variable):
         existeix_solicitant_viable = unitatDeConvivencia.any(poden_solicitar)
 
         ingressos_mensuals = (
-                unitatDeConvivencia.members("ingressos_bruts_ultims_dos_mesos", period).sum()
-                / 2
+            unitatDeConvivencia.members(
+                "ingressos_bruts_ultims_dos_mesos", period
+            ).sum()
+            / 2
         )
         ingressos_mensuals_trimestre = ingressos_mensuals * 3
 

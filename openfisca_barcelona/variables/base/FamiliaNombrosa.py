@@ -22,25 +22,34 @@ class es_menor_de_25(Variable):
         return (person("edat", period) < 25) * person.has_role(Familia.ALTRES_FAMILIARS)
 
 
-class es_menor_familia_nombrosa_o_monoparental(Variable):
+class es_dependent_familia_nombrosa_o_monoparental(Variable):
     value_type = bool
     entity = Persona
     definition_period = MONTH
 
     def formula(persona, period, parameters):
         menor_21 = persona("edat", period) < 21
-
         entre_21_i_26 = (persona("edat", period) >= 21) * (persona("edat", period) < 26)
         situacio_laboral = persona("situacio_laboral", period)
         estudiant = situacio_laboral == situacio_laboral.possible_values.estudiant
         estudiant_entre_21_i_26 = entre_21_i_26 * estudiant
         discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
+        discapacitat_superior_al_65_percent = persona("grau_discapacitat", period) >= 65
         ingressos_menors_iprem = (
             persona("ingressos_bruts", period.last_year) < IPREM_2023
         )
 
+        n_es_sustentador_i_te_la_custodia = persona.has_role(
+            Familia.SUSTENTADOR_I_CUSTODIA
+        ).sum()
+        discapacitat_valida = (
+            discapacitat_superior_al_65_percent
+            if n_es_sustentador_i_te_la_custodia == 2
+            else discapacitat_superior_al_33_percent
+        )
+
         return (
-            menor_21 + estudiant_entre_21_i_26 + discapacitat_superior_al_33_percent
+            menor_21 + estudiant_entre_21_i_26 + discapacitat_valida
         ) * ingressos_menors_iprem
 
 
@@ -50,11 +59,15 @@ class es_menor_familia_nombrosa(Variable):
     definition_period = MONTH
 
     def formula(persona, period, parameters):
-        es_menor = persona("es_menor_familia_nombrosa_o_monoparental", period)
+        es_dependent = persona("es_dependent_familia_nombrosa_o_monoparental", period)
         discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
         discapacitat_valida = persona("ingressos_bruts", period.last_year) < IPREM_2023
         # I remove the check of MENOR as a person with 21 and studying is not accepted
-        values = es_menor  # * persona.has_role(Familia.MENOR)
+        # values = es_dependent  # * persona.has_role(Familia.MENOR)
+        # I add a new check, the person must be SUSTENTADOR. As the dependency is
+        # checked previously. If there was an adult\sustentador who did not have the
+        # required disability, the previous check, should not be count as "menor".
+        values = es_dependent * persona.has_role(Familia.SUSTENTADOR_I_CUSTODIA)
         return numpy.array(
             [
                 2

@@ -109,7 +109,9 @@ class EA_03_00(Variable):
         tipus_estudi = persona("estudis_propers", period)
         estudiants_universitaris = tipus_estudi == Estudis.universitari
         no_universitaris = logical_not(estudiants_universitaris)
-        estudis_prevists = persona("estudis_propers", period) != Estudis.noestudisprevists
+        estudis_prevists = (
+            persona("estudis_propers", period) != Estudis.noestudisprevists
+        )
 
         return (
             empadronament_valid

@@ -163,30 +163,25 @@ class RE_01_00(Variable):
 
         situacio_laboral = persona("situacio_laboral", period)
         en_atur = (situacio_laboral == situacio_laboral.possible_values.aturat) + (
-                situacio_laboral == situacio_laboral.possible_values.altres
+            situacio_laboral == situacio_laboral.possible_values.altres
         )
         inscrit_com_a_demandant_docupacio = persona(
             "inscrit_com_a_demandant_docupacio", period
         )
 
-        requisits_basics = (compleix_edat
-                * no_jubilat
-                * compleix_vida_independent
-                * compleix_nivell_ingressos
-                * compleix_nivell_patrimoni
-                * empadronat_a_estat_espanyol)
+        requisits_basics = (
+            compleix_edat
+            * no_jubilat
+            * compleix_vida_independent
+            * compleix_nivell_ingressos
+            * compleix_nivell_patrimoni
+            * empadronat_a_estat_espanyol
+        )
 
         compleix_els_requeriments = documentacio_valida * (
             prioritat_orfe_absolut
-            + (
-                requisits_basics
-                * logical_not(en_atur)
-            )
-            + (
-                requisits_basics
-                * en_atur
-                * inscrit_com_a_demandant_docupacio
-            )
+            + (requisits_basics * logical_not(en_atur))
+            + (requisits_basics * en_atur * inscrit_com_a_demandant_docupacio)
         )
 
         return compleix_els_requeriments

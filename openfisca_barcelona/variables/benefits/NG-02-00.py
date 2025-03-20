@@ -33,7 +33,7 @@ class NG_02_00(Variable):
         es_monoparental = persona.familia("sols_un_sustentador", period)
         # Si un fill i no adult, què?
         fills_menors = persona.familia.members(
-            "es_menor_familia_nombrosa_o_monoparental", period
+            "es_dependent_familia_nombrosa_o_monoparental", period
         ).any()
         # es_primer_adult = persona.has_role(Familia.PRIMER_ADULT)
 

@@ -113,7 +113,11 @@ class es_empadronada_a_catalunya(Variable):
             persona("municipi_empadronament", period) == b"altres"
         )
         es_empadronada_a_municipi_integrat_atm = persona("municipi_atm", period)
-        return es_empadronada_a_municipi_integrat_atm + es_empadronada_a_catalunya + es_empadronada_a_barcelona
+        return (
+            es_empadronada_a_municipi_integrat_atm
+            + es_empadronada_a_catalunya
+            + es_empadronada_a_barcelona
+        )
 
 
 class is_pregnant(Variable):

@@ -22,6 +22,7 @@ class smi_rai(Variable):
         smi = parameters(Period("2024")).indicators.smi
         return smi
 
+
 class compleix_ingressos_maxims_rai(Variable):
     value_type = bool
     entity = FamiliaRai
@@ -43,11 +44,10 @@ class compleix_ingressos_maxims_rai(Variable):
         nr_membres = min(familiaRai.members.count, 4)
         smi = familiaRai("smi_rai", period)
         llindar_ingressos_rai = smi * 0.75 * 12 * nr_membres
-        ingressos_bruts_familia = (
-                familiaRai.sum(familiaRai.members("ingressos_bruts", period.last_year))
+        ingressos_bruts_familia = familiaRai.sum(
+            familiaRai.members("ingressos_bruts", period.last_year)
         )
         return ingressos_bruts_familia <= llindar_ingressos_rai
-
 
 
 class renda_mensual_disponible_inferior_a_75_percent_SMI(Variable):

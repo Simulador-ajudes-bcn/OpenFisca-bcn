@@ -144,9 +144,7 @@ class renda_maxima_familia_EG_233(Variable):
     set_input = set_input_dispatch_by_period
 
     def formula(persona, period, parameters):
-        renda_maxima = parameters(
-            period
-        ).benefits.EG233.llindars_des_de_2024
+        renda_maxima = parameters(period).benefits.EG233.llindars_des_de_2024
         grau_discapacitat = persona("grau_discapacitat", period)
         es_discapacitat = clau_nivell_de_renda_2024(grau_discapacitat)
         per_primer_adult = (
@@ -292,4 +290,3 @@ class EG_233_00(Variable):
         )
 
         return valor * 1
-

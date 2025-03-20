@@ -16,13 +16,14 @@ class TA_06_00(Variable):
 
         tipus_document_identitat = persona("tipus_document_identitat", period)
         has_DNI = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.DNI
+            tipus_document_identitat == tipus_document_identitat.possible_values.DNI
         )
         has_tie = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
         )
         has_passaport = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.passaport
+            tipus_document_identitat
+            == tipus_document_identitat.possible_values.passaport
         )
         documentacio_valida = has_DNI + has_tie + has_passaport
 

@@ -5,7 +5,10 @@ from openfisca_core.model_api import *
 
 # Import the entities specifically defined for this tax and benefit system
 from openfisca_barcelona.entities import *
-from openfisca_barcelona.variables.formulas import formula_GA246_gratuita, formula_GA246_reduida
+from openfisca_barcelona.variables.formulas import (
+    formula_GA246_gratuita,
+    formula_GA246_reduida,
+)
 from openfisca_core.periods import period as Period
 
 

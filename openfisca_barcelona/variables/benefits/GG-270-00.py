@@ -232,7 +232,7 @@ class GG_270_00_Exception(Variable):
     def formula(persona, period, parameters):
         tipus_document_identitat = persona("tipus_document_identitat", period)
         has_tie = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
         )
         porta_dos_anys_o_mes_empadronat_a_catalunya = persona(
             "porta_dos_anys_o_mes_empadronat_a_catalunya", period
@@ -256,8 +256,8 @@ class Requisits_GG_270_00(Variable):
 
         situacio_laboral = persona("situacio_laboral", period)
         es_jornada_complerta = (
-                situacio_laboral
-                == situacio_laboral.possible_values.treball_compte_daltri_jornada_complerta
+            situacio_laboral
+            == situacio_laboral.possible_values.treball_compte_daltri_jornada_complerta
         )
 
         """

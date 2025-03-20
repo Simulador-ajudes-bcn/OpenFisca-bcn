@@ -45,7 +45,6 @@ class ingressos_bruts_viudetat_NE_03(Variable):
         return llindar_ingressos
 
 
-
 class NE_03_00(Variable):
     value_type = bool
     entity = Persona
@@ -69,14 +68,12 @@ class NE_03_00(Variable):
 
         nr_membres = persona.familia_fins_a_segon_grau.members.count
         irsc = irsc_NE03(parameters, Period("2024"))
-        ingressos_valids_comuns = (
-            persona("ingressos_bruts", period.last_year).sum()
-            < formula_llindar_NE_03_00_comun(irsc, nr_membres)
-        )
-        ingressos_valids_viudetat = (
-            persona("ingressos_bruts", period.last_year)
-            < persona("ingressos_bruts_viudetat_NE_03", period)
-        )
+        ingressos_valids_comuns = persona(
+            "ingressos_bruts", period.last_year
+        ).sum() < formula_llindar_NE_03_00_comun(irsc, nr_membres)
+        ingressos_valids_viudetat = persona(
+            "ingressos_bruts", period.last_year
+        ) < persona("ingressos_bruts_viudetat_NE_03", period)
 
         edat_valida = logical_not(menor_60 * es_jubilat_o_viudetat)
         empadronat_valid = persona("municipi_atm", period)
@@ -94,4 +91,10 @@ class NE_03_00(Variable):
         )
         documentacio_valida = logical_not(has_altres + has_passport)
         titular_aigua = persona("titular_contracte_daigua", period)
-        return titular_aigua * documentacio_valida * edat_valida * empadronat_valid * ingressos_valids
+        return (
+            titular_aigua
+            * documentacio_valida
+            * edat_valida
+            * empadronat_valid
+            * ingressos_valids
+        )

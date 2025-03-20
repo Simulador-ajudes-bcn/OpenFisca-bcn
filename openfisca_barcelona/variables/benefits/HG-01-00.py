@@ -62,7 +62,8 @@ class HG_01_00(Variable):
     def formula(unitatDeConvivencia, period, parameters):
         nr_membres = unitatDeConvivencia.nb_persons()
         resident_a_barcelona_ciutat = (
-            unitatDeConvivencia.members("municipi_empadronament", period) == b"barcelona"
+            unitatDeConvivencia.members("municipi_empadronament", period)
+            == b"barcelona"
         ).all()
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period)
         existeix_algun_discapacitat = unitatDeConvivencia.any(discapacitats)

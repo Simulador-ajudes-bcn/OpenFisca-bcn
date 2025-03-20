@@ -82,7 +82,9 @@ class EA_02_00(Variable):
         discapacitat_superior_al_65_percent = persona("grau_discapacitat", period) >= 65
         discapacitat_menor_al_65_percent = persona("grau_discapacitat", period) < 65
         ingressos_totals -= 2881 * sum(discapacitat_superior_al_65_percent)
-        ingressos_totals -= 1811 * sum(discapacitat_superior_al_33_percent * discapacitat_menor_al_65_percent)
+        ingressos_totals -= 1811 * sum(
+            discapacitat_superior_al_33_percent * discapacitat_menor_al_65_percent
+        )
 
         es_familia_nombrosa = persona.familia("es_familia_nombrosa", period)
         es_fill_familia_nombrosa = es_familia_nombrosa * es_descendent
@@ -116,7 +118,9 @@ class EA_02_00(Variable):
         tipus_estudi = persona("estudis_propers", period)
         estudiants_universitaris = tipus_estudi == Estudis.universitari
         no_universitaris = logical_not(estudiants_universitaris)
-        estudis_prevists = persona("estudis_propers", period) != Estudis.noestudisprevists
+        estudis_prevists = (
+            persona("estudis_propers", period) != Estudis.noestudisprevists
+        )
 
         return (
             empadronament_valid

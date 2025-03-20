@@ -15,7 +15,9 @@ class es_persona_titular_empadronada_habitatge(Variable):
             temps_empadronat_a_lhabitatge
             != temps_empadronat_a_lhabitatge.possible_values.no_empadronat
         )
-        es_titular = persona("titular_contracte_de_lloguer", period) + persona(
-            "titular_hipoteca", period
-        ) + persona("titular_habitatge", period)
+        es_titular = (
+            persona("titular_contracte_de_lloguer", period)
+            + persona("titular_hipoteca", period)
+            + persona("titular_habitatge", period)
+        )
         return empadronat_a_lhabitatge * es_titular

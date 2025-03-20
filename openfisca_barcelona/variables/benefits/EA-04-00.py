@@ -35,7 +35,9 @@ class EA_04_00(Variable):
         n_absence_cp = persona.count - len(array_codis_postals)
         # Si no hi ha codis postals és perquè o bé viuen fora de catalunya o altres municipis, ho
         # contarem com a diferent codi postal
-        codis_postals = list(array_codis_postals) + [str(i) for i in range(n_absence_cp)]
+        codis_postals = list(array_codis_postals) + [
+            str(i) for i in range(n_absence_cp)
+        ]
         # Filtrem quins son els codis postals dels fills universitaris menors de 26
         codis_postals_germans_universitaris_menors_26 = [
             record[0]
@@ -94,8 +96,12 @@ class EA_04_00(Variable):
 
         if any(discapacitat_superior_al_65_percent * solicitant_universitari):
             ingressos_totals -= 4000
-        ingressos_totals -= 2881 * sum(discapacitat_superior_al_65_percent * logical_not(solicitant_universitari))
-        ingressos_totals -= 1811 * sum(discapacitat_superior_al_33_percent * discapacitat_menor_al_65_percent)
+        ingressos_totals -= 2881 * sum(
+            discapacitat_superior_al_65_percent * logical_not(solicitant_universitari)
+        )
+        ingressos_totals -= 1811 * sum(
+            discapacitat_superior_al_33_percent * discapacitat_menor_al_65_percent
+        )
 
         es_familia_nombrosa = persona.familia("es_familia_nombrosa", period)
         es_fill_familia_nombrosa = es_familia_nombrosa * es_descendent
@@ -126,7 +132,9 @@ class EA_04_00(Variable):
         patrimoni_valid = patrimoni_familia <= 4
         ingressos_valids = ingressos_totals < llindar
 
-        estudis_prevists = persona("estudis_propers", period) != Estudis.noestudisprevists
+        estudis_prevists = (
+            persona("estudis_propers", period) != Estudis.noestudisprevists
+        )
 
         return (
             empadronament_valid

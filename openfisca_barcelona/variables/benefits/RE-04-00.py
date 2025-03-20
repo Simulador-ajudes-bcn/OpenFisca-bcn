@@ -100,7 +100,9 @@ class RE_04_00(Variable):
             persona("duracio_prestacio_esgotada", period)
             == TempsPrestacioEsgotada.m12_o_mes
         )
-        sense_responsabilitat_compleix_durada = sense_responsabilitat * (durada_prestacio_valida_menor_45 + durada_prestacio_valida_major_44)
+        sense_responsabilitat_compleix_durada = sense_responsabilitat * (
+            durada_prestacio_valida_menor_45 + durada_prestacio_valida_major_44
+        )
         amb_responsabilitat = logical_not(sense_responsabilitat)
         compleix_edat = sense_responsabilitat_compleix_durada + amb_responsabilitat
 

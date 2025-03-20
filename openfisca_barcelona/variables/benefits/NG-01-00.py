@@ -23,7 +23,7 @@ class NG_01_00(Variable):
         )
         documentacio_valida = logical_not(has_altres + has_passport)
         es_empadronat_a_catalunya = persona("municipi_atm", period) + (
-                persona("municipi_empadronament", period) == b"altres"
+            persona("municipi_empadronament", period) == b"altres"
         )
 
         return documentacio_valida * es_familia_nombrosa * es_empadronat_a_catalunya

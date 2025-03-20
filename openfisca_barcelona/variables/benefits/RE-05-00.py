@@ -47,7 +47,6 @@ class RE_05_00(Variable):
             == TempsPrestacioEsgotada.m12_o_mes
         )
 
-
         valid_parcial = (
             jornada_parcial
             * logical_not(gaudeix_prestacio)
