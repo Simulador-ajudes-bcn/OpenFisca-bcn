@@ -7,7 +7,7 @@ class TipusVehicle(Enum):
     electric = "electric"
     eco = "eco"
     biogas = "biogas"
-    hibid = "hibid"
+    hibrid = "hibrid"
     historic = "historic"
     no_vehicle = "no_vehicle"
     cap = "cap"
