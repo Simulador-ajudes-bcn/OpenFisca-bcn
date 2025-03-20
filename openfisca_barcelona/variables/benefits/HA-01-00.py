@@ -34,7 +34,7 @@ class lloguer_inferior_al_maxim_HC_01_00_00(Variable):
 
     def formula(unitatDeConvivencia, period, legislation):
         import_del_lloguer = unitatDeConvivencia("import_del_lloguer", period)
-        return import_del_lloguer <= 970
+        return import_del_lloguer <= 1020
 
 
 class pot_ser_solicitant_HC_01_00_00(Variable):
@@ -96,12 +96,27 @@ class HA_01_00(Variable):
             "pot_ser_solicitant_HC_01_00_00", period
         )
         existeix_solicitant_viable = unitatDeConvivencia.any(poden_solicitar)
-        ingressos_bruts = unitatDeConvivencia.members(
-            "ingressos_bruts", period.last_year
-        ) + unitatDeConvivencia(
+
+        # TODO: This is the code that was active previus to 2025, 11th March. I let it here to be
+        #  removed in the future. We decided to calculate "ingressos_bruts" using the
+        #  "ingressos_bruts_ultims_dos_mesos" variable. If there was some problem we will be able to
+        #  reactivate this. If not, we could remove the next lines.
+        # ingressos_bruts = unitatDeConvivencia.members(
+        #     "ingressos_bruts", period.last_year
+        # ) + unitatDeConvivencia(
+        #     "ingressos_bruts_persones_no_unitat_familiar", period.last_year
+        # )
+        # ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 12
+
+        ingressos_no_familiar_mensual = unitatDeConvivencia(
             "ingressos_bruts_persones_no_unitat_familiar", period.last_year
+        ) / 12
+        ingressos_bruts = unitatDeConvivencia.members(
+            "ingressos_bruts_ultims_dos_mesos", period
         )
-        ingressos_familia_mensuals = unitatDeConvivencia.sum(ingressos_bruts) / 12
+        ingressos_bruts = unitatDeConvivencia.sum(ingressos_bruts) / 2
+
+        ingressos_familia_mensuals = ingressos_bruts + ingressos_no_familiar_mensual
         nivell_ingressos_maxim = legislation(period).benefits.HC.ingressos_maxims[
             clauDependencia(existeix_discapacitat_o_dependencia)
         ][clauNombreDeMebres(nr_membres)]

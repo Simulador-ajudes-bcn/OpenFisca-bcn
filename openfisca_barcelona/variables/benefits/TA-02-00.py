@@ -48,11 +48,10 @@ class solicitant_TA_02_00_00_valid(Variable):
         percep_sols_ajuda_serveis_social = percep_ajut_serveis_socials_municipals * no_gaudeix_altres_prestacions
         compleix_per_ajudes = demandant_ocupacio_llarga_durada + percep_sols_ajuda_serveis_social + percep_prestacio_menys_de_salari_minim
 
-        ingressos = persona("ingressos_bruts", period.last_year)
-        period_2024 = periods.period("2024")
-        smi = parameters(period_2024).indicators.smi
-        yearly_smi = (smi * 12)
-        ingressos_valids = ingressos < yearly_smi
+        ingressos_mensuals = persona("ingressos_bruts_ultims_dos_mesos", period) / 2
+        period_2025 = periods.period("2025")
+        smi = parameters(period_2025).indicators.smi
+        ingressos_valids = ingressos_mensuals < smi
 
         compleix_criteris = (
             aturat

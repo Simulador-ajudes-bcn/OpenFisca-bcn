@@ -34,7 +34,7 @@ class requisits_comuns_NE_01_00(Variable):
         llindar = formula_llindar_NE_01_00(
             iprem, nr_adults, nr_menors, condicio_especial
         )
-        return persona("ingressos_bruts", period.last_year) <= llindar
+        return persona("ingressos_bruts", period.last_year).sum() <= llindar
 
 
 class NE_01_00(Variable):
