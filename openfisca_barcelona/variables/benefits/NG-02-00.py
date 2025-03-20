@@ -21,6 +21,24 @@ class sols_un_sustentador(Variable):
         return tipus_custodia * valid_sustentadors * menors
 
 
+class sols_un_no_menor(Variable):
+    value_type = bool
+    entity = Familia
+    definition_period = MONTH
+
+    def formula(familia, period, parameters):
+        # I add this as we think es_dependent_familia_nombrosa_o_monoparental is given
+        # good results for people count as "menor". So to find which persons are not
+        # dependent in families, we can try to find which are not "menor". This solves
+        # a family with an student with less than 21 and a parent;  sols_un_sustentador
+        # rule does not take into account the student, as they are not less than 18
+        # years old.
+        num_no_dependent = logical_not(
+            familia.members("es_dependent_familia_nombrosa_o_monoparental", period)
+        ).sum()
+        return num_no_dependent == 1
+
+
 class NG_02_00(Variable):
     value_type = float
     unit = "currency"
@@ -30,7 +48,9 @@ class NG_02_00(Variable):
 
     def formula(persona, period, parameters):
         # Només un adult
-        es_monoparental = persona.familia("sols_un_sustentador", period)
+        es_monoparental = persona.familia(
+            "sols_un_sustentador", period
+        ) + persona.familia("sols_un_no_menor", period)
         # Si un fill i no adult, què?
         fills_menors = persona.familia.members(
             "es_dependent_familia_nombrosa_o_monoparental", period
