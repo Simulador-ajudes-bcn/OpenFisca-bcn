@@ -5,19 +5,6 @@ from openfisca_core.periods import period as Period
 from openfisca_barcelona.variables.formulas import formula_llindar_NE_03_00_comun
 
 
-def clauNombreDeMebresIngressos(membres):
-    return select(
-        [
-            membres == 1,
-            membres == 2,
-            membres == 3,
-            membres == 4,
-            membres == 5,
-            membres >= 6,
-        ],
-        ["un", "dos", "tres", "quatre", "cinc", "sisomes"],
-    )
-
 
 def clauNombreDeMebres(membres):
     return select(
@@ -40,7 +27,7 @@ class ingressos_bruts_viudetat_NE_03(Variable):
         percentatge = parameters(period).benefits.NE0300.llindars_percentatge[
             clauNombreDeMebres(nr_membres)
         ]
-        irsc = irsc_NE03(parameters, Period("2024"))
+        irsc = irsc_NE03(parameters, Period("2025"))
         llindar_ingressos = irsc * percentatge
         return llindar_ingressos
 
@@ -67,10 +54,15 @@ class NE_03_00(Variable):
         es_jubilat_o_viudetat = es_jubilat + es_viudeatat
 
         nr_membres = persona.familia_fins_a_segon_grau.members.count
-        irsc = irsc_NE03(parameters, Period("2024"))
-        ingressos_valids_comuns = persona(
-            "ingressos_bruts", period.last_year
-        ).sum() < formula_llindar_NE_03_00_comun(irsc, nr_membres)
+        irsc = irsc_NE03(parameters, Period("2025"))
+        llindar = formula_llindar_NE_03_00_comun(irsc, nr_membres)
+        llindar_mensual = formula_llindar_NE_03_00_comun(irsc, nr_membres) / 12
+
+        ingressos_mensuals = persona("ingressos_bruts_ultims_dos_mesos", period) / 2
+        ingressos_valids_comuns = ingressos_mensuals.sum() < llindar_mensual
+
+        # I leave "ingressos_bruts" for "viudetat" as it was. I just changed "ingressos_bruts" to
+        # "ingressos_bruts_ultims_dos_mesos" for common cases, now that takes the monthly earnings.
         ingressos_valids_viudetat = persona(
             "ingressos_bruts", period.last_year
         ) < persona("ingressos_bruts_viudetat_NE_03", period)

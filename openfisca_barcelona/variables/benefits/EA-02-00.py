@@ -53,7 +53,7 @@ class EA_02_00(Variable):
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
         llindar = current_params[clauNombreDeMebres(nr_membres)]
         patrimoni_familia = persona.unitat_de_convivencia(
-            "valor_de_patrimoni", period.last_year
+            "min_valor_de_patrimoni", period.last_year
         )
 
         ingressos_totals = persona.familia("EA_ingressos_totals_sustentadors", period)
@@ -112,7 +112,7 @@ class EA_02_00(Variable):
         )
         document_identitat_valid = is_dni + is_nie + is_tie + is_passport
         empadronament_valid = empadronament != b"no_empadronat_a_esp"
-        patrimoni_valid = patrimoni_familia <= 4
+        patrimoni_valid = patrimoni_familia <= 42900
         ingressos_valids = ingressos_totals < llindar
 
         tipus_estudi = persona("estudis_propers", period)

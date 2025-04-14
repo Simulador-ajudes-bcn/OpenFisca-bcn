@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 from openfisca_barcelona.variables.demographics import SituacionsLaborals
@@ -107,17 +109,16 @@ class RG_02_00_treballador_temps_parcial(Variable):
         )
 
 
-class RG_02_00(Variable):
+class Requisits_RG_02_00(Variable):
     value_type = bool
     unit = "currency"
     entity = Persona
     definition_period = MONTH
-    label = "Complement de pensions, prestacions i altres ajuts estatals"
+    label = "Requisits Complement"
 
     def formula(persona, period, parameters):
-        current_params = parameters(period).benefits.RG0200.llindars_ingressos.llindar
-        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
-        llindar = current_params[clauNombreDeMebres(nr_membres)]
+        # Utilitzem la fòrmula de la RGC (IRSC)
+        llindar = persona("llindar_ingressos_GG_270", period)
         ingressos_anuals = persona("ingressos_bruts", period.last_year)
         ingressos_valids = ingressos_anuals <= llindar
 
@@ -153,3 +154,33 @@ class RG_02_00(Variable):
             + treballador_temps_parcial_valid
             + (imv * rgc)
         )
+
+
+class RG_02_00(Variable):
+    value_type = bool
+    unit = "currency"
+    entity = Persona
+    definition_period = MONTH
+    label = "Complement de pensions, prestacions i altres ajuts estatals"
+
+    def formula(persona, period, parameters):
+        """
+        Si li toca la RGC i l'IMV, li donarem el complement tot i que no li toqui però no la RGC. Hi ha un problema que
+        ho complica: la RGC depèn del complement. Per desenvolupar-ho definim:
+        - GG_270_00 (RGC)
+        - Requisits_GG_270_00 (RGC sense comprovar complement)
+        - RE_01_00 (IMV)
+        - RG_02_00 (complement)
+        - Requisits_RG_02_00 (complement sense comprovar RGC ni IMV)
+        Calculem:
+        1. S'avaluen Requisits_GG_270_00, Requisits_RG_02_00 i RE_01_00 abans.
+        2. RE_01_00 és independent de les demès.
+        3. RG_02_00 (complement) s'assigna quan (RE_01_00 i Requisits_GG_270_00) son certes.
+        4. GG_270_00 (RGC) s'assigna si compleix Requisits_GG_270_00 però no se li assigna complement (RG_02_00).
+
+        """
+
+        rgc = any(persona.familia.members("Requisits_GG_270_00", period))
+        imv = any(persona("RE_01_00", period))
+        return (rgc * imv) + persona("Requisits_RG_02_00", period)
+

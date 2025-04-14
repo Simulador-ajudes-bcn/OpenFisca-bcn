@@ -5,6 +5,7 @@ from openfisca_core.model_api import *
 
 # Import the entities specifically defined for this tax and benefit system
 from openfisca_barcelona.entities import *
+from decimal import Decimal
 
 
 def clauNombreDeMebres(membres):
@@ -151,14 +152,18 @@ class RE_01_00(Variable):
         )
 
         patrimoni_familia = persona.unitat_de_convivencia(
-            "valor_de_patrimoni", period.last_year
+            "min_valor_de_patrimoni", period.last_year
         )
         llindar_patrimoni = parameters(period).benefits.RE01.llindars_patrimoni[
             clauNombreDeMebres(nr_membres)
         ]
-        sota_llindar_maxim = patrimoni_familia < 6
+        sota_llindar_maxim = patrimoni_familia < 61664.62
+
+        # I need to do this conversion as, for some reason (well, yes, floats...) comparing 33204.02 < 33204.02 was True
+        decimal_patrimoni_familia = [Decimal(str(x)) for x in patrimoni_familia]
+        decimal_llindar_patrimoni = [Decimal(str(x)) for x in llindar_patrimoni]
         compleix_nivell_patrimoni = sota_llindar_maxim * (
-            patrimoni_familia <= llindar_patrimoni
+            decimal_patrimoni_familia < decimal_llindar_patrimoni
         )
 
         situacio_laboral = persona("situacio_laboral", period)

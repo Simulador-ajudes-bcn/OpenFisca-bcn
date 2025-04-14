@@ -1,24 +1,30 @@
 un:
   values:
-    2023-07-01:
-      value: 0
     2024-02-01:
-      value: 0
+      value: -1
+    2025-04-01:
+      value: -1
 dos:
   values:
-    2023-07-01:
-      value: 4
     2024-02-01:
-      value: 4
+      value: 45678.27
+    2025-04-01:
+      value: 49806
 tres:
   values:
-    2023-07-01:
-      value: 6
     2024-02-01:
-      value: 6
-quatreomes:
+      value: 58729.20
+    2025-04-01:
+      value: 64037
+quatre:
   values:
-    2023-07-01:
-      value: 6
     2024-02-01:
-      value: 6
+      value: 71780.14
+    2025-04-01:
+      value: 78267
+cincomes:
+  values:
+    2024-02-01:
+      value: 84831.07
+    2025-04-01:
+      value: 92497

@@ -1,6 +1,3 @@
-from decimal import Decimal
-
-
 def formula_llindar_NE_01_00(iprem, adults, menors, condicio_especial):
     base = 1.5
     base_adults = adults - 1 if adults > 0 else 0

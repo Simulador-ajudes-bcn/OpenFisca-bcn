@@ -58,18 +58,12 @@ class llindar_ingressos_GG_270(Variable):
     entity = Persona
     definition_period = MONTH
 
-    def formula(persona, period, parameters):
-        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
-        return parameters(period).benefits.GG270.llindars_ingressos[
-            clauNombreDeMebres(nr_membres)
-        ]
-
     def formula_2024_04(persona, period, parameters):
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
         percentatge = parameters(period).benefits.GG270.llindars_percentatge[
             clauNombreDeMebres(nr_membres)
         ]
-        irsc = parameters(Period("2024")).indicators.irsc / 12
+        irsc = parameters(Period("2025")).indicators.irsc / 12
         llindar_ingressos = irsc * percentatge
         return llindar_ingressos
 
@@ -168,6 +162,8 @@ class solicitant_GG_270_valid(Variable):
             + (es_monoparental * es_contracte_jornada_parcial)
         )
 
+        patrimoni_valid = persona.unitat_de_convivencia("min_valor_de_patrimoni", period.last_year) < 23717.16
+
         # TODO Revisar el cas de menors discapacitats a carrec
         compleix_criteris = (
             documentacio_valida
@@ -179,6 +175,7 @@ class solicitant_GG_270_valid(Variable):
             * compleix_nivell_ingressos
             * casos_familia
             * no_ingressat_en_centre_penitenciari
+            * patrimoni_valid
         )
 
         return compleix_criteris
@@ -210,10 +207,7 @@ class import_GG_270(Variable):
     label = "GG-270 amount for a given person"
 
     def formula(persona, period, parameters):
-        nr_membres = persona.familia.nb_persons()
-        llindar_ingressos = parameters(period).benefits.GG270.llindars_ingressos[
-            clauNombreDeMebres(nr_membres)
-        ]
+        llindar_ingressos = persona("llindar_ingressos_GG_270", period)
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
         ingressos_mensuals = persona("ingressos_bruts_ultims_sis_mesos", period) / 6
@@ -245,7 +239,7 @@ class Requisits_GG_270_00(Variable):
     unit = "currency"
     entity = Persona
     definition_period = MONTH
-    label = "RENDA GARANTIDA CIUTADANA (RGC)"
+    label = "REQUISITS RENDA GARANTIDA CIUTADANA"
 
     def formula(persona, period, parameters):  # TODO: Test
         es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
@@ -279,42 +273,7 @@ class GG_270_00(Variable):
     definition_period = MONTH
     label = "RENDA GARANTIDA CIUTADANA (RGC)"
 
-    def formula(persona, period, parameters):
-        es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
-        import_ajuda_maxim_familia = persona.familia_fins_a_segon_grau.max(
-            persona.familia_fins_a_segon_grau.members("import_GG_270", period)
-        )
-        import_ajuda_aquesta_persona = persona("import_GG_270", period)
-
-        return (
-            es_solicitant_viable_GG_270
-            * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
-            * import_ajuda_aquesta_persona
-        )
-
-    def formula_2023(persona, period, parameters):  # TODO: Test
-        es_solicitant_viable_GG_270 = persona("solicitant_GG_270_valid", period)
-        # import_ajuda_maxim_familia = persona.familia_fins_a_segon_grau.max(
-        #     persona.familia_fins_a_segon_grau.members("import_GG_270", period)
-        # )
-        import_ajuda_aquesta_persona = persona("import_GG_270", period)
-
-        exception = persona("GG_270_00_Exception", period)
-        es_viable = es_solicitant_viable_GG_270 + exception
-
-        """
-        Aqui treiem la condicio que fa que l'ajuda es doni a una sola persona de la familia. Ara es 
-        donarà a qui li toqui i no per familia.
-        """
-        return (persona("GG_270_per_menors", period)) + (
-            es_viable
-            # * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
-            * import_ajuda_aquesta_persona
-        )
-
     def formula_2024(persona, period, parameters):
-        # complement = persona("RG_02_00", period)
-        # return persona("Requisits_GG_270_00", period) * logical_not(complement)
-
+        # No li podem donar la RGC si li donem el complement
         complement = any(persona.familia.members("RG_02_00", period))
         return persona("Requisits_GG_270_00", period) * logical_not(complement)

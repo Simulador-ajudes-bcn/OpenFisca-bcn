@@ -26,4 +26,8 @@ class NG_01_00(Variable):
             persona("municipi_empadronament", period) == b"altres"
         )
 
+        # assigna_nombrosa = documentacio_valida * es_familia_nombrosa * es_empadronat_a_catalunya
+        # # per assignar ajuda a tothom
+        # return assigna_nombrosa.any()
+
         return documentacio_valida * es_familia_nombrosa * es_empadronat_a_catalunya

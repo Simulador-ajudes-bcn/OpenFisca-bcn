@@ -3,17 +3,10 @@ from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 
 
-def clauNombreDeMebresIngressos(membres):
+def clauNombreDeMebres(membres):
     return select(
         [membres == 1, membres == 2, membres == 3, membres == 4, membres >= 5],
         ["un", "dos", "tres", "quatre", "cincomes"],
-    )
-
-
-def clauNombreDeMebresPatrimoni(menors):
-    return select(
-        [menors == 0, menors == 1, menors == 2, menors == 3, menors >= 4],
-        ["cap", "un", "dos", "tres", "quatreomes"],
     )
 
 
@@ -65,17 +58,17 @@ class RE_03_00(Variable):
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
 
         llindar_ingressos = parameters(period).benefits.RE03.llindars_ingressos[
-            clauNombreDeMebresIngressos(nr_membres)
+            clauNombreDeMebres(nr_membres)
         ]
         compleix_nivell_ingressos = hi_ha_menors * (
             ingressos_bruts_familia <= llindar_ingressos
         )
 
         patrimoni_familia = persona.unitat_de_convivencia(
-            "valor_de_patrimoni", period.last_year
+            "min_valor_de_patrimoni", period.last_year
         )
         llindar_patrimoni = parameters(period).benefits.RE03.llindars_patrimoni[
-            clauNombreDeMebresPatrimoni(nr_membres)
+            clauNombreDeMebres(nr_membres)
         ]
         compleix_nivell_patrimoni = hi_ha_menors * (
             patrimoni_familia <= llindar_patrimoni
@@ -88,6 +81,8 @@ class RE_03_00(Variable):
             "inscrit_com_a_demandant_docupacio", period
         )
 
+        has_custodia = persona.has_role(Familia.SUSTENTADOR_I_CUSTODIA)
+
         basico = (
             empadronat_a_estat_espanyol
             * valid_document
@@ -95,7 +90,7 @@ class RE_03_00(Variable):
             * compleix_nivell_patrimoni
         )
 
-        compleix_els_requeriments = basico * (
+        compleix_els_requeriments = basico * has_custodia * (
             (logical_not(en_atur) * major_23 * logical_not(is_exception))
             + (major_17 * en_atur * inscrit_com_a_demandant_docupacio)
         )

@@ -69,3 +69,19 @@ class valor_de_patrimoni(Variable):
     definition_period = YEAR
     label = "Total heritage"
     set_input = set_input_divide_by_period
+
+
+class min_valor_de_patrimoni(Variable):
+    value_type = float
+    entity = UnitatDeConvivencia
+    definition_period = YEAR
+    label = "Min Valor Patrimoni"
+    set_input = set_input_divide_by_period
+
+
+class max_valor_de_patrimoni(Variable):
+    value_type = float
+    entity = UnitatDeConvivencia
+    definition_period = YEAR
+    label = "Max Valor Patrimoni"
+    set_input = set_input_divide_by_period

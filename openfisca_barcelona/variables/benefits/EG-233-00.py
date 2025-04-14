@@ -137,7 +137,7 @@ class renda_maxima_familia_extraordinari(Variable):
 
 
 class renda_maxima_familia_EG_233(Variable):
-    value_type = bool
+    value_type = float
     entity = Persona
     definition_period = MONTH
     label = "Household total valuation of urban properties"
@@ -170,93 +170,8 @@ class EG_233_00(Variable):
     label = "EG_233 - AJUTS INDIVIDUALS DE MENJADOR CIUTAT BARCELONA"
 
     def formula(persona, period, parameters):
-        es_escolaritzat_entre_P3_i_4rt_ESO = persona(
-            "es_escolaritzat_entre_P3_i_4rt_ESO", period
-        )
-        es_un_menor = persona.has_role(Familia.MENOR)
-        tipus_custodia = persona.familia("tipus_custodia", period)
-        en_guardia_i_custodia = tipus_custodia != tipus_custodia.possible_values.cap
-        compleix_els_requeriments = (
-            en_guardia_i_custodia * es_escolaritzat_entre_P3_i_4rt_ESO * es_un_menor
-        )
-
-        ingressos_familia = persona.familia.sum(
-            persona.familia.members("ingressos_bruts", period.last_year)
-        ) - persona.familia.sum(
-            persona.familia.members("ingressos_bruts", period.last_year),
-            Familia.ALTRES_PERSONES,
-        )
-        compleix_ajut_ordinari = ingressos_familia < persona(
-            "renda_maxima_familia_ordinari", period
-        )
-
-        compleix_ajut_extraordinari = ingressos_familia < persona(
-            "renda_maxima_familia_extraordinari", period
-        )
-        import_ajut_extraordinari = parameters(
-            period
-        ).benefits.EG233.ajut_extraordinari_import
-        import_ajut_ordinari = parameters(period).benefits.EG233.ajut_ordinari_import
-
-        import_EG_233 = select(
-            [compleix_ajut_extraordinari, compleix_ajut_ordinari],
-            [import_ajut_extraordinari, import_ajut_ordinari],
-        )
-
-        return compleix_els_requeriments * import_EG_233
-
-    def formula_2023(persona, period, parameters):  # TODO: Test
         patrimoni_familia_no_max = (
-            persona.unitat_de_convivencia("valor_de_patrimoni", period.last_year) < 6
-        )
-        es_empadronat_a_cat = persona("municipi_atm", period) + (
-            persona("municipi_empadronament", period) == b"altres"
-        )
-
-        es_escolaritzat_entre_P3_i_4rt_ESO = persona(
-            "es_escolaritzat_entre_P3_i_4rt_ESO", period
-        )
-        es_un_menor = persona.has_role(Familia.MENOR)
-        tipus_custodia = persona.familia("tipus_custodia", period)
-        en_guardia_i_custodia = tipus_custodia != tipus_custodia.possible_values.cap
-        compleix_els_requeriments = (
-            en_guardia_i_custodia * es_escolaritzat_entre_P3_i_4rt_ESO * es_un_menor
-        )
-
-        ingressos_familia = persona.familia.sum(
-            persona.familia.members("ingressos_bruts", period.last_year)
-        ) - persona.familia.sum(
-            persona.familia.members("ingressos_bruts", period.last_year),
-            Familia.ALTRES_PERSONES,
-        )
-        compleix_ajut_ordinari = ingressos_familia < persona(
-            "renda_maxima_familia_ordinari", period
-        )
-
-        compleix_ajut_extraordinari = ingressos_familia < persona(
-            "renda_maxima_familia_extraordinari", period
-        )
-        import_ajut_extraordinari = parameters(
-            period
-        ).benefits.EG233.ajut_extraordinari_import
-        import_ajut_ordinari = parameters(period).benefits.EG233.ajut_ordinari_import
-
-        import_EG_233 = select(
-            [compleix_ajut_extraordinari, compleix_ajut_ordinari],
-            [import_ajut_extraordinari, import_ajut_ordinari],
-        )
-        valor = (
-            patrimoni_familia_no_max
-            * es_empadronat_a_cat
-            * compleix_els_requeriments
-            * import_EG_233
-        )
-
-        return valor
-
-    def formula_2024(persona, period, parameters):  # TODO: Test
-        patrimoni_familia_no_max = (
-            persona.unitat_de_convivencia("valor_de_patrimoni", period.last_year) < 6
+            persona.unitat_de_convivencia("min_valor_de_patrimoni", period.last_year) < 61664.62
         )
         es_empadronat_a_cat = persona("municipi_atm", period) + (
             persona("municipi_empadronament", period) == b"altres"

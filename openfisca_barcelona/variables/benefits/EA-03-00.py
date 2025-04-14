@@ -25,7 +25,7 @@ class EA_03_00(Variable):
         )
         estudis_necessitat_especifica = persona("estudis_necessitat_especifica", period)
         patrimoni_familia = persona.unitat_de_convivencia(
-            "valor_de_patrimoni", period.last_year
+            "min_valor_de_patrimoni", period.last_year
         )
         current_params = parameters(period).benefits.EA0300.llindars_ingressos.llindar
         nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
@@ -102,7 +102,7 @@ class EA_03_00(Variable):
             == tipus_document_identitat_familia.possible_values.passaport
         )
         document_identitat_valid = is_dni + is_nie + is_tie + is_passport
-        patrimoni_valid = patrimoni_familia <= 4
+        patrimoni_valid = patrimoni_familia <= 52177.75
         exceptions = es_familia_nombrosa * necessitat_especifica
         ingressos_valids = exceptions + (ingressos_totals < llindar)
 
