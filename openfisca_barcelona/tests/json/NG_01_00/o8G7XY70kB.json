@@ -1,0 +1,159 @@
+{
+    "form":
+    {
+        "families":
+        [
+            {
+                "custodies":
+                {
+                    "kendra":
+                    {
+                        "segon": "montse",
+                        "primer": "adam"
+                    },
+                    "galdric":
+                    {
+                        "segon": "montse",
+                        "primer": "adam"
+                    }
+                },
+                "te_carnet_monoparental": false,
+                "te_carnet_familia_numerosa": false
+            }
+        ],
+        "persones":
+        {
+            "adam":
+            {
+                "id": "adam",
+                "nom": "Àdam",
+                "edat": 43,
+                "sexe": "home",
+                "ha_fet_irpf": true,
+                "municipi_atm": true,
+                "tipus_vehicle": "cap",
+                "estudis_propers": "noestudisprevists",
+                "ingressos_bruts": 28000.0,
+                "situacio_laboral": "treball_compte_daltri_jornada_complerta",
+                "vida_independent": 1,
+                "situacio_laboral_init": "estic_treballant",
+                "municipi_empadronament": "barcelona",
+                "esta_o_ha_estat_en_erto": false,
+                "tipus_document_identitat": "DNI",
+                "codi_postal_empadronament": "08018",
+                "anys_empadronat_a_barcelona": 10,
+                "anys_empadronat_a_catalunya": 43,
+                "victima_violencia_domestica": false,
+                "ingressos_bruts_ultims_dos_mesos": 3000.0,
+                "ingressos_bruts_ultims_sis_mesos": 9000.0,
+                "inscrit_com_a_demandant_docupacio": false,
+                "beneficiari_de_prestacio_residencial": false,
+                "is_the_person_in_front_of_the_computer": true,
+                "percep_ajut_serveis_socials_municipals": false,
+                "te_algun_grau_de_dependencia_reconegut": false,
+                "te_algun_grau_de_discapacitat_reconegut": false,
+                "porta_dos_anys_o_mes_empadronat_a_catalunya": true
+            },
+            "kendra":
+            {
+                "id": "kendra",
+                "nom": "Kendra",
+                "edat": 13,
+                "sexe": "dona",
+                "municipi_atm": true,
+                "relacio_parentiu": "fill",
+                "municipi_empadronament": "barcelona",
+                "tipus_document_identitat": "DNI",
+                "codi_postal_empadronament": "08018",
+                "anys_empadronat_a_barcelona": 10,
+                "anys_empadronat_a_catalunya": 13,
+                "estudis_necessitat_especifica": "no_necessitat",
+                "ingressos_bruts_ultims_sis_mesos": 0,
+                "es_escolaritzat_entre_P3_i_4rt_ESO": true,
+                "beneficiari_de_prestacio_residencial": false,
+                "te_algun_grau_de_dependencia_reconegut": false,
+                "te_algun_grau_de_discapacitat_reconegut": false,
+                "porta_dos_anys_o_mes_empadronat_a_catalunya": true
+            },
+            "montse":
+            {
+                "id": "montse",
+                "nom": "Montse",
+                "edat": 40,
+                "sexe": "dona",
+                "ha_fet_irpf": false,
+                "municipi_atm": true,
+                "tipus_vehicle": "no_vehicle",
+                "estudis_propers": "estudisprevists",
+                "ingressos_bruts": 8000.0,
+                "relacio_parentiu": "parella",
+                "situacio_laboral": "aturat",
+                "vida_independent": 2,
+                "grau_discapacitat": 33,
+                "mobilitat_reduida": false,
+                "te_certificat_irpf": false,
+                "situacio_laboral_init": "aturat",
+                "municipi_empadronament": "barcelona",
+                "esta_o_ha_estat_en_erto": false,
+                "tipus_document_identitat": "DNI",
+                "codi_postal_empadronament": "08018",
+                "anys_empadronat_a_barcelona": 40,
+                "anys_empadronat_a_catalunya": 40,
+                "victima_violencia_de_genere": false,
+                "ingressos_bruts_ultims_dos_mesos": 1600.0,
+                "ingressos_bruts_ultims_sis_mesos": 4800.0,
+                "inscrit_com_a_demandant_docupacio": true,
+                "ha_treballat_a_l_estranger_6_mesos": false,
+                "beneficiari_de_prestacio_residencial": false,
+                "percep_prestacio_menys_de_salari_minim": true,
+                "te_algun_grau_de_dependencia_reconegut": false,
+                "te_algun_grau_de_discapacitat_reconegut": true,
+                "porta_dos_anys_o_mes_empadronat_a_catalunya": true,
+                "percep_prestacions_incompatibles_amb_la_feina": false,
+                "inscrit_com_a_demandant_docupacio_mes_de_12_mesos": false,
+                "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio": true
+            },
+            "galdric":
+            {
+                "id": "galdric",
+                "nom": "Gàldric",
+                "edat": 9,
+                "sexe": "home",
+                "municipi_atm": true,
+                "relacio_parentiu": "fill",
+                "municipi_empadronament": "barcelona",
+                "tipus_document_identitat": "DNI",
+                "codi_postal_empadronament": "08018",
+                "anys_empadronat_a_barcelona": 9,
+                "anys_empadronat_a_catalunya": 9,
+                "estudis_necessitat_especifica": "no_necessitat",
+                "ingressos_bruts_ultims_sis_mesos": 0,
+                "es_escolaritzat_entre_P3_i_4rt_ESO": true,
+                "beneficiari_de_prestacio_residencial": false,
+                "te_algun_grau_de_dependencia_reconegut": false,
+                "te_algun_grau_de_discapacitat_reconegut": false,
+                "porta_dos_anys_o_mes_empadronat_a_catalunya": true
+            }
+        },
+        "residencia":
+        {
+            "is_pregnant": false,
+            "relacio_habitatge": "propietari_hipoteca",
+            "valor_de_patrimoni": "1",
+            "titular_hipoteca_id": "montse",
+            "codi_postal_habitatge": "08018",
+            "import_de_la_hipoteca": 600,
+            "demarcacio_de_lhabitatge": "barcelona_ciutat",
+            "titular_contracte_daigua": "adam",
+            "titular_contracte_de_gas": "adam",
+            "titular_contracte_de_llum": "adam",
+            "persones_no_unitat_familiar": false,
+            "titular_hipoteca_temps_empadronat": "nou_mesos_o_mes",
+            "existeix_deute_en_el_pagament_de_la_hipoteca": false,
+            "tinc_alguna_propietat_a_part_habitatge_habitual": false
+        }
+    },
+    "given":
+    [
+    ]
+}
