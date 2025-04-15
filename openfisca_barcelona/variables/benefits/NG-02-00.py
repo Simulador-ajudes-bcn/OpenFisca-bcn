@@ -21,7 +21,7 @@ class sols_un_sustentador(Variable):
         return tipus_custodia * valid_sustentadors * menors
 
 
-class sols_un_no_menor(Variable):
+class sols_una_persona_no_dependent_no_descent(Variable):
     value_type = bool
     entity = Familia
     definition_period = MONTH
@@ -33,9 +33,11 @@ class sols_un_no_menor(Variable):
         # a family with an student with less than 21 and a parent;  sols_un_sustentador
         # rule does not take into account the student, as they are not less than 18
         # years old.
-        num_no_dependent = logical_not(
-            familia.members("es_dependent_familia_nombrosa_o_monoparental", period)
-        ).sum()
+
+        dependent = familia.members("es_dependent_familia_nombrosa_o_monoparental", period)
+        es_descendent = familia.members.has_role(Origen.DESCENDENT)
+        persones_dependents_descendents = dependent * es_descendent
+        num_no_dependent = logical_not(persones_dependents_descendents).sum()
         return num_no_dependent == 1
 
 
@@ -50,7 +52,7 @@ class NG_02_00(Variable):
         # Només un adult
         es_monoparental = persona.familia(
             "sols_un_sustentador", period
-        ) + persona.familia("sols_un_no_menor", period)
+        ) + persona.familia("sols_una_persona_no_dependent_no_descent", period)
         # Si un fill i no adult, què?
         fills_menors = persona.familia.members(
             "es_dependent_familia_nombrosa_o_monoparental", period
