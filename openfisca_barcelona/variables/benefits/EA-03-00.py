@@ -78,7 +78,7 @@ class EA_03_00(Variable):
                 == estudis_necessitat_especifica.possible_values.transtorns_autista
             )
         )
-        edat_valid = necessitat_especifica + (
+        edat_valida = necessitat_especifica + (
             (edat >= 6)
             * (
                 estudis_necessitat_especifica
@@ -109,16 +109,22 @@ class EA_03_00(Variable):
         tipus_estudi = persona("estudis_propers", period)
         estudiants_universitaris = tipus_estudi == Estudis.universitari
         no_universitaris = logical_not(estudiants_universitaris)
-        estudis_prevists = (
+        estudis_superiors_previstos = (
             persona("estudis_propers", period) != Estudis.noestudisprevists
+        )
+        es_escolaritzat_entre_P3_i_4rt_ESO = persona(
+            "es_escolaritzat_entre_P3_i_4rt_ESO", period
+        )
+        estudis_valids = (
+            estudis_superiors_previstos + es_escolaritzat_entre_P3_i_4rt_ESO
         )
 
         return (
             empadronament_valid
-            * edat_valid
+            * edat_valida
             * document_identitat_valid
             * patrimoni_valid
             * ingressos_valids
             * no_universitaris
-            * estudis_prevists
+            * estudis_valids
         )

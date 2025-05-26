@@ -34,7 +34,9 @@ class sols_una_persona_no_dependent_no_descent(Variable):
         # rule does not take into account the student, as they are not less than 18
         # years old.
 
-        dependent = familia.members("es_dependent_familia_nombrosa_o_monoparental", period)
+        dependent = familia.members(
+            "es_dependent_familia_nombrosa_o_monoparental", period
+        )
         es_descendent = familia.members.has_role(Origen.DESCENDENT)
         persones_dependents_descendents = dependent * es_descendent
         num_no_dependent = logical_not(persones_dependents_descendents).sum()

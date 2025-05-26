@@ -171,7 +171,8 @@ class EG_233_00(Variable):
 
     def formula(persona, period, parameters):
         patrimoni_familia_no_max = (
-            persona.unitat_de_convivencia("min_valor_de_patrimoni", period.last_year) < 61664.62
+            persona.unitat_de_convivencia("min_valor_de_patrimoni", period.last_year)
+            < 61664.62
         )
         es_empadronat_a_cat = persona("municipi_atm", period) + (
             persona("municipi_empadronament", period) == b"altres"

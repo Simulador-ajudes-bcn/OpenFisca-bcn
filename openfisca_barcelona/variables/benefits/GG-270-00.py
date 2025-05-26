@@ -162,7 +162,10 @@ class solicitant_GG_270_valid(Variable):
             + (es_monoparental * es_contracte_jornada_parcial)
         )
 
-        patrimoni_valid = persona.unitat_de_convivencia("min_valor_de_patrimoni", period.last_year) < 23717.16
+        patrimoni_valid = (
+            persona.unitat_de_convivencia("min_valor_de_patrimoni", period.last_year)
+            < 23717.16
+        )
 
         # TODO Revisar el cas de menors discapacitats a carrec
         compleix_criteris = (

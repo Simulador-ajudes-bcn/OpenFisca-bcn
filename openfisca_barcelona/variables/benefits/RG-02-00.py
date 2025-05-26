@@ -183,4 +183,3 @@ class RG_02_00(Variable):
         rgc = any(persona.familia.members("Requisits_GG_270_00", period))
         imv = any(persona("RE_01_00", period))
         return (rgc * imv) + persona("Requisits_RG_02_00", period)
-

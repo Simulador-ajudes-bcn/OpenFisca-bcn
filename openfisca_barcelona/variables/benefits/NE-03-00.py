@@ -5,7 +5,6 @@ from openfisca_core.periods import period as Period
 from openfisca_barcelona.variables.formulas import formula_llindar_NE_03_00_comun
 
 
-
 def clauNombreDeMebres(membres):
     return select(
         [membres == 1, membres == 2, membres == 3, membres == 4, membres > 4],

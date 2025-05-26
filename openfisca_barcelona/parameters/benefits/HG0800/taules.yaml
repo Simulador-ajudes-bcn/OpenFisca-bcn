@@ -1,0 +1,59 @@
+HG_08_00_global:
+  barcelona_ciutat:
+    values:
+      2025-05-01:
+        value: 900
+  barcelona_provincia:
+    values:
+      2025-05-01:
+        value: 650
+  desconeguda:
+    values:
+      2017-01-01:
+        value: 0
+  girona:
+    values:
+      2025-05-01:
+        value: 750
+  lleida:
+    values:
+      2025-05-01:
+        value: 600
+  terres_de_lebre:
+    values:
+      2025-05-01:
+        value: 600
+  tarragona:
+    values:
+      2025-05-01:
+        value: 700
+
+HG_08_00_habitacio:
+  barcelona_ciutat:
+    values:
+      2025-05-01:
+        value: 450
+  barcelona_provincia:
+    values:
+      2025-05-01:
+        value: 350
+  desconeguda:
+    values:
+      2017-01-01:
+        value: 0
+  girona:
+    values:
+      2025-05-01:
+        value: 400
+  lleida:
+    values:
+      2025-05-01:
+        value: 300
+  terres_de_lebre:
+    values:
+      2025-05-01:
+        value: 300
+  tarragona:
+    values:
+      2025-05-01:
+        value: 350
