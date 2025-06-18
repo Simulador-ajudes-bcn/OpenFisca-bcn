@@ -162,9 +162,10 @@ class solicitant_GG_270_valid(Variable):
             + (es_monoparental * es_contracte_jornada_parcial)
         )
 
+        # D'aquesta forma sols acceptem aquelles simulacions que no tenen patrimoni
         patrimoni_valid = (
-            persona.unitat_de_convivencia("min_valor_de_patrimoni", period.last_year)
-            < 23717.16
+            persona.unitat_de_convivencia("max_valor_de_patrimoni", period.last_year)
+            < 1
         )
 
         # TODO Revisar el cas de menors discapacitats a carrec
@@ -184,23 +185,22 @@ class solicitant_GG_270_valid(Variable):
         return compleix_criteris
 
 
-class GG_270_per_menors(Variable):
-    value_type = bool
-    entity = Persona
-    definition_period = MONTH
-    label = "Is this person is right age and is affected by violence"
-
-    def formula(persona, period, parameters):
-        major_18 = 18 <= persona("edat", period)
-        menor_23 = persona("edat", period) <= 23
-        between_18_23 = major_18 + menor_23
-        es_victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
-        es_empadronat_a_catalunya = persona("municipi_atm", period) + (
-            persona("municipi_empadronament", period) == b"altres"
-        )
-        return (
-            between_18_23 * es_victima_violencia_de_genere * es_empadronat_a_catalunya
-        )
+# class GG_270_per_menors_victimes(Variable):
+#     value_type = bool
+#     entity = Persona
+#     definition_period = MONTH
+#
+#     def formula(persona, period, parameters):
+#         major_18 = 18 <= persona("edat", period)
+#         menor_23 = persona("edat", period) <= 23
+#         between_18_23 = major_18 * menor_23
+#         es_victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
+#         es_empadronat_a_catalunya = persona("municipi_atm", period) + (
+#             persona("municipi_empadronament", period) == b"altres"
+#         )
+#         return (
+#             between_18_23 * es_victima_violencia_de_genere * es_empadronat_a_catalunya
+#         )
 
 
 class import_GG_270(Variable):
@@ -261,7 +261,7 @@ class Requisits_GG_270_00(Variable):
         Aqui treiem la condicio que fa que l'ajuda es doni a una sola persona de la familia. Ara es 
         donarà a qui li toqui i no per familia.
         """
-        return (persona("GG_270_per_menors", period)) + (
+        return (
             es_viable
             # * (import_ajuda_maxim_familia == import_ajuda_aquesta_persona)
             * import_ajuda_aquesta_persona

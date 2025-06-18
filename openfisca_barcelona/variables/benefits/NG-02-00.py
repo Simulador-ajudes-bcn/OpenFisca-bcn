@@ -39,8 +39,9 @@ class sols_una_persona_no_dependent_no_descent(Variable):
         )
         es_descendent = familia.members.has_role(Origen.DESCENDENT)
         persones_dependents_descendents = dependent * es_descendent
+        num_dependents = persones_dependents_descendents.sum()
         num_no_dependent = logical_not(persones_dependents_descendents).sum()
-        return num_no_dependent == 1
+        return (num_no_dependent == 1) * num_dependents
 
 
 class NG_02_00(Variable):
