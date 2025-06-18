@@ -1,27 +1,27 @@
-primer_adult:
+base:
   membre_discapacitat_superior_33:
     values:
-      2024-05-01:
-        value: 29601.50
+      2025-05-01:
+        value: 43261.50
   ordinari:
     values:
-      2024-05-01:
-        value: 11840.60
-segon_adult:
+      2025-05-01:
+        value: 17304.6
+suma_adult:
   membre_discapacitat_superior_33:
     values:
-      2024-05-01:
-        value: 14800.75
+      2025-05-01:
+        value: 16639.25
   ordinari:
     values:
-      2024-05-01:
-        value: 5920.30
-menors:
+      2025-05-01:
+        value: 6655.70
+suma_menors:
   membre_discapacitat_superior_33:
     values:
-      2024-05-01:
-        value: 8880.50
+      2025-05-01:
+        value: 9983.50
   ordinari:
     values:
-      2024-05-01:
-        value: 3552.2
+      2025-05-01:
+        value: 3993.40

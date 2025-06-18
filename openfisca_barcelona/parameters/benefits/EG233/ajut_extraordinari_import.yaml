@@ -1,9 +1,0 @@
-description: Extraordinary benefit amount
-reference: openfisca
-values:
-  2017-01-01:
-    value: 6
-  2020-03-17:
-    value: 6.33
-  2023-05-01:
-    value: 6.91

@@ -1,9 +1,0 @@
-description: Ordinary benefet amount
-reference: openfisca
-values:
-  2017-01-01:
-    value: 3
-  2020-03-17:
-    value: 4.43
-  2023-05-01:
-    value: 4.84
