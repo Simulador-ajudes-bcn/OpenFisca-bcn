@@ -1,1 +1,68 @@
-{"form": {"families": [], "persones": {"martas": {"id": "martas", "nom": "Martas ", "edat": 53, "sexe": "dona", "ha_fet_irpf": true, "municipi_atm": true, "tipus_vehicle": "cap", "estudis_propers": "noestudisprevists", "ingressos_bruts": 5.99, "situacio_laboral": "altres", "vida_independent": 2, "grau_discapacitat": 34, "mobilitat_reduida": false, "situacio_laboral_init": "altres", "municipi_empadronament": "barcelona", "esta_o_ha_estat_en_erto": false, "tipus_document_identitat": "DNI", "codi_postal_empadronament": "08022", "anys_empadronat_a_barcelona": 53, "anys_empadronat_a_catalunya": 53, "victima_violencia_de_genere": false, "esgotat_prestacio_contributiva": false, "ingressos_bruts_ultims_dos_mesos": 811.0, "ingressos_bruts_ultims_sis_mesos": 2433.0, "inscrit_com_a_demandant_docupacio": true, "beneficiari_de_prestacio_residencial": false, "is_the_person_in_front_of_the_computer": true, "percep_ajut_serveis_socials_municipals": false, "te_algun_grau_de_dependencia_reconegut": false, "te_algun_grau_de_discapacitat_reconegut": true, "porta_dos_anys_o_mes_empadronat_a_catalunya": true, "inscrit_com_a_demandant_docupacio_mes_de_12_mesos": false, "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio": false}}, "residencia": {"is_pregnant": false, "relacio_habitatge": "propietari_hipoteca", "valor_de_patrimoni": "1", "titular_hipoteca_id": "no-conviu", "codi_postal_habitatge": "08022", "import_de_la_hipoteca": 1358, "max_valor_de_patrimoni": 23717.16, "min_valor_de_patrimoni": 0.0, "demarcacio_de_lhabitatge": "barcelona_ciutat", "titular_contracte_daigua": "martas", "titular_contracte_de_gas": "martas", "titular_contracte_de_llum": "martas", "persones_no_unitat_familiar": false, "existeix_deute_en_el_pagament_de_la_hipoteca": false, "tinc_alguna_propietat_a_part_habitatge_habitual": false}}, "given": ["martas"]}
+{
+    "form":
+    {
+        "families":
+        [],
+        "persones":
+        {
+            "martas":
+            {
+                "id": "martas",
+                "nom": "Martas ",
+                "edat": 53,
+                "sexe": "dona",
+                "ha_fet_irpf": true,
+                "municipi_atm": true,
+                "tipus_vehicle": "cap",
+                "estudis_propers": "noestudisprevists",
+                "ingressos_bruts": 5.99,
+                "situacio_laboral": "altres",
+                "vida_independent": 2,
+                "grau_discapacitat": 34,
+                "mobilitat_reduida": false,
+                "situacio_laboral_init": "altres",
+                "municipi_empadronament": "barcelona",
+                "esta_o_ha_estat_en_erto": false,
+                "tipus_document_identitat": "DNI",
+                "codi_postal_empadronament": "08022",
+                "anys_empadronat_a_barcelona": 53,
+                "anys_empadronat_a_catalunya": 53,
+                "victima_violencia_de_genere": false,
+                "esgotat_prestacio_contributiva": false,
+                "ingressos_bruts_ultims_dos_mesos": 811.0,
+                "ingressos_bruts_ultims_sis_mesos": 2433.0,
+                "inscrit_com_a_demandant_docupacio": true,
+                "beneficiari_de_prestacio_residencial": false,
+                "is_the_person_in_front_of_the_computer": true,
+                "percep_ajut_serveis_socials_municipals": false,
+                "te_algun_grau_de_dependencia_reconegut": false,
+                "te_algun_grau_de_discapacitat_reconegut": true,
+                "porta_dos_anys_o_mes_empadronat_a_catalunya": true,
+                "inscrit_com_a_demandant_docupacio_mes_de_12_mesos": false,
+                "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio": false
+            }
+        },
+        "residencia":
+        {
+            "is_pregnant": false,
+            "relacio_habitatge": "propietari_hipoteca",
+            "valor_de_patrimoni": "1",
+            "titular_hipoteca_id": "no-conviu",
+            "codi_postal_habitatge": "08022",
+            "import_de_la_hipoteca": 1358,
+            "max_valor_de_patrimoni": 0,
+            "min_valor_de_patrimoni": 0.0,
+            "demarcacio_de_lhabitatge": "barcelona_ciutat",
+            "titular_contracte_daigua": "martas",
+            "titular_contracte_de_gas": "martas",
+            "titular_contracte_de_llum": "martas",
+            "persones_no_unitat_familiar": false,
+            "existeix_deute_en_el_pagament_de_la_hipoteca": false,
+            "tinc_alguna_propietat_a_part_habitatge_habitual": false
+        }
+    },
+    "given":
+    [
+        "martas"
+    ]
+}
