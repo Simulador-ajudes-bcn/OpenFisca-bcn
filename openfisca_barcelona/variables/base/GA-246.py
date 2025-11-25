@@ -17,6 +17,17 @@ class GA_246(Variable):
         major_60 = persona("edat", period) >= 60
         es_empadronat_a_municipi_integrat_atm = persona("municipi_atm", period)
 
+        tipus_document_identitat = persona("tipus_document_identitat", period)
+        has_dni = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.DNI
+        )
+        has_tie = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
+        )
+        valid_documents = has_dni + has_tie
+
         return (
-            discapacitat_superior_al_33_percent + major_60
-        ) * es_empadronat_a_municipi_integrat_atm
+            (discapacitat_superior_al_33_percent + major_60)
+            * es_empadronat_a_municipi_integrat_atm
+            * valid_documents
+        )

@@ -171,6 +171,7 @@ class solicitant_GG_270_valid(Variable):
         # TODO Revisar el cas de menors discapacitats a carrec
         compleix_criteris = (
             documentacio_valida
+            * documentacio_valida.all()
             * casos_per_empadronament
             * porta_dos_anys_o_mes_empadronat_a_catalunya
             * casos_per_edat

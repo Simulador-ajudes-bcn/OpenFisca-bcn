@@ -31,7 +31,6 @@ class RE_03_00(Variable):
         orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (
             persona.unitat_de_convivencia.nb_persons() == 1
         )
-        is_exception = major_17 * menor_23 * orfe_absolut * empadronat_a_estat_espanyol
 
         # tipus_document_identitat = persona("tipus_document_identitat", period)
         # amb_dni = (tipus_document_identitat == tipus_document_identitat.possible_values.DNI)
@@ -86,16 +85,20 @@ class RE_03_00(Variable):
         basico = (
             empadronat_a_estat_espanyol
             * valid_document
+            * valid_document.all()
             * compleix_nivell_ingressos
             * compleix_nivell_patrimoni
         )
 
-        compleix_els_requeriments = (
-            basico
-            * has_custodia
+        esta_treballant = logical_not(en_atur)
+        compleix_els_requeriments = basico * (
+            has_custodia
             * (
-                (logical_not(en_atur) * major_23 * logical_not(is_exception))
+                (esta_treballant * major_23)
                 + (major_17 * en_atur * inscrit_com_a_demandant_docupacio)
             )
         )
-        return compleix_els_requeriments
+        menor_17 = logical_not(major_17)
+        # tots els que han de rebre la ajuda la reben
+        all_receive = (menor_17 + compleix_els_requeriments).all()
+        return compleix_els_requeriments * all_receive

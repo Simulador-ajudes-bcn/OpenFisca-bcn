@@ -11,8 +11,8 @@ class pot_ser_solicitant_HG_07_00(Variable):
 
     def formula(persona, period, legislation):
         en_rang_edat = persona("edat", period) < 36
-        empadronat_a_barcelona = (
-            persona("municipi_empadronament", period) == b"barcelona"
+        es_empadronat_a_catalunya = persona("municipi_atm", period) + (
+            persona("municipi_empadronament", period) == b"altres"
         )
         temps_empadronat_a_lhabitatge = persona(
             "temps_empadronat_habitatge_actual", period
@@ -23,11 +23,24 @@ class pot_ser_solicitant_HG_07_00(Variable):
         )
         titular_contracte_de_lloguer = persona("titular_contracte_de_lloguer", period)
 
+        import_del_lloguer = persona.unitat_de_convivencia("import_del_lloguer", period)
+        ingressos_individuals_valids = (
+            persona("ingressos_bruts", period.last_year) < 25200
+        ) * (persona("ingressos_bruts", period.last_year) > import_del_lloguer)
+        acumulat_ingressos = persona.unitat_de_convivencia.members(
+            "ingressos_bruts", period.last_year
+        ).sum()
+        ingressos_uc_valids = (acumulat_ingressos < 25200) * (
+            acumulat_ingressos > import_del_lloguer
+        )
+
         return (
             en_rang_edat
-            * empadronat_a_barcelona
+            * es_empadronat_a_catalunya
             * empadronat_a_lhabitatge
             * titular_contracte_de_lloguer
+            * ingressos_individuals_valids
+            * ingressos_uc_valids
         )
 
 

@@ -167,9 +167,12 @@ class RE_01_00(Variable):
         )
 
         situacio_laboral = persona("situacio_laboral", period)
-        en_atur = (situacio_laboral == situacio_laboral.possible_values.aturat) + (
-            situacio_laboral == situacio_laboral.possible_values.altres
+        ha_de_demanar_ocupacio = (
+            (situacio_laboral == situacio_laboral.possible_values.aturat)
+            + (situacio_laboral == situacio_laboral.possible_values.altres)
+            + (situacio_laboral == situacio_laboral.possible_values.estudiant)
         )
+
         inscrit_com_a_demandant_docupacio = persona(
             "inscrit_com_a_demandant_docupacio", period
         )
@@ -185,8 +188,21 @@ class RE_01_00(Variable):
 
         compleix_els_requeriments = documentacio_valida * (
             prioritat_orfe_absolut
-            + (requisits_basics * logical_not(en_atur))
-            + (requisits_basics * en_atur * inscrit_com_a_demandant_docupacio)
+            + (requisits_basics * logical_not(ha_de_demanar_ocupacio))
+            + (
+                requisits_basics
+                * ha_de_demanar_ocupacio
+                * inscrit_com_a_demandant_docupacio
+            )
         )
 
-        return compleix_els_requeriments
+        es_sustentador = persona.has_role(
+            Familia.SUSTENTADOR_I_CUSTODIA
+        ) + persona.has_role(Familia.SUSTENTADOR)
+        # Amb això ens assegurem que li donem la ajuda únicament als sustentador, sols si tots els
+        # sustentadors la reben.
+        tots_compleixen = (
+            (compleix_els_requeriments * es_sustentador) + logical_not(es_sustentador)
+        ).all()
+        # Sols li atorguem als sustentadors
+        return es_sustentador * tots_compleixen

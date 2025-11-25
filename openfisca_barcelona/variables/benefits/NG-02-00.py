@@ -72,4 +72,21 @@ class NG_02_00(Variable):
         )
         documentacio_valida = logical_not(has_altres + has_passport)
 
-        return documentacio_valida * es_monoparental * fills_menors
+        no_empadronat_a_estat_espanyol = (
+            persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
+        )
+        no_empadronat_a_espanya = persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
+        empadronat_a_catalunya = no_empadronat_a_espanya * no_empadronat_a_estat_espanyol
+
+        tipus_custodia_value = persona.familia("tipus_custodia", period)
+        tipus_custodia_total = (tipus_custodia_value == TipusCustodia.total) + (
+            tipus_custodia_value == TipusCustodia.cap
+        )
+
+        return (
+            documentacio_valida
+            * es_monoparental
+            * fills_menors
+            * empadronat_a_catalunya
+            * tipus_custodia_total
+        )

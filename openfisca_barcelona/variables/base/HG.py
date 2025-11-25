@@ -63,9 +63,9 @@ class pot_solicitar_ajudes_lloguer(Variable):
             unitatDeConvivencia("demarcacio_de_lhabitatge", period)
             == demarcacioDeLHabitatge.barcelona_ciutat
         )
-        # ingressos_no_inferiors_a_lloguer = unitatDeConvivencia(
-        #     "ingressos_no_inferiors_a_lloguer_HG_05_00", period
-        # )
+        ingressos_no_inferiors_a_lloguer = unitatDeConvivencia(
+            "ingressos_no_inferiors_a_lloguer_HG_05_00", period
+        )
         ingressos_bruts = unitatDeConvivencia.members(
             "ingressos_bruts", period.last_year
         ) + unitatDeConvivencia(
@@ -73,7 +73,13 @@ class pot_solicitar_ajudes_lloguer(Variable):
         )
         ingressos_familia = unitatDeConvivencia.sum(ingressos_bruts)
         nivell_ingressos_maxim = parameters(period).benefits.HE02.renda_anual_maxima_uc
-        ingressos_compleix_maxim = ingressos_familia <= nivell_ingressos_maxim
+
+        victima_violencia = unitatDeConvivencia.members(
+            "victima_violencia_de_genere", period
+        ).any()
+        ingressos_compleix_maxim = victima_violencia + (
+            ingressos_familia <= nivell_ingressos_maxim
+        )
 
         sense_oferta_publica = logical_not(
             unitatDeConvivencia(
@@ -94,7 +100,7 @@ class pot_solicitar_ajudes_lloguer(Variable):
             * no_relacio_de_parentiu_amb_el_propietari
             * no_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
             * resident_a_barcelona_ciutat
-            # * ingressos_no_inferiors_a_lloguer
+            * ingressos_no_inferiors_a_lloguer
             * ingressos_compleix_maxim
             * sense_oferta_publica
             * no_deute_lloguer

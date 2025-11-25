@@ -97,11 +97,7 @@ class EA_03_00(Variable):
             tipus_document_identitat_familia
             == tipus_document_identitat_familia.possible_values.tie
         )
-        is_passport = (
-            tipus_document_identitat_familia
-            == tipus_document_identitat_familia.possible_values.passaport
-        )
-        document_identitat_valid = is_dni + is_nie + is_tie + is_passport
+        document_identitat_valid = is_dni + is_nie + is_tie
         patrimoni_valid = patrimoni_familia <= 52177.75
         exceptions = es_familia_nombrosa * necessitat_especifica
         ingressos_valids = exceptions + (ingressos_totals < llindar)

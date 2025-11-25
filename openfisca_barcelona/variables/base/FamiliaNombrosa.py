@@ -1,6 +1,7 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
 import numpy
+from numpy.ma import logical_not
 
 IPREM_2023 = 8400
 
@@ -33,24 +34,18 @@ class es_dependent_familia_nombrosa_o_monoparental(Variable):
         situacio_laboral = persona("situacio_laboral", period)
         estudiant = situacio_laboral == situacio_laboral.possible_values.estudiant
         estudiant_entre_21_i_26 = entre_21_i_26 * estudiant
-        discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
-        discapacitat_superior_al_65_percent = persona("grau_discapacitat", period) >= 65
+
         ingressos_menors_iprem = (
             persona("ingressos_bruts", period.last_year) < IPREM_2023
         )
 
-        n_es_sustentador_i_te_la_custodia = persona.has_role(
-            Familia.SUSTENTADOR_I_CUSTODIA
-        ).sum()
-        discapacitat_valida = (
-            discapacitat_superior_al_65_percent
-            if n_es_sustentador_i_te_la_custodia == 2
-            else discapacitat_superior_al_33_percent
-        )
+        hi_ha_menor = (persona("edat", period) < 26).any()
 
         return (
-            menor_21 + estudiant_entre_21_i_26 + discapacitat_valida
-        ) * ingressos_menors_iprem
+            (menor_21 + estudiant_entre_21_i_26)
+            * ingressos_menors_iprem
+            * hi_ha_menor
+        )
 
 
 class valor_en_familia_nombrosa(Variable):
@@ -62,7 +57,9 @@ class valor_en_familia_nombrosa(Variable):
         es_dependent = persona("es_dependent_familia_nombrosa_o_monoparental", period)
         discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
         conta_ingressos = persona("ingressos_bruts", period.last_year) < IPREM_2023
-        existeix_parentiu = persona.has_role(Origen.DESCENDENT).any() + persona.has_role(Origen.ASCENDENT).any()
+        is_descendent = persona.has_role(Origen.DESCENDENT)
+        is_ascendent = persona.has_role(Origen.ASCENDENT)
+        existeix_parentiu = is_descendent.any() + is_ascendent.any()
 
         """
         Fins aquí és mira els casos de persones dependents. A partir d'aquí mirem quin valor tocaria a cada persona.
@@ -81,28 +78,46 @@ class valor_en_familia_nombrosa(Variable):
         menor_26 = persona("edat", period) < 26
         es_menor = menor_21 + (menor_26 * es_estudiant)
 
-        values = (es_dependent + es_menor) * existeix_parentiu
+        values = ((es_dependent + es_menor) * existeix_parentiu) * (
+            is_descendent + is_ascendent
+        )
         # Convierte en valores 0 o 1
         int_values = [int(v) for v in values]
 
         discapacitat_superior_al_65_percent = persona("grau_discapacitat", period) >= 65
-        es_sustentador = persona.has_role(
-            Familia.SUSTENTADOR_I_CUSTODIA
+        es_sustentador = persona.has_role(Familia.SUSTENTADOR_I_CUSTODIA)
+        es_sustentador_i_discapacitat_superior_al_33_percent = (
+            discapacitat_superior_al_33_percent * es_sustentador
         )
-        es_sustentador_i_discapacitat_superior_al_33_percent = discapacitat_superior_al_33_percent * es_sustentador
-        tots_sustentadors_discapacitats_supers_al_33_percent = es_sustentador_i_discapacitat_superior_al_33_percent.sum() == es_sustentador.sum()
+        tots_sustentadors_discapacitats_supers_al_33_percent = (
+            es_sustentador_i_discapacitat_superior_al_33_percent.sum()
+            == es_sustentador.sum()
+        )
+
+        un_sol_sustentador = persona.has_role(
+            Familia.SUSTENTADOR_I_CUSTODIA
+        ).sum() == 1
+        dos_sustentadors = persona.has_role(
+            Familia.SUSTENTADOR_I_CUSTODIA
+        ).sum() == 2
 
         conta_doble = (
-          (discapacitat_superior_al_33_percent * es_menor)
-          + (discapacitat_superior_al_65_percent * es_sustentador)
-          + (tots_sustentadors_discapacitats_supers_al_33_percent * es_sustentador)
-        ) * existeix_parentiu * conta_ingressos
+            (
+                (discapacitat_superior_al_33_percent * es_menor)
+                + (discapacitat_superior_al_65_percent * es_sustentador * un_sol_sustentador)
+                + (
+                    tots_sustentadors_discapacitats_supers_al_33_percent
+                    * es_sustentador
+                    * dos_sustentadors
+                )
+            )
+            * existeix_parentiu
+            * conta_ingressos
+        )
 
         return numpy.array(
             [
-                2
-                if conta_doble[idx]
-                else v  # 1 or 0
+                2 if conta_doble[idx] else v  # 1 or 0
                 for idx, v in enumerate(int_values)
             ]
         )
@@ -133,7 +148,9 @@ class es_familia_nombrosa(Variable):
             * (familia.members("grau_discapacitat", period) >= 65)
         )
 
-        return (
+        minim_2_descencents = familia.members.has_role(Origen.DESCENDENT).sum() >= 2
+
+        return minim_2_descencents * (
             mes_de_3
             + mes_de_2_orfes
             + (algun_adult_mes_65_discapacitat * mes_de_2)

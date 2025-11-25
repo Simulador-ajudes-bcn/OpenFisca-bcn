@@ -36,7 +36,7 @@ class compleix_RE_0x_00(Variable):
             )
             / 2
         )
-        ingressos_mensuals = ingressos_mensuals_totals / persona.familia.count
+        ingressos_mensuals = ingressos_mensuals_totals / persona.familia.members.count
         ingressos = ingressos_mensuals < TOPALL_MENSUAL
 
         existeix_conyugue = (
@@ -88,6 +88,9 @@ class RE_04_00(Variable):
         no_gaudeix_prestacio = logical_not(
             persona("gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", period)
         )
+        ha_esgotat_prestacio_menys_6_mesos = persona(
+            "esgotat_prestacio_contributiva", period
+        )
         edat = persona("edat", period)
         major_44 = edat > 44
         menor_45 = logical_not(major_44)
@@ -111,5 +114,6 @@ class RE_04_00(Variable):
             * aturat
             * inscrit_com_a_demandant_docupacio
             * no_gaudeix_prestacio
+            * ha_esgotat_prestacio_menys_6_mesos
             * compleix_edat
         )

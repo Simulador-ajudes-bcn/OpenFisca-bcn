@@ -123,11 +123,7 @@ class EA_04_00(Variable):
             tipus_document_identitat_familia
             == tipus_document_identitat_familia.possible_values.tie
         )
-        is_passport = (
-            tipus_document_identitat_familia
-            == tipus_document_identitat_familia.possible_values.passaport
-        )
-        document_identitat_valid = is_dni + is_nie + is_tie + is_passport
+        document_identitat_valid = is_dni + is_nie + is_tie
         empadronament_valid = empadronament != b"no_empadronat_a_esp"
         patrimoni_valid = patrimoni_familia <= 42900
         ingressos_valids = ingressos_totals < llindar

@@ -56,10 +56,21 @@ class pot_ser_solicitant_HG_077_04(Variable):
         )
         titular_contracte_de_lloguer = persona("titular_contracte_de_lloguer", period)
 
+        tipus_document_identitat = persona("tipus_document_identitat", period)
+        has_altres = (
+            tipus_document_identitat == tipus_document_identitat.possible_values.altres
+        )
+        has_passport = (
+            tipus_document_identitat
+            == tipus_document_identitat.possible_values.passaport
+        )
+        documentacio_valida = logical_not(has_altres + has_passport)
+
         return (
             empadronat_a_catalunya
             * empadronat_a_lhabitatge
             * titular_contracte_de_lloguer
+            * documentacio_valida
         )
 
 

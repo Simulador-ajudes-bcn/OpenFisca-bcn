@@ -1,5 +1,6 @@
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_barcelona.variables.demographics import TipusCustodia
 
 
 class TA_05_00(Variable):
@@ -14,6 +15,9 @@ class TA_05_00(Variable):
 
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
+
+        tipus_custodia_value = persona.familia("tipus_custodia", period)
+        tipus_custodia_total = tipus_custodia_value == TipusCustodia.total
 
         es_familia_nombrosa = persona.unitat_de_convivencia.members(
             "te_carnet_familia_nombrosa", period
@@ -38,4 +42,5 @@ class TA_05_00(Variable):
             documentacio_valida
             * es_atm
             * ((te_dret_a_fn + te_dret_a_fm) + (es_monoparental + es_familia_nombrosa))
+            * tipus_custodia_total
         )

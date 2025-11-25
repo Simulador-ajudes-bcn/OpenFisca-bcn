@@ -95,11 +95,7 @@ Origen = build_entity(
     plural="origens",
     label="origen",
     roles=[
-        {
-            "key": "descendent",
-            "plural": "descendents",
-            "label": "descendent",
-        },
+        {"key": "descendent", "plural": "descendents", "label": "descendent"},
         {"key": "ascendent", "plural": "ascendents", "label": "ascendent"},
         {"key": "parella", "plural": "parelles", "label": "parella", "max": 2},
         {"key": "altre", "plural": "altres", "label": "altre"},

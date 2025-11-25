@@ -1,0 +1,32 @@
+un:
+  values:
+    2025-09-01:
+      value: 9341.88
+dos:
+  values:
+    2025-09-01:
+      value: 12144.44
+tres:
+  values:
+    2025-09-01:
+      value: 14947.01
+quatre:
+  values:
+    2025-09-01:
+      value: 17749.57
+cinc:
+  values:
+    2025-09-01:
+      value: 20552.13
+sis:
+  values:
+    2025-09-01:
+      value: 23354.70
+set:
+  values:
+    2025-09-01:
+      value: 26157.26
+vuit:
+  values:
+    2025-09-01:
+      value: 28959.82

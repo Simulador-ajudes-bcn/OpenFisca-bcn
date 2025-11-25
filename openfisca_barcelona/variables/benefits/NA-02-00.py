@@ -74,7 +74,7 @@ class NA_02_00(Variable):
     def formula(persona, period, parameters):
         grau_dependencia = persona("grau_dependencia", period)
         edat = persona("edat", period)
-        edat_grau_valides = ((edat >= 60) * (grau_dependencia >= 2)) + (
+        edat_grau_valides = ((edat >= 60) * (grau_dependencia >= 1)) + (
             (edat >= 65) * (grau_dependencia >= 0)
         )
         empadronament_valid = persona("municipi_empadronament", period) == b"barcelona"

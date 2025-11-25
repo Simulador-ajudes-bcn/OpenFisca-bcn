@@ -18,7 +18,6 @@ class es_escolaritzat_entre_P3_i_4rt_ESO(Variable):
     default_value = False
 
 
-
 class renda_maxima_familia_EG_233(Variable):
     value_type = float
     entity = Persona
@@ -60,9 +59,7 @@ class renda_maxima_familia_EG_233(Variable):
         valor_maxim = quantitat_base + suma_adults + suma_menors
 
         # Ens assegurem que retornem un valor sols per persones escolaritzades.
-        return valor_maxim * persona(
-            "es_escolaritzat_entre_P3_i_4rt_ESO", period
-        )
+        return valor_maxim * persona("es_escolaritzat_entre_P3_i_4rt_ESO", period)
 
 
 class EG_233_00(Variable):
@@ -83,21 +80,19 @@ class EG_233_00(Variable):
         es_escolaritzat_entre_P3_i_4rt_ESO = persona(
             "es_escolaritzat_entre_P3_i_4rt_ESO", period
         )
-        tipus_document_identitat = persona(
-            "tipus_document_identitat", period
-        )
+        tipus_document_identitat = persona("tipus_document_identitat", period)
         is_dni = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.DNI
+            tipus_document_identitat == tipus_document_identitat.possible_values.DNI
         )
         is_nie = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.NIE
+            tipus_document_identitat == tipus_document_identitat.possible_values.NIE
         )
         is_tie = (
-                tipus_document_identitat == tipus_document_identitat.possible_values.tie
+            tipus_document_identitat == tipus_document_identitat.possible_values.tie
         )
         is_passport = (
-                tipus_document_identitat
-                == tipus_document_identitat.possible_values.passaport
+            tipus_document_identitat
+            == tipus_document_identitat.possible_values.passaport
         )
         document_identitat_valid = is_dni + is_nie + is_tie + is_passport
         es_un_menor = persona.has_role(Familia.MENOR)

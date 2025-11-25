@@ -119,8 +119,10 @@ class tipus_familia_monoparental(Variable):
 
 class TipusCustodia(Enum):
     cap = "cap"
-    total = "total"
-    compartida = "compartida"
+    total = "total"  # Total a la unitat familiar
+    compartida = (
+        "compartida"  # Compartida amb "altra unitat familiar d'algun altre lloc"
+    )
 
 
 class tipus_custodia(Variable):
