@@ -29,7 +29,10 @@ class compleix_RE_0x_00(Variable):
             )
         )
 
-        TOPALL_MENSUAL = 888
+        # A la fitxa hi ha una taula. Aquesta taula marca la multiplicació del llindar segons
+        # en nombre de persones. Hem decidit fer el contrari, que és dividir el totar d'ingressos
+        # entre aquest nombre de persones. Cracks!
+        TOPALL_MENSUAL = 915.75
         ingressos_mensuals_totals = (
             persona.familia.sum(
                 persona.familia.members("ingressos_bruts_ultims_dos_mesos", period)
