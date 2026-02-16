@@ -24,9 +24,9 @@ class RG_02_00_titular_pensions_no_contributives(Variable):
         situacio_laboral_valid = (
             situacio_laboral == SituacionsLaborals.pensio_no_contributiva_invalidesa
         ) + (situacio_laboral == SituacionsLaborals.jubilacio_no_contributiva)
-        llindar = 2202.95
-        ingressos_anuals = persona("ingressos_bruts", period.last_year)
-        ingressos_valids = ingressos_anuals <= llindar
+        # llindar = 2202.95
+        # ingressos_anuals = persona("ingressos_bruts", period.last_year)
+        # ingressos_valids = ingressos_anuals <= llindar
         edat_valida = persona("edat", period) >= 18
 
         # Regla: No haver sol·licitat IMV. No ho sabem.
@@ -37,7 +37,7 @@ class RG_02_00_titular_pensions_no_contributives(Variable):
 
         return (
             situacio_laboral_valid
-            * ingressos_valids
+            # * ingressos_valids  # Al 2016 aquest llindar desapareix
             * edat_valida
             * logical_not(tinc_alguna_propietat_a_part_habitatge_habitual)
         )
