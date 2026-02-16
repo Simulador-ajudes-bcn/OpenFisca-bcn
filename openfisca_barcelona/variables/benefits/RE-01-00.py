@@ -132,9 +132,9 @@ class RE_01_00(Variable):
             major_de_17_anys * menor_de_23_anys * (centre_tutelat + orfe_absolut)
         )
 
-        ingressos_bruts_familia = persona.familia(
-            "familia_ingressos_bruts", period.last_year
-        )
+        ingressos_bruts_familia = persona.familia.members(
+            "ingressos_bruts", period.last_year
+        ).sum()
 
         compleix_nivell_ingressos = (
             (

@@ -63,7 +63,7 @@ class llindar_ingressos_GG_270(Variable):
         percentatge = parameters(period).benefits.GG270.llindars_percentatge[
             clauNombreDeMebres(nr_membres)
         ]
-        irsc = parameters(Period("2025")).indicators.irsc / 12
+        irsc = parameters(Period("2026")).indicators.irsc / 12
         llindar_ingressos = irsc * percentatge
         return llindar_ingressos
 

@@ -2,19 +2,29 @@ un:
   values:
     2025-03-01:
       value: 23717.16
+    2026-01-01:
+      value: 26409.60
 dos:
   values:
     2025-03-01:
       value: 33204.02
+    2026-01-01:
+      value: 34332.48
 tres:
   values:
     2025-03-01:
       value: 42690.89
+    2026-01-01:
+      value: 42255.36
 quatre:
   values:
     2025-03-01:
       value: 52177.75
+    2026-01-01:
+      value: 50178.24
 cincomes:
   values:
     2025-03-01:
       value: 61664.62
+    2026-01-01:
+      value: 58101.12

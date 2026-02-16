@@ -38,9 +38,12 @@ class TA_05_00(Variable):
         )
         documentacio_valida = has_DNI + has_tie + has_passaport
 
+        # S'afegeix la comprovacio:
+        # (tipus_custodia_total + te_dret_a_fm)
+        # Degut a la casuistica de persona adulta amb dos fills > 18 estudiant.
         return (
             documentacio_valida
             * es_atm
             * ((te_dret_a_fn + te_dret_a_fm) + (es_monoparental + es_familia_nombrosa))
-            * tipus_custodia_total
+            * (tipus_custodia_total + te_dret_a_fm)
         )

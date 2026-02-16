@@ -75,7 +75,7 @@ class NG_02_00(Variable):
         no_empadronat_a_estat_espanyol = (
             persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
         )
-        no_empadronat_a_espanya = persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
+        no_empadronat_a_espanya = persona("municipi_empadronament", period) != b"empadronat_a_esp"
         empadronat_a_catalunya = no_empadronat_a_espanya * no_empadronat_a_estat_espanyol
 
         tipus_custodia_value = persona.familia("tipus_custodia", period)

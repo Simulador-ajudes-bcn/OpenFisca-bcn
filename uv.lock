@@ -259,11 +259,11 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "openfisca-core", extras = ["web-api"], specifier = "==43.2.7" }]
+requires-dist = [{ name = "openfisca-core", extras = ["web-api"], specifier = "==43.5.0" }]
 
 [[package]]
 name = "openfisca-core"
-version = "43.2.7"
+version = "43.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dpath" },
@@ -277,9 +277,9 @@ dependencies = [
     { name = "strenum" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/31/aab025b2f35b44dbec1e3f767dcc501ef9ed8c3fe9848727c4e40e73713e/openfisca_core-43.2.7.tar.gz", hash = "sha256:ee96c70b2f38c373834e87ce74f8ac25ce61e0a23cc33437a7e3aa878f7f7961", size = 198517, upload-time = "2024-11-26T09:55:30.755Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/6e/e5aab6806467e676e87efd7257e03b13b70a1ae3a2e3eb363b500bd660f6/openfisca_core-43.5.0.tar.gz", hash = "sha256:85e871638850dad086629ed59a60073352dae17c8188de023ece131b618db7c6", size = 200638, upload-time = "2025-12-03T17:33:13.037Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/94/5738643a931f711ce12b04b6f12e9e867d67823e65dfc0171d11184ac45b/OpenFisca_Core-43.2.7-py3-none-any.whl", hash = "sha256:3fd01ac018184d69c6610ba44c53a5144c1d58d6bec659edb7fe480448daacb1", size = 259887, upload-time = "2024-11-26T09:55:29.001Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/f2/a49ced9de7cceaf7f2d821a6f1517ceae6577e85ebc222daff833c2200ff/openfisca_core-43.5.0-py3-none-any.whl", hash = "sha256:de439b7519c9c67ab7b39757fae5620bcb435e46a5314c13caeb0d5b40f5090a", size = 260443, upload-time = "2025-12-03T17:33:11.316Z" },
 ]
 
 [package.optional-dependencies]

@@ -38,7 +38,7 @@ class EA_05_06(Variable):
         edat = persona("edat", period)
         major_6 = edat >= 6
         menor_17 = edat <= 17
-        edat_valida = major_6 * menor_17
+        menor_19 = edat <= 19
 
         tipus_monoparental = persona.familia("tipus_familia_monoparental", period)
         es_monoparental = tipus_monoparental != tipus_monoparental.possible_values.nop
@@ -49,6 +49,7 @@ class EA_05_06(Variable):
         maxim_ingressos += 10000 if es_monoparental.all() else 0
         maxim_ingressos += 10000 * n_discapacitats
         ingressos_valids = ingressos_familia < maxim_ingressos
+        edat_valida = (major_6 * menor_17) + (major_6 * menor_19 * discapacitat_superior_al_33_percent)
 
         return documents_valids * empadronament_valid * edat_valida * ingressos_valids
 

@@ -119,8 +119,8 @@ class Requisits_RG_02_00(Variable):
     def formula(persona, period, parameters):
         # Utilitzem la fòrmula de la RGC (IRSC)
         llindar = persona("llindar_ingressos_GG_270", period)
-        ingressos_anuals = persona("ingressos_bruts", period.last_year)
-        ingressos_valids = ingressos_anuals <= llindar
+        ingressos_mensuals = persona("ingressos_bruts_ultims_sis_mesos", period) / 6
+        ingressos_valids = ingressos_mensuals <= llindar
 
         rgc = persona("Requisits_GG_270_00", period)
 

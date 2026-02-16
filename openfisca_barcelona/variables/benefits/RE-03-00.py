@@ -21,17 +21,16 @@ class RE_03_00(Variable):
         major_23 = persona("edat", period) >= 23
 
         major_17 = persona("edat", period) > 17
-        menor_23 = persona("edat", period) < 23
+        # menor_23 = persona("edat", period) < 23
         menor = persona("edat", period) < 18
 
         empadronat_a_estat_espanyol = (
             persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
         ).all()
 
-        orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (
-            persona.unitat_de_convivencia.nb_persons() == 1
-        )
-
+        # orfe_absolut = persona("es_orfe_dels_dos_progenitors", period) * (
+        #     persona.unitat_de_convivencia.nb_persons() == 1
+        # )
         # tipus_document_identitat = persona("tipus_document_identitat", period)
         # amb_dni = (tipus_document_identitat == tipus_document_identitat.possible_values.DNI)
         # amb_tie = (tipus_document_identitat == tipus_document_identitat.possible_values.tie)
@@ -99,6 +98,6 @@ class RE_03_00(Variable):
             )
         )
         menor_17 = logical_not(major_17)
-        # tots els que han de rebre la ajuda la reben
+        # tots els menors de 17 que compleixen els requisits reben la ajuda
         all_receive = (menor_17 + compleix_els_requeriments).all()
         return compleix_els_requeriments * all_receive
