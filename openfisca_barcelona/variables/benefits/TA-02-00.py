@@ -55,8 +55,8 @@ class solicitant_TA_02_00_00_valid(Variable):
         )
 
         ingressos_mensuals = persona("ingressos_bruts_ultims_dos_mesos", period) / 2
-        period_2025 = periods.period("2025")
-        smi = parameters(period_2025).indicators.smi
+        period_2026 = periods.period("2026")
+        smi = parameters(period_2026).indicators.smi
         ingressos_valids = ingressos_mensuals < smi
 
         compleix_criteris = (
