@@ -7,7 +7,7 @@ class TA_05_00(Variable):
     value_type = bool
     entity = Persona
     definition_period = MONTH
-    label = "Targeta de transport públic per a membres de famílies monoparentals i famílies nombroses"
+    label = "Targeta de transport públic (T-usual) per a membres de famílies monoparentals i famílies nombroses"
 
     def formula(persona, period, parameters):
         te_dret_a_fn = persona("NG_01_00", period)

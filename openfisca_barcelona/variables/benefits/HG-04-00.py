@@ -119,12 +119,12 @@ class HG_04_00(Variable):
             "ha_rebut_una_notificacio_de_desnonament", period
         )
 
-        es_solicitant_i_victima_violencia_masclista = unitatDeConvivencia.members(
-            "pot_ser_solicitant_HG_077_02_i_victima_violencia_masclista", period
-        )
-        existeix_solicitant_i_victima_violencia_masclista = unitatDeConvivencia.any(
-            es_solicitant_i_victima_violencia_masclista
-        )
+        # es_solicitant_i_victima_violencia_masclista = unitatDeConvivencia.members(
+        #     "pot_ser_solicitant_HG_077_02_i_victima_violencia_masclista", period
+        # )
+        # existeix_solicitant_i_victima_violencia_masclista = unitatDeConvivencia.any(
+        #     es_solicitant_i_victima_violencia_masclista
+        # )
 
         lloguer_inferior_al_maxim = unitatDeConvivencia(
             "lloguer_inferior_al_maxim_HG_077_02", period
@@ -155,11 +155,13 @@ class HG_04_00(Variable):
             == False
         )
 
+        # Abans es mirava si era víctima de violencia masclista, sembla que això no ha d'afectar
+        # a si li donem o no l'ajuda.
         return (
             resident_a_barcelona_ciutat
             * (
                 ha_perdut_lhabitatge_en_els_ultims_2_anys
-                + existeix_solicitant_i_victima_violencia_masclista
+                # + existeix_solicitant_i_victima_violencia_masclista
             )
             * existeix_solicitant_viable
             * ha_pagat_almenys_3_quotes_del_lloguer

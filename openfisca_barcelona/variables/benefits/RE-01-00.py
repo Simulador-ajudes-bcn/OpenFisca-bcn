@@ -106,7 +106,9 @@ class RE_01_00(Variable):
         documentacio_valida = logical_not(has_altres + has_passport)
 
         situacio_laboral = persona("situacio_laboral", period)
-        no_jubilat = situacio_laboral != situacio_laboral.possible_values.jubilat
+        no_jubilat = (
+            situacio_laboral != situacio_laboral.possible_values.jubilacio_contributiva
+        )
 
         es_victima_violencia_de_genere = persona("victima_violencia_de_genere", period)
 

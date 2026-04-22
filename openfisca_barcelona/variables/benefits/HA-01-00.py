@@ -34,7 +34,7 @@ class lloguer_inferior_al_maxim_HC_01_00_00(Variable):
 
     def formula(unitatDeConvivencia, period, legislation):
         import_del_lloguer = unitatDeConvivencia("import_del_lloguer", period)
-        return import_del_lloguer <= 1020
+        return import_del_lloguer <= 1100
 
 
 class pot_ser_solicitant_HC_01_00_00(Variable):

@@ -49,7 +49,9 @@ class EA_05_06(Variable):
         maxim_ingressos += 10000 if es_monoparental.all() else 0
         maxim_ingressos += 10000 * n_discapacitats
         ingressos_valids = ingressos_familia < maxim_ingressos
-        edat_valida = (major_6 * menor_17) + (major_6 * menor_19 * discapacitat_superior_al_33_percent)
+        edat_valida = (major_6 * menor_17) + (
+            major_6 * menor_19 * discapacitat_superior_al_33_percent
+        )
 
         return documents_valids * empadronament_valid * edat_valida * ingressos_valids
 

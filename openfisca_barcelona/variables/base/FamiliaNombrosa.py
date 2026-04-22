@@ -42,9 +42,7 @@ class es_dependent_familia_nombrosa_o_monoparental(Variable):
         hi_ha_menor = (persona("edat", period) < 26).any()
 
         return (
-            (menor_21 + estudiant_entre_21_i_26)
-            * ingressos_menors_iprem
-            * hi_ha_menor
+            (menor_21 + estudiant_entre_21_i_26) * ingressos_menors_iprem * hi_ha_menor
         )
 
 
@@ -94,17 +92,17 @@ class valor_en_familia_nombrosa(Variable):
             == es_sustentador.sum()
         )
 
-        un_sol_sustentador = persona.has_role(
-            Familia.SUSTENTADOR_I_CUSTODIA
-        ).sum() == 1
-        dos_sustentadors = persona.has_role(
-            Familia.SUSTENTADOR_I_CUSTODIA
-        ).sum() == 2
+        un_sol_sustentador = persona.has_role(Familia.SUSTENTADOR_I_CUSTODIA).sum() == 1
+        dos_sustentadors = persona.has_role(Familia.SUSTENTADOR_I_CUSTODIA).sum() == 2
 
         conta_doble = (
             (
                 (discapacitat_superior_al_33_percent * es_menor)
-                + (discapacitat_superior_al_65_percent * es_sustentador * un_sol_sustentador)
+                + (
+                    discapacitat_superior_al_65_percent
+                    * es_sustentador
+                    * un_sol_sustentador
+                )
                 + (
                     tots_sustentadors_discapacitats_supers_al_33_percent
                     * es_sustentador

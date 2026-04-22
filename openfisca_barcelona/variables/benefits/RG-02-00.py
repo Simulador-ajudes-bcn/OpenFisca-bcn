@@ -53,7 +53,7 @@ class RG_02_00_titular_pensions_contributives(Variable):
         situacio_laboral = persona("situacio_laboral", period)
         situacio_laboral_valid = (
             (situacio_laboral == SituacionsLaborals.jubilacio_contributiva)
-            + (situacio_laboral == SituacionsLaborals.viudetat)
+            + (situacio_laboral == SituacionsLaborals.pensio_viudetat)
             + (situacio_laboral == SituacionsLaborals.pensio_orfandat)
             + (situacio_laboral == SituacionsLaborals.incapacitat_permanent_invalidesa)
             + (situacio_laboral == SituacionsLaborals.sovi)

@@ -108,7 +108,6 @@ class HG_03_00(Variable):
             ).sum()
             / 2
         )
-        ingressos_mensuals_trimestre = ingressos_mensuals * 3
 
         # ingressos_bruts = unitatDeConvivencia.members(
         #     "ingressos_bruts", period.last_year
@@ -119,9 +118,7 @@ class HG_03_00(Variable):
         nivell_ingressos_maxim = legislation(period).benefits.HG07704.ingressos_maxims[
             clauDependencia(existeix_discapacitat_o_dependencia)
         ][clauNombreDeMebres(nr_membres)]
-        ingressos_bruts_dins_barems = (
-            ingressos_mensuals_trimestre <= nivell_ingressos_maxim
-        )
+        ingressos_bruts_dins_barems = ingressos_mensuals <= nivell_ingressos_maxim
         deute_lloguer = (
             unitatDeConvivencia("existeix_deute_en_el_pagament_del_lloguer", period)
             == True

@@ -34,12 +34,23 @@ class pot_solicitar_ajudes_lloguer(Variable):
             "demarcacio_de_lhabitatge", period
         )
         import_del_lloguer = unitatDeConvivencia("import_del_lloguer", period)
+
+        # He afegit un parche per persones entre 36 i 64 com que l'ajuda HG-06 ho requereix. Però extreure d'aquí
+        # i portar-ho allà afectaria a altres ajudes. Després HG-06 filtra per edat.
+        edat = unitatDeConvivencia.members("edat", period)
+        edat_patch = (edat >= 36) * (edat <= 64)
+        empadronament_patch = (
+            unitatDeConvivencia.members("municipi_empadronament", period)
+            == b"barcelona"
+        )
         lloger_inferior_habitatge_a_limit_area = (
             import_del_lloguer
             <= parameters(period).benefits.HE02.import_lloguer_habitatge[
                 demarcacio_de_lhabitatge
             ]
-        )
+        ) + (edat_patch * (import_del_lloguer <= 1000) * empadronament_patch)
+        # ---------------------------------------------------------------------------------------------
+
         lloger_inferior_habitacio_a_limit_area = (
             import_del_lloguer
             <= parameters(period).benefits.HE02.import_lloguer_habitacio[
@@ -95,7 +106,7 @@ class pot_solicitar_ajudes_lloguer(Variable):
         )
 
         return (
-            lloger_inferior_a_limit_area
+            lloger_inferior_a_limit_area.all()
             * ha_pagat_almenys_3_quotes_del_lloguer
             * no_relacio_de_parentiu_amb_el_propietari
             * no_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit

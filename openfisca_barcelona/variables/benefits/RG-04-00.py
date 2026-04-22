@@ -31,7 +31,7 @@ class RG_04_00(Variable):
     def formula(persona, period, parameters):
         discapacitat_superior_al_65_percent = persona("grau_discapacitat", period) >= 65
         edat_valida = (persona("edat", period) > 65) + (
-                (persona("edat", period) >= 18) * discapacitat_superior_al_65_percent
+            (persona("edat", period) >= 18) * discapacitat_superior_al_65_percent
         )
         temps_empadronament_valid = persona("anys_empadronat_a_catalunya", period) >= 5
         es_empadronat_a_catalunya = persona("municipi_atm", period) + (
@@ -46,17 +46,6 @@ class RG_04_00(Variable):
         aturat = persona("situacio_laboral", period) == SituacionsLaborals.aturat
         sovi = persona("situacio_laboral", period) == SituacionsLaborals.sovi
         situacio_laboral_valida = aturat + sovi
-
-        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
-        discapacitat_superior_al_33_percent = persona("grau_discapacitat", period) >= 33
-        nr_membres += discapacitat_superior_al_33_percent.sum()
-        #llindar_total = llindar + (discapacitat_superior_al_33_percent * llindar)
-        ingressos_totals = persona.familia.members(
-            "ingressos_bruts", period.last_year
-        ).sum()
-        current_params = parameters(period).benefits.RG04.llindars_ingressos
-        llindar = current_params[clauNombreDeMebresRG04(nr_membres)]
-        ingressos_valids = ingressos_totals < llindar
 
         situacio_laboral = persona("situacio_laboral", period)
         situacio_laboral_incompatible = (
@@ -73,12 +62,26 @@ class RG_04_00(Variable):
             + situacio_laboral_incompatible
         )
 
-        return (
+        beneficiaris = (
             edat_valida
             * es_empadronat_a_catalunya
             * documentacio_valida
             * temps_empadronament_valid
             * situacio_laboral_valida
-            * ingressos_valids
             * logical_not(incompatibilitats)
         )
+
+        nr_membres = persona.familia_fins_a_segon_grau.nb_persons()
+        discapacitat_superior_al_33_percent_no_beneficiari = (
+            persona("grau_discapacitat", period) >= 33
+        ) * (logical_not(beneficiaris))
+        nr_membres += discapacitat_superior_al_33_percent_no_beneficiari.sum()
+        # llindar_total = llindar + (discapacitat_superior_al_33_percent * llindar)
+        ingressos_totals = persona.familia.members(
+            "ingressos_bruts", period.last_year
+        ).sum()
+        current_params = parameters(period).benefits.RG04.llindars_ingressos
+        llindar = current_params[clauNombreDeMebresRG04(nr_membres)]
+        ingressos_valids = ingressos_totals < llindar
+
+        return beneficiaris * ingressos_valids

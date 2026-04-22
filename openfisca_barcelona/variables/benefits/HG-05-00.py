@@ -1,5 +1,7 @@
+from numpy.ma.core import logical_not
 from openfisca_core.model_api import *
 from openfisca_barcelona.entities import *
+from openfisca_barcelona.variables.housing import RelacioHabitatge
 
 
 def clauNombreDeMebres(membres):
@@ -21,9 +23,18 @@ class lloguer_inferior_al_maxim_per_barcelona_HG_05_00(Variable):
         discapacitats = unitatDeConvivencia.members("grau_discapacitat", period)
         persona_amb_discapacitat = unitatDeConvivencia.any(discapacitats)
         discapacitat_amb_lloguer_inferor_al_maxim = persona_amb_discapacitat * (
-            import_del_lloguer <= 900
+            import_del_lloguer <= 1100
         )
-        lloger_inferior_a_limit_barcelona = import_del_lloguer <= 800
+        es_habitacio = (
+            unitatDeConvivencia("relacio_habitatge", period)
+            == RelacioHabitatge.lloguer_habitacio
+        ) + (
+            unitatDeConvivencia("relacio_habitatge", period)
+            == RelacioHabitatge.cessio_habitacio
+        )
+        lloger_inferior_a_limit_barcelona = (
+            es_habitacio * import_del_lloguer <= 450
+        ) + (logical_not(es_habitacio) * import_del_lloguer <= 950)
         return (
             discapacitat_amb_lloguer_inferor_al_maxim
             + lloger_inferior_a_limit_barcelona

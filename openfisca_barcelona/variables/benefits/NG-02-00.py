@@ -4,29 +4,29 @@ from openfisca_barcelona.variables.demographics import TipusCustodia
 from numpy.ma import logical_not
 
 
-class sols_un_sustentador(Variable):
-    value_type = bool
-    entity = Familia
-    definition_period = MONTH
-
-    def formula(familia, period, parameters):
-        tipus_custodia_value = familia("tipus_custodia", period)
-        tipus_custodia = tipus_custodia_value == TipusCustodia.total
-        valid_sustentadors = (
-            familia.nb_persons(Familia.SUSTENTADOR_I_CUSTODIA)
-            + familia.nb_persons(Familia.SUSTENTADOR)
-            == 1
-        )
-        menors = familia.nb_persons(Familia.MENOR)
-        return tipus_custodia * valid_sustentadors * menors
-
-
 class sols_una_persona_no_dependent_no_descent(Variable):
     value_type = bool
     entity = Familia
     definition_period = MONTH
 
     def formula(familia, period, parameters):
+        situacio_laboral = familia.members("situacio_laboral", period)
+        any_estudiant = familia.any(
+            familia.members("situacio_laboral", period)
+            == situacio_laboral.possible_values.estudiant
+        )
+        tipus_custodia_value = familia("tipus_custodia", period)
+        tipus_custodia = (tipus_custodia_value == TipusCustodia.total) + (
+            any_estudiant * tipus_custodia_value == TipusCustodia.cap
+        )
+        valid_sustentadors = (
+            familia.nb_persons(Familia.SUSTENTADOR_I_CUSTODIA)
+            + familia.nb_persons(Familia.SUSTENTADOR)
+            == 1
+        )
+
+        custodia_valid = tipus_custodia * valid_sustentadors
+
         # I add this as we think es_dependent_familia_nombrosa_o_monoparental is given
         # good results for people count as "menor". So to find which persons are not
         # dependent in families, we can try to find which are not "menor". This solves
@@ -39,9 +39,19 @@ class sols_una_persona_no_dependent_no_descent(Variable):
         )
         es_descendent = familia.members.has_role(Origen.DESCENDENT)
         persones_dependents_descendents = dependent * es_descendent
-        num_dependents = persones_dependents_descendents.sum()
+
+        # La edad máxima general de los hijos para que una familia sea considerada
+        # monoparental es menor de 21 años . Sin embargo, este límite se amplía hasta
+        # los 25 años inclusive (menores de 26) si los hijos están estudiando,
+        # dependen económicamente del progenitor y conviven con él .
+        persones_dependents_descendents_menors = persones_dependents_descendents * (
+            (familia.members("edat", period) < 21)
+            + (familia.members("edat", period) < 26 + any_estudiant)
+        )
+        num_dependents = persones_dependents_descendents_menors.sum()
+
         num_no_dependent = logical_not(persones_dependents_descendents).sum()
-        return (num_no_dependent == 1) * num_dependents
+        return custodia_valid * (num_no_dependent == 1) * num_dependents
 
 
 class NG_02_00(Variable):
@@ -54,8 +64,8 @@ class NG_02_00(Variable):
     def formula(persona, period, parameters):
         # Només un adult
         es_monoparental = persona.familia(
-            "sols_un_sustentador", period
-        ) + persona.familia("sols_una_persona_no_dependent_no_descent", period)
+            "sols_una_persona_no_dependent_no_descent", period
+        )
         # Si un fill i no adult, què?
         fills_menors = persona.familia.members(
             "es_dependent_familia_nombrosa_o_monoparental", period
@@ -75,8 +85,12 @@ class NG_02_00(Variable):
         no_empadronat_a_estat_espanyol = (
             persona("municipi_empadronament", period) != b"no_empadronat_a_esp"
         )
-        no_empadronat_a_espanya = persona("municipi_empadronament", period) != b"empadronat_a_esp"
-        empadronat_a_catalunya = no_empadronat_a_espanya * no_empadronat_a_estat_espanyol
+        no_empadronat_a_espanya = (
+            persona("municipi_empadronament", period) != b"empadronat_a_esp"
+        )
+        empadronat_a_catalunya = (
+            no_empadronat_a_espanya * no_empadronat_a_estat_espanyol
+        )
 
         tipus_custodia_value = persona.familia("tipus_custodia", period)
         tipus_custodia_total = (tipus_custodia_value == TipusCustodia.total) + (

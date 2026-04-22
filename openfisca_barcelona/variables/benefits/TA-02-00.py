@@ -74,7 +74,7 @@ class TA_02_00(Variable):
     unit = "currency"
     entity = Persona
     definition_period = MONTH
-    label = "T-Usual"
+    label = "T-Usual para personas en paro"
 
     def formula(persona, period, parameters):
         es_solicitant_viable_TA_02_00_00 = persona(

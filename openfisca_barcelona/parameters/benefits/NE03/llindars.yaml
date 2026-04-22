@@ -1,0 +1,25 @@
+ingressos:
+  una:
+    values:
+      2026-03-01:
+        value: 1603.70
+  dos:
+    values:
+      2026-03-01:
+        value: 1603.70
+  tres:
+    values:
+      2026-03-01:
+        value: 1844.26
+  quatre:
+    values:
+      2026-03-01:
+        value: 2084.81
+  cinc:
+    values:
+      2026-03-01:
+        value: 2325.37
+  sis:
+    values:
+      2026-03-01:
+        value: 2565.92

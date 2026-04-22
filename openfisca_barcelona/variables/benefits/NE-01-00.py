@@ -60,7 +60,7 @@ class NE_01_00(Variable):
         titular_llum = persona("titular_contracte_de_llum", period)
         jubilacio_valida = ingressos_valids * (
             persona("situacio_laboral", period)
-            == situacio_laboral.possible_values.jubilat
+            == situacio_laboral.possible_values.jubilacio_contributiva
         )
         incapacitat_valida = (
             ingressos_valids * persona("situacio_laboral", period)

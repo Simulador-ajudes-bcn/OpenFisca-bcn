@@ -33,10 +33,6 @@ class SituacionsLaborals(Enum):
     incapacitat_permanent_invalidesa = "incapacitat_permanent_invalidesa"
     pensio_no_contributiva_invalidesa = "pensio_no_contributiva_invalidesa"
     sovi = "sovi"
-    # deprecated
-    tasques_de_la_llar = "tasques_de_la_llar"
-    viudetat = "viudetat"
-    jubilat = "jubilat"
 
 
 class situacio_laboral(Variable):
